@@ -34,7 +34,7 @@ function pathIsInside(string $path, string $directory): bool
 {
     $directory = rtrim($directory, DIRECTORY_SEPARATOR);
 
-    return $path === $directory || str_starts_with($path, $directory . DIRECTORY_SEPARATOR);
+    return $path === $directory || strpos($path, $directory . DIRECTORY_SEPARATOR) === 0;
 }
 
 $documentRoot = realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));

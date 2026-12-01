@@ -31,7 +31,7 @@ En el hosting, coloca `submit.php`, `src/`, `vendor/` y los archivos de Composer
 /home/uemaes/fvi-forms-private/                          # PHP, vendor/ y configuración privada
 ```
 
-La carpeta privada debe contener `submit.php`, `src/`, `vendor/` y `config.php`. Copia `config.example.php` a `config.php` y establece allí la contraseña SMTP del buzón `webmaster@fondoverde.org`. **El usuario SMTP y sus credenciales no cambian para esta prueba**; solo se modifican los destinatarios. **No subas `config.php` al repositorio ni lo pongas bajo el document root.** Restringe sus permisos de lectura según el modo PHP configurado por Webempresa.
+La carpeta privada debe contener `submit.php`, `src/validation.php`, `vendor/autoload.php` y un archivo llamado exactamente `config.php`. Copia `config.example.php` a `config.php` y establece allí la contraseña SMTP del buzón `webmaster@fondoverde.org`. **El usuario SMTP y sus credenciales no cambian para esta prueba**; solo se modifican los destinatarios. **No subas `config.php` al repositorio ni lo pongas bajo el document root.** Restringe sus permisos de lectura según el modo PHP configurado por Webempresa.
 
 El endpoint también comprueba que la carpeta privada no esté dentro de `public_html`. Si el document root cambia, configura `FVI_FORMS_PRIVATE_DIR` en PHP con la ruta absoluta a la carpeta privada.
 
