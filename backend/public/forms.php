@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-function respondUnavailable(): never
+function respondUnavailable()
 {
     http_response_code(503);
     header('Content-Type: application/json; charset=utf-8');

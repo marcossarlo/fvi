@@ -44,6 +44,6 @@ El endpoint también comprueba que la carpeta privada no esté dentro de `public
 
 Protege el subdominio de pruebas con **Directory Privacy** en cPanel para que no se indexe ni reciba visitas ajenas. El sitio tiene canonical y metadatos de producción, y `robots.txt` permite el rastreo; una carpeta protegida es preferible a confiar solo en robots.txt. Durante esta fase, todos los envíos llegarán a `marcos.sarmiento@fondoverde.org`; usa datos de prueba y evita envíos repetidos.
 
-El envío SMTP utiliza `cp7200.webempresa.eu`, puerto `465`, SSL/TLS implícito y autenticación. No se debe cambiar a STARTTLS en ese puerto. Si el envío falla, la respuesta del formulario muestra un error y el detalle técnico queda en el `error_log` del hosting; no se muestra la contraseña ni el error SMTP al visitante.
+El envío SMTP utiliza `cp7200.webempresa.eu`, puerto `465`, SSL/TLS implícito y autenticación. No se debe cambiar a STARTTLS en ese puerto. Si el envío falla, la respuesta del formulario muestra un error y el detalle técnico queda en el `error_log` del hosting; no se muestra la contraseña ni el error SMTP al visitante. Si aparece un `error_log` dentro de `api/`, elimínalo después del diagnóstico y pide a Webempresa que los errores PHP se registren fuera del document root.
 
 La suscripción al boletín del pie de página no forma parte de esta fase; se conectará a Brevo posteriormente.
