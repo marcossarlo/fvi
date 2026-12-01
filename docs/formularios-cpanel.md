@@ -13,7 +13,7 @@ El endpoint elige el destinatario en el servidor; nunca acepta una dirección de
 | Doctorados                                                   | `marcos.sarmiento@fondoverde.org` |
 | Posdoctorados                                                | `marcos.sarmiento@fondoverde.org` |
 
-Durante las pruebas todos los formularios se entregan a `marcos.sarmiento@fondoverde.org`. El mensaje se envía desde la cuenta configurada en SMTP y la dirección del visitante se usa como Reply-To.
+Durante las pruebas todos los formularios se entregan a `marcos.sarmiento@fondoverde.org`. El mensaje sigue saliendo desde `webmaster@fondoverde.org` y la dirección del visitante se usa como Reply-To.
 
 ## Preparación del backend
 
@@ -31,7 +31,7 @@ En el hosting, coloca `submit.php`, `src/`, `vendor/` y los archivos de Composer
 /home/uemaes/fvi-forms-private/                          # PHP, vendor/ y configuración privada
 ```
 
-La carpeta privada debe contener `submit.php`, `src/`, `vendor/` y `config.php`. Copia `config.example.php` a `config.php` y establece allí la contraseña SMTP del buzón `marcos.sarmiento@fondoverde.org`. Si tu archivo privado actual todavía usa `webmaster@fondoverde.org`, cambia `smtp_username` y la contraseña por las credenciales SMTP del buzón de Marcos. Confirma que Webempresa permite usar ese buzón como remitente. **No subas `config.php` al repositorio ni lo pongas bajo el document root.** Restringe sus permisos de lectura según el modo PHP configurado por Webempresa.
+La carpeta privada debe contener `submit.php`, `src/`, `vendor/` y `config.php`. Copia `config.example.php` a `config.php` y establece allí la contraseña SMTP del buzón `webmaster@fondoverde.org`. **El usuario SMTP y sus credenciales no cambian para esta prueba**; solo se modifican los destinatarios. **No subas `config.php` al repositorio ni lo pongas bajo el document root.** Restringe sus permisos de lectura según el modo PHP configurado por Webempresa.
 
 El endpoint también comprueba que la carpeta privada no esté dentro de `public_html`. Si el document root cambia, configura `FVI_FORMS_PRIVATE_DIR` en PHP con la ruta absoluta a la carpeta privada.
 

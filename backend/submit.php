@@ -78,7 +78,7 @@ if (
     (int) $config['smtp_port'] !== 465 ||
     !is_string($config['smtp_username']) ||
     !is_string($config['smtp_password']) ||
-    filter_var($config['smtp_username'], FILTER_VALIDATE_EMAIL) === false
+    strtolower($config['smtp_username']) !== 'webmaster@fondoverde.org'
 ) {
     error_log('FVI forms: SMTP configuration values are invalid.');
     respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
