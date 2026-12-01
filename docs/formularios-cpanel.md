@@ -23,24 +23,26 @@ Desde la carpeta `backend/`, instala PHPMailer:
 composer install --no-dev --optimize-autoloader
 ```
 
-En el hosting, coloca `submit.php`, `src/`, `vendor/` y los archivos de Composer en una carpeta privada que esté fuera del document root. Por defecto, el endpoint busca `fvi-forms-private` junto al document root; por ejemplo:
+En el hosting, coloca `submit.php`, `src/`, `vendor/` y los archivos de Composer en una carpeta privada fuera de `public_html`. El endpoint busca `fvi-forms-private` al nivel de la cuenta cPanel, no dentro del directorio público. Para el subdominio de pruebas que indicaste:
 
 ```text
-/home/USUARIO/public_html/             # sitio Astro
-/home/USUARIO/public_html/api/forms.php
-/home/USUARIO/fvi-forms-private/       # PHP, vendor/ y configuración privada
+/home/uemaes/public_html/fvidev.fondoverdeinstitute.com/  # document root del subdominio
+/home/uemaes/public_html/fvidev.fondoverdeinstitute.com/api/forms.php
+/home/uemaes/fvi-forms-private/                          # PHP, vendor/ y configuración privada
 ```
 
 La carpeta privada debe contener `submit.php`, `src/`, `vendor/` y `config.php`. Copia `config.example.php` a `config.php` y establece allí la contraseña SMTP del buzón `webmaster@fondoverde.org`. **No subas `config.php` al repositorio ni lo pongas bajo el document root.** Restringe sus permisos de lectura según el modo PHP configurado por Webempresa.
 
-Si tu document root no tiene esa estructura, configura `FVI_FORMS_PRIVATE_DIR` en PHP con la ruta absoluta a la carpeta privada.
+El endpoint también comprueba que la carpeta privada no esté dentro de `public_html`. Si el document root cambia, configura `FVI_FORMS_PRIVATE_DIR` en PHP con la ruta absoluta a la carpeta privada.
 
 ## Despliegue del sitio
 
-1. Ejecuta `npm run build` y publica el contenido de `dist/` en el document root del dominio de Webempresa.
+1. Ejecuta `npm run build` y publica el contenido de `dist/` en `/home/uemaes/public_html/fvidev.fondoverdeinstitute.com/`.
 2. Crea `api/` en ese document root y copia `backend/public/forms.php` como `api/forms.php`.
 3. Comprueba que la carpeta privada y `config.php` están fuera del document root y que Apache ejecuta PHP allí.
 4. Envía un formulario de prueba de cada categoría y verifica el mensaje en la bandeja del destinatario y en correo no deseado.
+
+Protege el subdominio de pruebas con **Directory Privacy** en cPanel para que no se indexe ni reciba visitas ajenas. El sitio tiene canonical y metadatos de producción, y `robots.txt` permite el rastreo; una carpeta protegida es preferible a confiar solo en robots.txt. Los envíos de prueba llegarán a los buzones reales de cada área, así que usa datos de prueba y evita envíos repetidos.
 
 El envío SMTP utiliza `cp7200.webempresa.eu`, puerto `465`, SSL/TLS implícito y autenticación. No se debe cambiar a STARTTLS en ese puerto. Si el envío falla, la respuesta del formulario muestra un error y el detalle técnico queda en el `error_log` del hosting; no se muestra la contraseña ni el error SMTP al visitante.
 
