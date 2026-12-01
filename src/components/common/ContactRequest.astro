@@ -4,12 +4,6 @@ import Image from '~/components/common/Image.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 
-export interface Props {
-  endpoint?: string;
-}
-
-const { endpoint } = Astro.props;
-
 const areas = [
   { value: 'general', label: 'Consultas generales' },
   { value: 'alianza', label: 'Alianzas empresariales' },
@@ -103,7 +97,19 @@ const areas = [
     <div
       class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-pageDark sm:p-7"
     >
-      <form class="space-y-4" action={endpoint} method={endpoint ? 'post' : undefined}>
+      <form
+        class="space-y-4"
+        action="/api/forms.php"
+        method="post"
+        data-async-form
+        data-pending-message="Enviando tu consulta…"
+        data-error-message="No se pudo enviar tu consulta. Inténtalo de nuevo más tarde."
+      >
+        <input type="hidden" name="form_type" value="contact" />
+        <div aria-hidden="true" class="absolute left-[-10000px] h-px w-px overflow-hidden">
+          <label for="contact-website">No rellenes este campo</label>
+          <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
         <div>
           <label
             for="contact-name"
@@ -264,6 +270,7 @@ const areas = [
             id="contact-privacy"
             name="privacy"
             type="checkbox"
+            value="yes"
             required
             class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
           />
@@ -273,12 +280,19 @@ const areas = [
         </label>
 
         <button
-          type={endpoint ? 'submit' : 'button'}
-          class="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3.5 text-sm font-bold text-white shadow-[0_10px_18px_-12px_rgba(13,148,136,0.7)] transition hover:bg-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+          type="submit"
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3.5 text-sm font-bold text-white shadow-[0_10px_18px_-12px_rgba(13,148,136,0.7)] transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
         >
           Enviar consulta
           <Icon name="tabler:arrow-right" class="h-5 w-5" />
         </button>
+        <p
+          data-form-status
+          class="text-sm font-medium text-slate-700 dark:text-slate-200"
+          role="status"
+          aria-live="polite"
+        >
+        </p>
       </form>
     </div>
   </div>
@@ -288,6 +302,10 @@ const areas = [
   </Fragment>
 
   <script>
+    import { enhanceFormSubmission } from '~/utils/form-submission';
+
+    enhanceFormSubmission();
+
     const topicSelect = document.querySelector<HTMLSelectElement>('#contact-objective');
     if (topicSelect) {
       const asunto = new URLSearchParams(window.location.search).get('asunto');

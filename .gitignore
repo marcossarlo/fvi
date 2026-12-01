@@ -20,3 +20,7 @@ pnpm-debug.log*
 .DS_Store
 
 .astro
+
+# Private PHP form endpoint configuration and dependencies
+backend/config.php
+backend/vendor/

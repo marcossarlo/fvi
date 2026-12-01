@@ -1,0 +1,12 @@
+{
+  "name": "fondo-verde/forms-endpoint",
+  "description": "Private PHP mail handler for Fondo Verde Institute website forms",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "phpmailer/phpmailer": "^6.10"
+  },
+  "scripts": {
+    "test": "php tests/validation-test.php"
+  }
+}
