@@ -10,7 +10,7 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
   method="post"
   data-async-form
   data-pending-message="Sending your message…"
-  data-success-message="Your message was sent successfully."
+  data-success-message="Thank you. Your message has been received by Fondo Verde Institute. Our team will reply to the email address you provided as soon as possible. Please check your spam folder if you do not see our reply."
   data-error-message="We could not send your message. Please try again later."
 >
   <input type="hidden" name="form_type" value="contact" />
@@ -94,7 +94,13 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
     )
   }
 
-  <p data-form-status class="text-sm font-medium text-slate-700 dark:text-slate-200" role="status" aria-live="polite">
+  <p
+    data-form-status
+    class="hidden rounded-xl border p-4 text-sm font-medium"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
   </p>
 
   {

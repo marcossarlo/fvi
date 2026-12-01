@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../src/validation.php';
+require __DIR__ . '/../src/email-template.php';
 
+use function FondoVerde\Forms\buildEmailContent;
 use function FondoVerde\Forms\validateSubmission;
 
 function expect(bool $condition, string $message): void
@@ -38,6 +40,19 @@ expect(
     $contact['recipient'] === 'marcos.sarmiento@fondoverde.org',
     'Contact submissions must be sent to the test mailbox.'
 );
+$contactEmail = buildEmailContent(array_merge($contact, ['name' => '<script>alert(1)</script>']));
+expect(
+    $contactEmail['subject'] === '[Fondo Verde Institute] Consulta general desde el formulario web',
+    'Contact subject must identify the website and purpose.'
+);
+expect(
+    strpos($contactEmail['html'], '&lt;script&gt;') !== false,
+    'Email HTML must escape user-provided content.'
+);
+expect(
+    strpos($contactEmail['text'], 'fondoverdeinstitute.com') !== false,
+    'Plain-text email must identify the website.'
+);
 
 $master = validateSubmission(array_merge($base, [
     'form_type' => 'master',
@@ -46,6 +61,10 @@ $master = validateSubmission(array_merge($base, [
     'program' => 'Maestría en Ciencias de la Sostenibilidad',
     'objective' => 'requisitos',
 ]));
+expect(
+    buildEmailContent($master)['subject'] === 'Nueva solicitud de información sobre maestría',
+    'Academic email subjects must retain their existing wording.'
+);
 expect(
     $master['recipient'] === 'marcos.sarmiento@fondoverde.org',
     'Master submissions must be sent to the test mailbox.'

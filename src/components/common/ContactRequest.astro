@@ -103,6 +103,7 @@ const areas = [
         method="post"
         data-async-form
         data-pending-message="Enviando tu consulta…"
+        data-success-message="¡Mensaje enviado! El equipo de Fondo Verde Institute recibió tu consulta y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado."
         data-error-message="No se pudo enviar tu consulta. Inténtalo de nuevo más tarde."
       >
         <input type="hidden" name="form_type" value="contact" />
@@ -288,9 +289,10 @@ const areas = [
         </button>
         <p
           data-form-status
-          class="text-sm font-medium text-slate-700 dark:text-slate-200"
+          class="hidden rounded-xl border p-4 text-sm font-medium"
           role="status"
           aria-live="polite"
+          aria-atomic="true"
         >
         </p>
       </form>

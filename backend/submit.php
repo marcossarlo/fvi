@@ -16,6 +16,7 @@ function respond(int $status, array $payload)
 }
 
 require __DIR__ . '/src/validation.php';
+require __DIR__ . '/src/email-template.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
@@ -84,36 +85,7 @@ if (
     respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
 }
 
-$bodyLines = [
-    'Formulario: ' . $submission['form_label'],
-    'Nombre: ' . $submission['name'],
-    'Correo electrónico: ' . $submission['email'],
-];
-
-if ($submission['country'] !== '') {
-    $bodyLines[] = 'País: ' . $submission['country'];
-}
-if ($submission['phone'] !== '') {
-    $bodyLines[] = 'Teléfono: ' . $submission['phone_country_code'] . ' ' . $submission['phone'];
-}
-if (!empty($submission['program'])) {
-    $bodyLines[] = 'Programa: ' . $submission['program'];
-    $bodyLines[] = 'Motivo: ' . $submission['objective'];
-}
-if (!empty($submission['area'])) {
-    $bodyLines[] = 'Área de consulta: ' . $submission['area'];
-}
-$bodyLines[] = 'Aceptó la política de privacidad: Sí';
-$bodyLines[] = '';
-$bodyLines[] = 'Mensaje:';
-$bodyLines[] = $submission['message'] !== '' ? $submission['message'] : '(Sin mensaje adicional)';
-
-$subjectByType = [
-    'contact' => 'Nueva consulta desde el sitio web',
-    'master' => 'Nueva solicitud de información sobre maestría',
-    'phd' => 'Nueva solicitud de información sobre doctorado',
-    'postdoc' => 'Nueva solicitud de información sobre posdoctorado',
-];
+$emailContent = Forms\buildEmailContent($submission);
 
 try {
     $mail = new PHPMailer(true);
@@ -129,12 +101,21 @@ try {
     $mail->setFrom($config['smtp_username'], 'Fondo Verde Institute');
     $mail->addAddress($submission['recipient']);
     $mail->addReplyTo($submission['email'], $submission['name']);
-    $mail->Subject = $subjectByType[$submission['form_type']];
-    $mail->Body = implode("\n", $bodyLines);
+    $mail->isHTML(true);
+    $mail->Subject = $emailContent['subject'];
+    $mail->Body = $emailContent['html'];
+    $mail->AltBody = $emailContent['text'];
     $mail->send();
 } catch (\Throwable $exception) {
     error_log('FVI forms: SMTP delivery failed: ' . $exception->getMessage());
     respond(502, ['ok' => false, 'message' => 'No se pudo enviar tu consulta. Inténtalo de nuevo más tarde.']);
 }
 
-respond(200, ['ok' => true, 'message' => 'Tu consulta se envió correctamente.']);
+$successMessages = [
+    'contact' => '¡Mensaje enviado! El equipo de Fondo Verde Institute recibió tu consulta y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
+    'master' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
+    'phd' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
+    'postdoc' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
+];
+
+respond(200, ['ok' => true, 'message' => $successMessages[$submission['form_type']]]);
