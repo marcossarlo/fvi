@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace FondoVerde\Forms;
 
 const RECIPIENTS = [
-    'contact' => 'cooperacion@fondoverde.org',
-    'master' => 'maestrias@fondoverde.org',
-    'phd' => 'doctorados@fondoverde.org',
-    'postdoc' => 'postdoc@fondoverde.org',
+    'contact' => 'marcos.sarmiento@fondoverde.org',
+    'master' => 'marcos.sarmiento@fondoverde.org',
+    'phd' => 'marcos.sarmiento@fondoverde.org',
+    'postdoc' => 'marcos.sarmiento@fondoverde.org',
 ];
 
 const FORM_LABELS = [

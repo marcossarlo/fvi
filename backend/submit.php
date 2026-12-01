@@ -44,25 +44,25 @@ try {
     respond(422, ['ok' => false, 'message' => $exception->getMessage()]);
 }
 
-    $autoloadPath = __DIR__ . '/vendor/autoload.php';
-    if (!is_file($autoloadPath)) {
-        error_log('FVI forms: PHPMailer dependencies are missing.');
-        respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
-    }
-    require $autoloadPath;
+$autoloadPath = __DIR__ . '/vendor/autoload.php';
+if (!is_file($autoloadPath)) {
+    error_log('FVI forms: PHPMailer dependencies are missing.');
+    respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
+}
+require $autoloadPath;
 
 $configPath = __DIR__ . '/config.php';
-    if (!is_file($configPath) || !is_readable($configPath)) {
+if (!is_file($configPath) || !is_readable($configPath)) {
     error_log('FVI forms: SMTP configuration file is missing.');
     respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
 }
 
-    try {
-        $config = require $configPath;
-    } catch (\Throwable $exception) {
-        error_log('FVI forms: SMTP configuration could not be loaded.');
-        respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
-    }
+try {
+    $config = require $configPath;
+} catch (\Throwable $exception) {
+    error_log('FVI forms: SMTP configuration could not be loaded.');
+    respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
+}
 
 $requiredConfig = ['smtp_host', 'smtp_port', 'smtp_username', 'smtp_password'];
 foreach ($requiredConfig as $key) {
@@ -78,7 +78,7 @@ if (
     (int) $config['smtp_port'] !== 465 ||
     !is_string($config['smtp_username']) ||
     !is_string($config['smtp_password']) ||
-    strtolower($config['smtp_username']) !== 'webmaster@fondoverde.org'
+    filter_var($config['smtp_username'], FILTER_VALIDATE_EMAIL) === false
 ) {
     error_log('FVI forms: SMTP configuration values are invalid.');
     respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);

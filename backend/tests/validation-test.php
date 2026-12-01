@@ -34,7 +34,10 @@ $base = [
 ];
 
 $contact = validateSubmission($base);
-expect($contact['recipient'] === 'cooperacion@fondoverde.org', 'Contact recipient must be fixed server-side.');
+expect(
+    $contact['recipient'] === 'marcos.sarmiento@fondoverde.org',
+    'Contact submissions must be sent to the test mailbox.'
+);
 
 $master = validateSubmission(array_merge($base, [
     'form_type' => 'master',
@@ -43,7 +46,10 @@ $master = validateSubmission(array_merge($base, [
     'program' => 'Maestría en Ciencias de la Sostenibilidad',
     'objective' => 'requisitos',
 ]));
-expect($master['recipient'] === 'maestrias@fondoverde.org', 'Master recipient must be fixed server-side.');
+expect(
+    $master['recipient'] === 'marcos.sarmiento@fondoverde.org',
+    'Master submissions must be sent to the test mailbox.'
+);
 
 $phd = validateSubmission(array_merge($base, [
     'form_type' => 'phd',
@@ -52,7 +58,10 @@ $phd = validateSubmission(array_merge($base, [
     'program' => 'Doctorado en Sostenibilidad',
     'objective' => 'asesoria',
 ]));
-expect($phd['recipient'] === 'doctorados@fondoverde.org', 'Doctorate recipient must be fixed server-side.');
+expect(
+    $phd['recipient'] === 'marcos.sarmiento@fondoverde.org',
+    'Doctorate submissions must be sent to the test mailbox.'
+);
 
 $postdoc = validateSubmission(array_merge($base, [
     'form_type' => 'postdoc',
@@ -61,7 +70,10 @@ $postdoc = validateSubmission(array_merge($base, [
     'program' => 'Posdoctorado en Ciencias de la Sostenibilidad',
     'objective' => 'otros',
 ]));
-expect($postdoc['recipient'] === 'postdoc@fondoverde.org', 'Postdoctorate recipient must be fixed server-side.');
+expect(
+    $postdoc['recipient'] === 'marcos.sarmiento@fondoverde.org',
+    'Postdoctorate submissions must be sent to the test mailbox.'
+);
 
 expectInvalid(array_merge($base, ['form_type' => 'custom', 'recipient' => 'attacker@example.com']), 'unknown form type');
 expectInvalid(array_merge($base, ['email' => 'invalid-address']), 'invalid email');

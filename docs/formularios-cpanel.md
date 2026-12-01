@@ -6,14 +6,14 @@ Los formularios usan un endpoint PHP independiente de Astro. El sitio Astro se g
 
 El endpoint elige el destinatario en el servidor; nunca acepta una dirección de correo de destino enviada por el navegador.
 
-| Formulario                                                   | Destinatario                 |
-| ------------------------------------------------------------ | ---------------------------- |
-| Contacto general (`/contacto` y el formulario de `/contact`) | `cooperacion@fondoverde.org` |
-| Maestrías                                                    | `maestrias@fondoverde.org`   |
-| Doctorados                                                   | `doctorados@fondoverde.org`  |
-| Posdoctorados                                                | `postdoc@fondoverde.org`     |
+| Formulario                                                   | Destinatario                      |
+| ------------------------------------------------------------ | --------------------------------- |
+| Contacto general (`/contacto` y el formulario de `/contact`) | `marcos.sarmiento@fondoverde.org` |
+| Maestrías                                                    | `marcos.sarmiento@fondoverde.org` |
+| Doctorados                                                   | `marcos.sarmiento@fondoverde.org` |
+| Posdoctorados                                                | `marcos.sarmiento@fondoverde.org` |
 
-Los mensajes salen desde `webmaster@fondoverde.org`; la dirección del visitante se usa como Reply-To.
+Durante las pruebas todos los formularios se entregan a `marcos.sarmiento@fondoverde.org`. El mensaje se envía desde la cuenta configurada en SMTP y la dirección del visitante se usa como Reply-To.
 
 ## Preparación del backend
 
@@ -31,7 +31,7 @@ En el hosting, coloca `submit.php`, `src/`, `vendor/` y los archivos de Composer
 /home/uemaes/fvi-forms-private/                          # PHP, vendor/ y configuración privada
 ```
 
-La carpeta privada debe contener `submit.php`, `src/`, `vendor/` y `config.php`. Copia `config.example.php` a `config.php` y establece allí la contraseña SMTP del buzón `webmaster@fondoverde.org`. **No subas `config.php` al repositorio ni lo pongas bajo el document root.** Restringe sus permisos de lectura según el modo PHP configurado por Webempresa.
+La carpeta privada debe contener `submit.php`, `src/`, `vendor/` y `config.php`. Copia `config.example.php` a `config.php` y establece allí la contraseña SMTP del buzón `marcos.sarmiento@fondoverde.org`. Si tu archivo privado actual todavía usa `webmaster@fondoverde.org`, cambia `smtp_username` y la contraseña por las credenciales SMTP del buzón de Marcos. Confirma que Webempresa permite usar ese buzón como remitente. **No subas `config.php` al repositorio ni lo pongas bajo el document root.** Restringe sus permisos de lectura según el modo PHP configurado por Webempresa.
 
 El endpoint también comprueba que la carpeta privada no esté dentro de `public_html`. Si el document root cambia, configura `FVI_FORMS_PRIVATE_DIR` en PHP con la ruta absoluta a la carpeta privada.
 
@@ -42,7 +42,7 @@ El endpoint también comprueba que la carpeta privada no esté dentro de `public
 3. Comprueba que la carpeta privada y `config.php` están fuera del document root y que Apache ejecuta PHP allí.
 4. Envía un formulario de prueba de cada categoría y verifica el mensaje en la bandeja del destinatario y en correo no deseado.
 
-Protege el subdominio de pruebas con **Directory Privacy** en cPanel para que no se indexe ni reciba visitas ajenas. El sitio tiene canonical y metadatos de producción, y `robots.txt` permite el rastreo; una carpeta protegida es preferible a confiar solo en robots.txt. Los envíos de prueba llegarán a los buzones reales de cada área, así que usa datos de prueba y evita envíos repetidos.
+Protege el subdominio de pruebas con **Directory Privacy** en cPanel para que no se indexe ni reciba visitas ajenas. El sitio tiene canonical y metadatos de producción, y `robots.txt` permite el rastreo; una carpeta protegida es preferible a confiar solo en robots.txt. Durante esta fase, todos los envíos llegarán a `marcos.sarmiento@fondoverde.org`; usa datos de prueba y evita envíos repetidos.
 
 El envío SMTP utiliza `cp7200.webempresa.eu`, puerto `465`, SSL/TLS implícito y autenticación. No se debe cambiar a STARTTLS en ese puerto. Si el envío falla, la respuesta del formulario muestra un error y el detalle técnico queda en el `error_log` del hosting; no se muestra la contraseña ni el error SMTP al visitante.
 
