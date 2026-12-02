@@ -11,7 +11,6 @@ export interface Props {
   formPrefix: string;
   recipientEmail?: string;
   whatsappNumber?: string;
-  endpoint?: string;
 }
 
 const {
@@ -21,12 +20,13 @@ const {
   formPrefix,
   recipientEmail = 'yessenia.quispe@fondoverde.org',
   whatsappNumber = '51935544232',
-  endpoint,
 } = Astro.props;
 
 const selectedProgram = programs.includes(program) ? program : programs[0];
 const whatsappId = `${formPrefix}-whatsapp`;
 const programSelectId = `${formPrefix}-program-interest`;
+const formId = `${formPrefix}-request-form`;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
 const createWhatsAppUrl = (programName: string) => {
   const message = `Hola, Yessenia. Me gustaría recibir información sobre ${programName}, especialmente sobre requisitos de admisión, duración y opciones de pago. Gracias.`;
@@ -128,6 +128,7 @@ const createWhatsAppUrl = (programName: string) => {
           <select
             id={programSelectId}
             name="program"
+            form={formId}
             required
             class="mt-1 block w-full cursor-pointer border-0 bg-transparent p-0 pr-7 text-sm font-bold text-teal-800 outline-none focus:ring-0 dark:text-teal-300"
             aria-label={`Programa de ${programLabel} de interés`}
@@ -144,13 +145,23 @@ const createWhatsAppUrl = (programName: string) => {
       </div>
 
       <form
+        id={formId}
         class="space-y-4"
-        action={endpoint}
-        method={endpoint ? 'post' : undefined}
+        action="/api/forms.php"
+        method="post"
         data-academic-request-form
+        data-async-form
         data-academic-prefix={formPrefix}
         data-whatsapp-number={whatsappNumber}
+        data-pending-message="Enviando tu solicitud…"
+        data-success-message="¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado."
+        data-error-message="No se pudo enviar tu solicitud. Inténtalo de nuevo más tarde."
       >
+        <input type="hidden" name="form_type" value={formPrefix} />
+        <div aria-hidden="true" class="absolute left-[-10000px] h-px w-px overflow-hidden">
+          <label for={`${formPrefix}-website`}>No rellenes este campo</label>
+          <input id={`${formPrefix}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
         <div>
           <label
             for={`${formPrefix}-name`}
@@ -281,6 +292,7 @@ const createWhatsAppUrl = (programName: string) => {
                 aria-label="Número de teléfono"
                 placeholder="987 654 321"
                 required
+                maxlength="30"
                 class="min-w-0 flex-1 border-0 bg-transparent px-4 py-3 text-sm text-slate-900 outline-none focus:ring-0 dark:text-white dark:placeholder:text-slate-500"
               />
             </div>
@@ -297,6 +309,7 @@ const createWhatsAppUrl = (programName: string) => {
           <textarea
             id={`${formPrefix}-message`}
             name="message"
+            maxlength="3000"
             rows="3"
             placeholder="Escribe aquí si tienes dudas sobre requisitos de titulación, métodos de pago o fechas..."
             class="w-full resize-y rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
@@ -311,6 +324,7 @@ const createWhatsAppUrl = (programName: string) => {
             id={`${formPrefix}-privacy`}
             name="privacy"
             type="checkbox"
+            value="yes"
             required
             class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
           />
@@ -320,13 +334,29 @@ const createWhatsAppUrl = (programName: string) => {
           >
         </label>
 
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
+            Verificación de seguridad <span class="text-rose-600" aria-hidden="true">*</span>
+          </p>
+          <div data-turnstile-widget data-sitekey={turnstileSiteKey} data-action={formPrefix} data-theme="auto"></div>
+        </div>
+
         <button
-          type={endpoint ? 'submit' : 'button'}
-          class="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3.5 text-sm font-bold text-white shadow-[0_10px_18px_-12px_rgba(13,148,136,0.7)] transition duration-300 hover:bg-teal-700 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:bg-teal-500 dark:hover:bg-teal-400"
+          type="submit"
+          disabled
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3.5 text-sm font-bold text-white shadow-[0_10px_18px_-12px_rgba(13,148,136,0.7)] transition duration-300 hover:bg-teal-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:bg-teal-500 dark:hover:bg-teal-400"
         >
           Enviar solicitud de información
           <Icon name="tabler:arrow-right" class="h-5 w-5" aria-hidden="true" />
         </button>
+        <p
+          data-form-status
+          class="hidden rounded-xl border p-4 text-sm font-medium"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+        </p>
       </form>
     </div>
   </div>
@@ -336,6 +366,10 @@ const createWhatsAppUrl = (programName: string) => {
   </Fragment>
 
   <script>
+    import { enhanceFormSubmission } from '~/utils/form-submission';
+
+    enhanceFormSubmission();
+
     document.querySelectorAll<HTMLFormElement>('[data-academic-request-form]').forEach((form) => {
       const prefix = form.dataset.academicPrefix;
       if (!prefix) return;

@@ -3,3 +3,7 @@
 /// <reference types="astro/client" />
 /// <reference types="vite/client" />
 /// <reference types="../vendor/integration/types.d.ts" />
+
+interface ImportMetaEnv {
+  readonly PUBLIC_TURNSTILE_SITE_KEY?: string;
+}
