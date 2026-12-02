@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroPrograms from '~/components/widgets/HeroPrograms.astro';
+import StatsData from '~/components/diplomado/StatsData.astro';
 import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
 import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
@@ -112,6 +113,8 @@ const facultyBio = `
             alt: 'Diplomado en Creación de Modelos de Simulación Ambiental',
         }}
   />
+
+  <StatsData duration="12" modality="Live Online" credits="24 ECTS" startDate="20 ene. 2027" />
 
   <div class="relative max-w-[100vw] overflow-x-hidden">
     <ProgramTOC tabs={tabs} />
