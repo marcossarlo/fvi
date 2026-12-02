@@ -30,7 +30,7 @@ const metadata = {
 
 const tabs = [
   { id: 'presentacion', label: '1. Presentación' },
-  { id: 'por-que-elegir', label: '2. ¿Por qué elegir el programa?' },
+  { id: 'por-que-elegir', label: '2. ¿Por qué elegirnos?' },
   { id: 'malla-academica', label: '3. Malla académica' },
   { id: 'curriculo-del-programa', label: '4. Currículo del programa' },
   { id: 'modalidad', label: '5. Modalidad' },
@@ -94,6 +94,7 @@ const facultyBio = `
 ---
 
 <Layout metadata={metadata} showSecondaryNav={false}>
+  {/* HERO PROGRAMS */}
   <HeroPrograms
     tagline="Convocatoria Abierta 2027"
     title='Diplomado en<br /><span class="text-secondary">Creación de Modelos de Simulación Ambiental</span>'
@@ -120,7 +121,7 @@ const facultyBio = `
             alt: 'Diplomado en Creación de Modelos de Simulación Ambiental',
         }}
   />
-
+  {/* STATS */}
   <StatsData duration="12" modality="Live Online" credits="24 ECTS" startDate="20 ene. 2027" />
 
   <div class="relative max-w-[100vw] overflow-x-hidden">
@@ -128,7 +129,7 @@ const facultyBio = `
 
     <div data-program-content class="pb-24 transition-[margin-left] duration-500 ease-in-out lg:pb-0">
 
-       <!-- 1. PRESENTACIÓN *********************************** -->
+        {/* PRESENTACIÓN */}
         <Content
             id="presentacion"
             tagline="Presentación"
@@ -154,6 +155,7 @@ const facultyBio = `
             </Fragment>
         </Content>
 
+       {/* PORQUE ELEGIRNOS */}
       <Features2
         id="por-que-elegir"
         tagline="El programa"
