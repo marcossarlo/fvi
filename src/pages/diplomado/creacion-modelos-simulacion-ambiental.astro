@@ -31,15 +31,16 @@ const metadata = {
 const tabs = [
   { id: 'presentacion', label: '1. Presentación' },
   { id: 'por-que-elegir', label: '2. ¿Por qué elegirnos?' },
-  { id: 'malla-academica', label: '3. Malla académica' },
-  { id: 'curriculo-del-programa', label: '4. Currículo del programa' },
-  { id: 'modalidad', label: '5. Modalidad' },
-  { id: 'profesores-ponentes', label: '6. Profesores y ponentes' },
-  { id: 'evaluacion-titulacion', label: '7. Evaluación y Titulación' },
-  { id: 'derechos-de-inscripcion', label: '8. Derechos de inscripción' },
-  { id: 'descuentos-becas', label: '9. Descuentos y becas' },
-  { id: 'proceso-admision', label: '10. Proceso de admisión' },
-  { id: 'medios-de-pago', label: '11. Medios de Pago' },
+  { id: 'a-quien-va-dirigido', label: '3. ¿A quién va dirigido?' },
+  { id: 'malla-academica', label: '4. Malla académica' },
+  { id: 'curriculo-del-programa', label: '5. Currículo del programa' },
+  { id: 'modalidad', label: '6. Modalidad' },
+  { id: 'profesores-ponentes', label: '7. Profesores y ponentes' },
+  { id: 'evaluacion-titulacion', label: '8. Evaluación y Titulación' },
+  { id: 'derechos-de-inscripcion', label: '9. Derechos de inscripción' },
+  { id: 'descuentos-becas', label: '10. Descuentos y becas' },
+  { id: 'proceso-admision', label: '11. Proceso de admisión' },
+  { id: 'medios-de-pago', label: '12. Medios de Pago' },
 ];
 
 const whyChooseItems = [
@@ -76,14 +77,14 @@ const whyChooseItems = [
 ];
 
 const audience = [
-  'Directivos y técnicos de planificación de proyectos ambientales en empresas, instituciones y organismos públicos.',
-  'Estudiantes de ciencias e ingenierías y doctorandos que deseen complementar su formación.',
-  'Especialistas en sistemas de información, dirección de proyectos y planificación operativa y estratégica.',
-  'Investigadores que quieran analizar sistemas complejos con software de simulación, validar hipótesis y estudiar la sensibilidad del sistema ante distintos cambios.',
-  'Responsables y técnicos municipales y regionales en gestión de recursos naturales.',
-  'Consultores del área ambiental, energías renovables, estudios de impacto ambiental y gestión de recursos naturales.',
-  'Consultores que deseen analizar escenarios futuros y evaluar el impacto de distintas acciones mediante simulaciones.',
-  'Profesionales de empresas e instituciones públicas que deban identificar formas eficientes de alcanzar sus objetivos mediante software de simulación.',
+  '<strong>Directivos y técnicos de planificación de proyectos ambientales</strong> en empresas, instituciones y organismos públicos.',
+  '<strong>Estudiantes de ciencias e ingenierías</strong> y doctorandos que deseen complementar su formación.',
+  '<strong>Especialistas en sistemas de información</strong>, dirección de proyectos y planificación operativa y estratégica.',
+  '<strong>Investigadores</strong> que quieran analizar sistemas complejos con software de simulación, validar hipótesis y estudiar la sensibilidad del sistema ante distintos cambios.',
+  '<strong>Responsables y técnicos municipales y regionales</strong> en gestión de recursos naturales.',
+  '<strong>Consultores del área ambiental</strong>, energías renovables, estudios de impacto ambiental y gestión de recursos naturales.',
+  '<strong>Consultores</strong> que deseen analizar escenarios futuros y evaluar el impacto de distintas acciones mediante simulaciones.',
+  '<strong>Profesionales de empresas e instituciones públicas</strong> que deban identificar formas eficientes de alcanzar sus objetivos mediante software de simulación.',
 ];
 
 const facultyBio = `
@@ -164,7 +165,9 @@ const facultyBio = `
         items={whyChooseItems}
       />
 
+      {/* A QUIEN VA DIRIGIDO */}
       <Content
+        id="a-quien-va-dirigido"
         tagline="Perfil del participante"
         title="¿A quién va dirigido?"
         content="Este diplomado está dirigido a:"
@@ -175,9 +178,8 @@ const facultyBio = `
         </Fragment>
       </Content>
 
-      <StudyPlan
-        description="El programa tiene una duración de tres meses y ofrece 24 créditos ECTS. El plan de estudios se divide en dos segmentos: una primera fase de 16 ECTS, que recorre las materias fundamentales, y una segunda fase, «Proyecto de Impacto», orientada a identificar un problema, proponer una solución y aplicar las herramientas adquiridas en los módulos."
-      />
+      {/* MALLA ACADÉMICA */}
+      <StudyPlan />
 
       <ProgramCurriculum
         modules={[

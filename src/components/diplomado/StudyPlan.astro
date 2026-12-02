@@ -1,11 +1,10 @@
 ---
 import HeroSection from '~/components/widgets/HeroSection.astro';
-
-interface Props {
-  description: string;
-}
-
-const { description } = Astro.props;
 ---
 
-<HeroSection id="malla-academica" tagline="Malla académica" title="Malla académica" subtitle={description} />
+<HeroSection
+  id="malla-academica"
+  tagline="Malla académica"
+  title="Malla académica"
+  subtitle="El programa tiene una duración de tres meses y ofrece <strong>24 créditos ECTS</strong>. El plan de estudios se divide en dos segmentos: una <strong>primera fase de 16 ECTS</strong>, que recorre las materias fundamentales, y una <strong>segunda fase de 8 créditos ECTS</strong>, «<strong>Proyecto de Impacto</strong>», orientada a identificar un problema, proponer una solución y aplicar las herramientas adquiridas en los módulos."
+/>
