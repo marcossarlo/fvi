@@ -1,0 +1,17 @@
+---
+import Features2 from '~/components/widgets/Features2.astro';
+
+interface Props {
+  offers: Array<{ title: string; description: string }>;
+}
+
+const { offers } = Astro.props;
+---
+
+<Features2
+  id="descuentos-becas"
+  tagline="Descuentos y becas"
+  title="Descuentos y becas"
+  columns={2}
+  items={offers.map((offer) => ({ ...offer, icon: 'tabler:discount-2' }))}
+/>

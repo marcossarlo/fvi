@@ -1,0 +1,11 @@
+---
+import HeroSection from '~/components/widgets/HeroSection.astro';
+
+interface Props {
+  description: string;
+}
+
+const { description } = Astro.props;
+---
+
+<HeroSection id="malla-academica" tagline="Malla académica" title="Malla académica" subtitle={description} />

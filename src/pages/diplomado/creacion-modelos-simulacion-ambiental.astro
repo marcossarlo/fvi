@@ -1,0 +1,271 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroPrograms from '~/components/widgets/HeroPrograms.astro';
+import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import HeroSection from '~/components/widgets/HeroSection.astro';
+import FacultyMember from '~/components/widgets/FacultyMember.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import AcademicRequestForm from '~/components/common/AcademicRequestForm.astro';
+import StudyPlan from '~/components/diplomado/StudyPlan.astro';
+import ProgramCurriculum from '~/components/diplomado/ProgramCurriculum.astro';
+import Modality from '~/components/diplomado/Modality.astro';
+import AssessmentAndCertification from '~/components/diplomado/AssessmentAndCertification.astro';
+import RegistrationFees from '~/components/diplomado/RegistrationFees.astro';
+import Scholarships from '~/components/diplomado/Scholarships.astro';
+import AdmissionProcess from '~/components/diplomado/AdmissionProcess.astro';
+import PaymentMethods from '~/components/diplomado/PaymentMethods.astro';
+
+const programName = 'Diplomado en Creación de Modelos de Simulación Ambiental';
+
+const metadata = {
+  title: `${programName} | Fondo Verde`,
+  description:
+    'Aprende a aplicar simulaciones ambientales para análisis confiables en sostenibilidad y gestión de recursos naturales.',
+  keywords:
+    'simulación ambiental, modelos ambientales, análisis ambiental, sostenibilidad, cambio climático, gestión de aguas, contaminación, impacto ambiental',
+};
+
+const tabs = [
+  { id: 'presentacion', label: '1. Presentación' },
+  { id: 'por-que-elegir', label: '2. ¿Por qué elegir el programa?' },
+  { id: 'malla-academica', label: '3. Malla académica' },
+  { id: 'curriculo-del-programa', label: '4. Currículo del programa' },
+  { id: 'modalidad', label: '5. Modalidad' },
+  { id: 'profesores-ponentes', label: '6. Profesores y ponentes' },
+  { id: 'evaluacion-titulacion', label: '7. Evaluación y Titulación' },
+  { id: 'derechos-de-inscripcion', label: '8. Derechos de inscripción' },
+  { id: 'descuentos-becas', label: '9. Descuentos y becas' },
+  { id: 'proceso-admision', label: '10. Proceso de admisión' },
+  { id: 'medios-de-pago', label: '11. Medios de Pago' },
+];
+
+const whyChooseItems = [
+  {
+    title: 'Formación práctica en simulación ambiental',
+    description:
+      'El curso proporciona formación práctica para construir modelos de simulación ambiental, de modo que el alumno pueda aplicar esta metodología en poco tiempo en la empresa, institución u organismo público donde desarrolla su actividad profesional.',
+    icon: 'tabler:device-desktop-analytics',
+  },
+  {
+    title: 'Análisis ordenado de problemas complejos',
+    description:
+      'El alumno adquiere conocimientos teóricos para abordar la complejidad de los temas ambientales, estructurando las causas de una situación, sus efectos y las formas más eficaces de actuar.',
+    icon: 'tabler:hierarchy-3',
+  },
+  {
+    title: 'Evaluación de políticas de actuación',
+    description:
+      'El conocimiento del software de simulación permite abordar rigurosamente los problemas analizados y estudiar el posible impacto de diferentes políticas de actuación.',
+    icon: 'tabler:chart-line',
+  },
+  {
+    title: 'Implementación computacional',
+    description:
+      'Aprenderás a implementar computacionalmente un modelo y realizar simulaciones de modelos ambientales.',
+    icon: 'tabler:code',
+  },
+  {
+    title: 'Interpretación rigurosa de resultados',
+    description:
+      'Conocerás la información necesaria para extraer conclusiones de los resultados numéricos de las simulaciones con rigor científico.',
+    icon: 'tabler:microscope',
+  },
+];
+
+const audience = [
+  'Directivos y técnicos de planificación de proyectos ambientales en empresas, instituciones y organismos públicos.',
+  'Estudiantes de ciencias e ingenierías y doctorandos que deseen complementar su formación.',
+  'Especialistas en sistemas de información, dirección de proyectos y planificación operativa y estratégica.',
+  'Investigadores que quieran analizar sistemas complejos con software de simulación, validar hipótesis y estudiar la sensibilidad del sistema ante distintos cambios.',
+  'Responsables y técnicos municipales y regionales en gestión de recursos naturales.',
+  'Consultores del área ambiental, energías renovables, estudios de impacto ambiental y gestión de recursos naturales.',
+  'Consultores que deseen analizar escenarios futuros y evaluar el impacto de distintas acciones mediante simulaciones.',
+  'Profesionales de empresas e instituciones públicas que deban identificar formas eficientes de alcanzar sus objetivos mediante software de simulación.',
+];
+
+const facultyBio = `
+  <p>Doctor Ingeniero Industrial. Diplomado en el MIT (Massachusetts Institute of Technology, Estados Unidos). Ha impartido el curso «Modelos Dinámicos en Ecología y Gestión de Recursos Naturales», así como docencia en el Máster en Sostenibilidad y en el programa de Tecnología, Desarrollo Sostenible y Cambio Global organizados por la Cátedra UNESCO en Desarrollo Sostenible de la Universidad Politécnica de Cataluña (Barcelona). También ha participado en cursos de universidades de Lleida, el País Vasco y Deusto, en España; del Colegio de Postgraduados de México; de la Universidad de Panamá y del ISCTE de Portugal.</p>
+  <p>Cuenta con más de 30 años de experiencia en Dinámica de Sistemas. Es director de ATC, empresa consultora en gestión que ayuda a desarrollar planes estratégicos para grandes empresas. También ha colaborado en proyectos de investigación con empresas y organismos públicos como KPMG, CIEMAT, la Fundación Vasca de Innovación e Investigación Sanitaria y REPSOL, en España; Petrobras, en Brasil; YPF, en Argentina; el Ministerio de Electricidad y Energía Renovable, en Ecuador; y la Comisión Federal de Electricidad, en México.</p>
+  <p>Es autor de numerosas ponencias en congresos internacionales sobre las aplicaciones prácticas de los modelos de simulación y de libros sobre la toma de decisiones en entornos complejos.</p>
+`;
+---
+
+<Layout metadata={metadata} showSecondaryNav={false}>
+  <HeroPrograms
+    tagline="Diplomado"
+    title='Diplomado en<br /><span class="text-secondary">Creación de Modelos de Simulación Ambiental</span>'
+    subtitle="Live Online · Inicio: 20 de enero de 2027 · 12 semanas"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Solicitar información',
+        href: '#solicitudes',
+        icon: 'tabler:mail-forward',
+        class:
+          '!bg-primary !border-primary !text-white hover:!bg-secondary hover:!border-secondary transition-colors duration-300',
+      },
+    ]}
+  />
+
+  <div class="relative max-w-[100vw] overflow-x-hidden">
+    <ProgramTOC tabs={tabs} />
+
+    <div data-program-content class="pb-24 transition-[margin-left] duration-500 ease-in-out lg:pb-0">
+      <Content
+        id="presentacion"
+        tagline="Presentación"
+        title="Modelado y simulación para alcanzar objetivos de sostenibilidad"
+        items={[
+          {
+            description:
+              'Los modelos de simulación ofrecen resultados más rápidos y fiables que otras formas de análisis tradicionales. Permiten abordar la aparente complejidad de los temas ambientales y llegar a conclusiones claras y convincentes. <br /><br />Se aplican en numerosos ámbitos y problemas medioambientales, como la gestión de aguas, el impacto ambiental de obras públicas, el estudio de los niveles de contaminación, los efectos del cambio climático en los cultivos y la capacidad de pesca sostenible de un caladero, entre otros. <br /><br />Las empresas y los organismos públicos conocen la utilidad de esta metodología y valoran especialmente a las personas con formación especializada en ella.',
+            icon: 'tabler:leaf',
+          },
+          {
+            title: 'Formato y duración',
+            description: 'Live Online · 12 semanas',
+            icon: 'tabler:calendar',
+          },
+        ]}
+      />
+
+      <Features2
+        id="por-que-elegir"
+        tagline="El programa"
+        title="¿Por qué elegir el programa?"
+        columns={2}
+        items={whyChooseItems}
+      />
+
+      <Content
+        tagline="Perfil del participante"
+        title="¿A quién va dirigido?"
+        content="Este diplomado está dirigido a:"
+        items={audience.map((description) => ({ description, icon: 'tabler:users' }))}
+      >
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </Content>
+
+      <StudyPlan
+        description="El programa tiene una duración de tres meses y ofrece 24 créditos ECTS. El plan de estudios se divide en dos segmentos: una primera fase de 16 ECTS, que recorre las materias fundamentales, y una segunda fase, «Proyecto de Impacto», orientada a identificar un problema, proponer una solución y aplicar las herramientas adquiridas en los módulos."
+      />
+
+      <ProgramCurriculum
+        modules={[
+          'La Dinámica de Sistemas',
+          'Construcción de un Modelo de Simulación',
+          'Creación de Modelos de Simulación Ambiental',
+          'Creación de Modelos de Simulación Social',
+        ]}
+      />
+
+      <Modality
+        description="Todas las sesiones del programa se imparten online y en directo con el profesor, mediante plataformas certificadas que permiten la interacción en tiempo real. Durante el programa se realizan actividades prácticas y foros de discusión, y se facilitan recursos adicionales. A través de los canales de chat, foros y servicios de mensajería podrás contactar con otros alumnos y realizar consultas a tu tutor."
+      />
+
+      <HeroSection
+        id="profesores-ponentes"
+        tagline="Profesores y ponentes"
+        title="Aprende de expertos en sostenibilidad y medio ambiente"
+        subtitle="Cada profesor y ponente aporta experiencia y conocimientos específicos para enriquecer tu formación."
+      />
+      <FacultyMember name="Dr. Juan Martín García" specialty="Director del curso" bio={facultyBio}>
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </FacultyMember>
+
+      <AssessmentAndCertification
+        evaluation="Los participantes son evaluados de forma continua durante todo el período lectivo. Se tienen en cuenta, cuando corresponde, la participación en los foros, los trabajos escritos y los cuestionarios de evaluación de cada curso. Además, deben presentar un Trabajo Final individual, tutorizado por un profesional experto en el área."
+        certification="Al finalizar el programa académico y aprobar el Trabajo Final, se expedirá un diploma que acredita haber cursado el programa."
+        credits="El programa comprende 24 créditos ECTS. Un crédito ECTS equivale a 25 horas de trabajo."
+        legalInformation='El diploma es expedido por <strong>Fondo Verde España</strong>, inscrito en el Registro de Entidades Colaboradoras de la Junta de Castilla y León (España) en materia de Formación Profesional Ocupacional, con el número 11001. Se envía en formato electrónico al correo del estudiante una vez aprobado el programa. <br /><br /><strong>Legalización y apostilla de documentos</strong><br />Desde España se realiza el proceso de apostilla de La Haya y la legitimación de firmas. <a href="https://www.fondoverde.org/apostilla" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">Consulta la información sobre legalización y apostilla de documentos de Fondo Verde.</a>'
+      />
+
+      <RegistrationFees
+        fees={[
+          { title: 'Tarifa general', description: '<strong>USD $1,787</strong>' },
+          { title: 'Tarifa para exalumnos', description: '<strong>USD $1,683</strong>' },
+          { title: 'Beca del 50%', description: '<strong>US$ 894</strong>' },
+        ]}
+      />
+
+      <Scholarships
+        offers={[
+          {
+            title: 'Acuerdos corporativos',
+            description: 'Descuentos de hasta el 20% para empresas.',
+          },
+          {
+            title: 'Inscripciones múltiples',
+            description:
+              'Descuentos para inscripciones individuales o de equipos, de hasta el 25% cuando cuatro personas se inscriben juntas en un mismo programa.',
+          },
+          {
+            title: 'Inscripción en varios diplomados',
+            description: 'Al cursar más de un diplomado, se acumulan beneficios de entre el 5% y el 15% de descuento.',
+          },
+          {
+            title: 'Consulta condiciones y becas parciales',
+            description:
+              'Contacta con el <a href="#solicitudes" class="text-primary underline underline-offset-2">equipo de Ventas y Admisión</a> para conocer las condiciones y más detalles.',
+          },
+        ]}
+      />
+
+      <AdmissionProcess
+        steps={[
+          {
+            title: 'Completa la inscripción online',
+            description:
+              '<a href="https://www.fondoverde.org/diplomados/formulario-inscripcion" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">Accede al formulario de inscripción online</a> y envía tus datos.',
+          },
+          {
+            title: 'Solicita una beca parcial, si corresponde',
+            description:
+              'Adjunta a la inscripción la <a href="https://www.fondoverde.org/diplomados/docs/Solicitud-Beca-Diplomados-FV.docx" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">solicitud de beca</a>.',
+          },
+        ]}
+      />
+
+      <PaymentMethods
+        paymentOptions={[
+          {
+            title: 'Tarifa general · USD $1,787',
+            description:
+              'Pago fraccionado en cuatro cuotas de USD 469. <a href="https://www.paypal.com/ncp/payment/BV8LED9TF49MS" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex font-semibold text-primary underline underline-offset-2">Pagar con PayPal</a>',
+          },
+          {
+            title: 'Tarifa con beca del 50% · US$ 894',
+            description:
+              'Pago fraccionado en cuatro cuotas de USD 235. <a href="https://www.paypal.com/ncp/payment/AY7S5V59N6K8J" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex font-semibold text-primary underline underline-offset-2">Pagar con PayPal</a>',
+          },
+        ]}
+      />
+
+      <CallToAction
+        title="¿Quieres más información?"
+        subtitle="Solicita orientación sobre el programa y sus opciones de inscripción."
+        actions={[
+          {
+            variant: 'primary',
+            text: 'Solicitar información',
+            href: '#solicitudes',
+            icon: 'tabler:mail-forward',
+          },
+        ]}
+      />
+
+      <AcademicRequestForm
+        program={programName}
+        programs={[programName]}
+        programLabel="Diplomado"
+        formPrefix="diploma-creacion-modelos"
+      />
+    </div>
+  </div>
+</Layout>

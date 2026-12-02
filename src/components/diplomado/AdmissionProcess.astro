@@ -1,0 +1,16 @@
+---
+import Steps from '~/components/widgets/Steps.astro';
+
+interface Props {
+  steps: Array<{ title: string; description: string }>;
+}
+
+const { steps } = Astro.props;
+---
+
+<Steps
+  id="proceso-admision"
+  tagline="Proceso de admisión"
+  title="Proceso de admisión"
+  items={steps.map((step) => ({ ...step, icon: 'tabler:arrow-right' }))}
+/>

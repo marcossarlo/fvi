@@ -1,0 +1,17 @@
+---
+import Features2 from '~/components/widgets/Features2.astro';
+
+interface Props {
+  fees: Array<{ title: string; description: string }>;
+}
+
+const { fees } = Astro.props;
+---
+
+<Features2
+  id="derechos-de-inscripcion"
+  tagline="Derechos de inscripción"
+  title="Derechos de inscripción"
+  columns={3}
+  items={fees.map((fee) => ({ ...fee, icon: 'tabler:currency-dollar' }))}
+/>
