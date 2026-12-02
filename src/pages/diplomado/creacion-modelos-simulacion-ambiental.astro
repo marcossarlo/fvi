@@ -94,9 +94,9 @@ const facultyBio = `
 
 <Layout metadata={metadata} showSecondaryNav={false}>
   <HeroPrograms
-    tagline="Diplomado"
+    tagline="Convocatoria Abierta 2027"
     title='Diplomado en<br /><span class="text-secondary">Creación de Modelos de Simulación Ambiental</span>'
-    subtitle="Live Online · Inicio: 20 de enero de 2027 · 12 semanas"
+    subtitle="Modelado y simulación para <strong>alcanzar objetivos de sostenibilidad</strong>"
     actions={[
       {
         variant: 'primary',
@@ -107,29 +107,42 @@ const facultyBio = `
           '!bg-primary !border-primary !text-white hover:!bg-secondary hover:!border-secondary transition-colors duration-300',
       },
     ]}
+    image={{
+            src: '~/assets/images/diplomados/fvi_diplomado_modelos-simulacion-ambiental_hero.jpg',
+            alt: 'Diplomado en Creación de Modelos de Simulación Ambiental',
+        }}
   />
 
   <div class="relative max-w-[100vw] overflow-x-hidden">
     <ProgramTOC tabs={tabs} />
 
     <div data-program-content class="pb-24 transition-[margin-left] duration-500 ease-in-out lg:pb-0">
-      <Content
-        id="presentacion"
-        tagline="Presentación"
-        title="Modelado y simulación para alcanzar objetivos de sostenibilidad"
-        items={[
-          {
-            description:
-              'Los modelos de simulación ofrecen resultados más rápidos y fiables que otras formas de análisis tradicionales. Permiten abordar la aparente complejidad de los temas ambientales y llegar a conclusiones claras y convincentes. <br /><br />Se aplican en numerosos ámbitos y problemas medioambientales, como la gestión de aguas, el impacto ambiental de obras públicas, el estudio de los niveles de contaminación, los efectos del cambio climático en los cultivos y la capacidad de pesca sostenible de un caladero, entre otros. <br /><br />Las empresas y los organismos públicos conocen la utilidad de esta metodología y valoran especialmente a las personas con formación especializada en ella.',
-            icon: 'tabler:leaf',
-          },
-          {
-            title: 'Formato y duración',
-            description: 'Live Online · 12 semanas',
-            icon: 'tabler:calendar',
-          },
-        ]}
-      />
+
+       <!-- 1. PRESENTACIÓN *********************************** -->
+        <Content
+            id="presentacion"
+            tagline="Presentación"
+            title="Ángela Martín Méndez, Lic."
+            subtitle="Directora del Diplomado"
+            image={{
+            src: '~/assets/images/users/fvi-angela-martin.webp',
+            alt: 'Ángela Martín Méndez, Lic.',
+            }}
+        >
+            <Fragment slot="content">
+            <h3 class="text-2xl font-semibold tracking-tight dark:text-white mb-2">
+                Modelado y simulación para alcanzar <span class="text-primary">objetivos de sostenibilidad</span>.
+            </h3>
+            <p class="pb-1">Los problemas socioambientales que caracterizan la situación de emergencia planetaria, precisa una nueva área de conocimientos, una Ciencia de la Sostenibilidad, que integre diversos campos y un camino unificado para el desarrollo y la conservación.</p>
+            <p class="pb-1">Los modelos de simulación ofrecen resultados más rápidos y fiables que otras formas de análisis tradicionales. Permiten abordar la aparente complejidad de los temas ambientales y llegar a conclusiones claras y convincentes.</p>
+            <p class="pb-1">Se aplican en numerosos ámbitos y problemas medioambientales, como la gestión de aguas, el impacto ambiental de obras públicas, el estudio de los niveles de contaminación, los efectos del cambio climático en los cultivos y la capacidad de pesca sostenible de un caladero, entre otros.</p>
+            <p class="pb-1">Las empresas y los organismos públicos conocen la utilidad de esta metodología y valoran especialmente a las personas con formación especializada en ella.</p>
+            </Fragment>
+
+            <Fragment slot="bg">
+            <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+            </Fragment>
+        </Content>
 
       <Features2
         id="por-que-elegir"
