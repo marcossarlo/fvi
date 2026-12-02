@@ -17,6 +17,7 @@ function respond(int $status, array $payload)
 
 require __DIR__ . '/src/validation.php';
 require __DIR__ . '/src/email-template.php';
+require __DIR__ . '/src/turnstile.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
@@ -65,7 +66,14 @@ try {
     respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
 }
 
-$requiredConfig = ['smtp_host', 'smtp_port', 'smtp_username', 'smtp_password'];
+$requiredConfig = [
+    'smtp_host',
+    'smtp_port',
+    'smtp_username',
+    'smtp_password',
+    'turnstile_secret_key',
+    'turnstile_hostname',
+];
 foreach ($requiredConfig as $key) {
     if (!is_array($config) || !isset($config[$key]) || $config[$key] === '') {
         error_log('FVI forms: SMTP configuration is incomplete.');
@@ -79,10 +87,33 @@ if (
     (int) $config['smtp_port'] !== 465 ||
     !is_string($config['smtp_username']) ||
     !is_string($config['smtp_password']) ||
+    !is_string($config['turnstile_secret_key']) ||
+    !is_string($config['turnstile_hostname']) ||
     strtolower($config['smtp_username']) !== 'webmaster@fondoverde.org'
 ) {
     error_log('FVI forms: SMTP configuration values are invalid.');
     respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
+}
+
+$turnstileToken = $_POST['cf-turnstile-response'] ?? '';
+if (!is_string($turnstileToken) || $turnstileToken === '') {
+    respond(422, ['ok' => false, 'message' => 'Completa la verificación de seguridad para enviar el formulario.']);
+}
+
+try {
+    $turnstileVerified = Forms\verifyTurnstile(
+        $turnstileToken,
+        $config['turnstile_secret_key'],
+        $config['turnstile_hostname'],
+        $submission['form_type']
+    );
+} catch (\Throwable $exception) {
+    error_log('FVI forms: Turnstile verification failed: ' . $exception->getMessage());
+    respond(503, ['ok' => false, 'message' => 'No se pudo validar la verificación de seguridad. Inténtalo de nuevo.']);
+}
+
+if (!$turnstileVerified) {
+    respond(422, ['ok' => false, 'message' => 'La verificación de seguridad venció o no es válida. Complétala de nuevo.']);
 }
 
 $emailContent = Forms\buildEmailContent($submission);
@@ -100,6 +131,7 @@ try {
     $mail->CharSet = PHPMailer::CHARSET_UTF8;
     $mail->setFrom($config['smtp_username'], 'Fondo Verde Institute');
     $mail->addAddress($submission['recipient']);
+    $mail->addBCC(Forms\MONITORING_BCC);
     $mail->addReplyTo($submission['email'], $submission['name']);
     $mail->isHTML(true);
     $mail->Subject = $emailContent['subject'];

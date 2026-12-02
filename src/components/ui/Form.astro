@@ -1,8 +1,8 @@
 ---
 import type { Form as Props } from '~/types';
-import Button from '~/components/ui/Button.astro';
 
 const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } = Astro.props;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
 
 <form
@@ -84,12 +84,19 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
     )
   }
 
+  <div class="my-6 space-y-2">
+    <p class="text-xs font-bold uppercase tracking-wide text-gray-700 dark:text-gray-200">
+      Verificación de seguridad <span class="text-rose-600">*</span>
+    </p>
+    <div data-turnstile-widget data-sitekey={turnstileSiteKey} data-action="contact" data-theme="auto"></div>
+  </div>
+
   {
     button && (
       <div class="mt-10 grid">
-        <Button variant="primary" type="submit">
+        <button type="submit" disabled class="btn-primary disabled:cursor-not-allowed disabled:opacity-60">
           {button}
-        </Button>
+        </button>
       </div>
     )
   }

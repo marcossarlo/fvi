@@ -4,9 +4,40 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/validation.php';
 require __DIR__ . '/../src/email-template.php';
+require __DIR__ . '/../src/turnstile.php';
 
+use function FondoVerde\Forms\isTurnstileResponseValid;
 use function FondoVerde\Forms\buildEmailContent;
 use function FondoVerde\Forms\validateSubmission;
+
+expect(
+    FondoVerde\Forms\MONITORING_BCC === 'webmaster@fondoverde.org',
+    'All form types must include the configured monitoring BCC.'
+);
+expect(
+    isTurnstileResponseValid(
+        ['success' => true, 'hostname' => 'fvidev.fondoverdeinstitute.com', 'action' => 'contact'],
+        'fvidev.fondoverdeinstitute.com',
+        'contact'
+    ),
+    'Turnstile must accept a valid token for the expected hostname and form action.'
+);
+expect(
+    !isTurnstileResponseValid(
+        ['success' => true, 'hostname' => 'attacker.example', 'action' => 'contact'],
+        'fvidev.fondoverdeinstitute.com',
+        'contact'
+    ),
+    'Turnstile must reject tokens for a different hostname.'
+);
+expect(
+    !isTurnstileResponseValid(
+        ['success' => true, 'hostname' => 'fvidev.fondoverdeinstitute.com', 'action' => 'postdoc'],
+        'fvidev.fondoverdeinstitute.com',
+        'contact'
+    ),
+    'Turnstile must reject tokens for a different form action.'
+);
 
 function expect(bool $condition, string $message): void
 {
@@ -98,6 +129,7 @@ expectInvalid(array_merge($base, ['form_type' => 'custom', 'recipient' => 'attac
 expectInvalid(array_merge($base, ['email' => 'invalid-address']), 'invalid email');
 expectInvalid(array_merge($base, ['privacy' => '']), 'missing privacy consent');
 expectInvalid(array_merge($base, ['area' => 'unexpected']), 'invalid contact area');
+expectInvalid(array_merge($base, ['country' => 'Unexpected country']), 'invalid country');
 
 $academicWithoutPhone = array_merge($base, [
     'form_type' => 'phd',
@@ -105,5 +137,14 @@ $academicWithoutPhone = array_merge($base, [
     'objective' => 'requisitos',
 ]);
 expectInvalid($academicWithoutPhone, 'academic form requires phone');
+
+$academicWithInvalidProgram = array_merge($base, [
+    'form_type' => 'phd',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Unlisted Doctorate',
+    'objective' => 'requisitos',
+]);
+expectInvalid($academicWithInvalidProgram, 'academic program must be allowlisted');
 
 echo "Form validation tests passed.\n";

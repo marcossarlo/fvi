@@ -36,6 +36,58 @@ const ACADEMIC_OBJECTIVES = [
     'otros' => 'Realizar otra consulta',
 ];
 
+const COUNTRIES = [
+    'México',
+    'Costa Rica',
+    'El Salvador',
+    'Honduras',
+    'Panamá',
+    'República Dominicana',
+    'Argentina',
+    'Bolivia',
+    'Chile',
+    'Colombia',
+    'Ecuador',
+    'Paraguay',
+    'Perú',
+    'Venezuela',
+    'España',
+    'Otro país',
+];
+
+const ACADEMIC_PROGRAMS = [
+    'master' => [
+        'Maestría en Rehabilitación Ambiental Terrestre',
+        'Maestría en Medio Ambiente y Responsabilidad Social',
+        'Maestría en Paisaje, Patrimonio y Estudios Territoriales',
+        'Maestría en Hábitat, Urbanismo y Edificación Sostenible',
+        'Maestría en Sostenibilidad Turística y Ecoturismo',
+        'Maestría en Gestión de Proyectos Ambientales',
+        'Maestría en Ciencias de la Sostenibilidad',
+        'Maestría en Eficiencia Energética, Cambio Climático y Sostenibilidad',
+    ],
+    'phd' => [
+        'Doctorado en Sostenibilidad',
+        'Doctorado en Conservación y Restauración del Medio Natural',
+        'Doctorado en Proyectos: Línea de Investigación en Medio Ambiente',
+        'Doctorado en Administración de Negocios Sostenibles',
+        'Doctorado en Educación Ambiental',
+        'Doctorado en Paisaje y Ambiente',
+        'Doctorado en Ecoturismo y Turismo Sostenible',
+        'Doctorado en Urbanismo y Arquitectura Sostenible',
+        'Doctorado en Energías Renovables',
+    ],
+    'postdoc' => [
+        'Posdoctorado en Gestión y Gobernanza de Proyectos Ambientales',
+        'Posdoctorado en Ciencias Aplicadas al Medio Ambiente',
+        'Posdoctorado en Sistemas de Gestión Medioambiental',
+        'Posdoctorado en Peritaje Judicial en materia de delitos ambientales',
+        'Posdoctorado en Sistemas de Gestión de la Seguridad y Salud en el trabajo',
+        'Posdoctorado en Ciencias de la Sostenibilidad',
+        'Posdoctorado en Ciencias de la Educación Ambiental',
+    ],
+];
+
 function readText(array $input, string $key, int $maxBytes, bool $required = false): string
 {
     $value = $input[$key] ?? '';
@@ -77,6 +129,10 @@ function validateSubmission(array $input): array
 
     if ($message !== '' && preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', $message) === 1) {
         throw new \InvalidArgumentException('El mensaje contiene caracteres no válidos.');
+    }
+
+    if ($country !== '' && !in_array($country, COUNTRIES, true)) {
+        throw new \InvalidArgumentException('El país seleccionado no es válido.');
     }
 
     if (($phoneCountryCode === '') !== ($phone === '')) {
@@ -121,6 +177,10 @@ function validateSubmission(array $input): array
     }
 
     $program = readText($input, 'program', 600, true);
+    if (!in_array($program, ACADEMIC_PROGRAMS[$formType], true)) {
+        throw new \InvalidArgumentException('El programa seleccionado no es válido.');
+    }
+
     $objective = readText($input, 'objective', 40, true);
     if (!array_key_exists($objective, ACADEMIC_OBJECTIVES)) {
         throw new \InvalidArgumentException('El motivo de consulta no es válido.');

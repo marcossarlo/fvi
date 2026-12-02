@@ -4,6 +4,8 @@ import Image from '~/components/common/Image.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+
 const areas = [
   { value: 'general', label: 'Consultas generales' },
   { value: 'alianza', label: 'Alianzas empresariales' },
@@ -280,8 +282,16 @@ const areas = [
           >
         </label>
 
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
+            Verificación de seguridad <span class="text-rose-600">*</span>
+          </p>
+          <div data-turnstile-widget data-sitekey={turnstileSiteKey} data-action="contact" data-theme="auto"></div>
+        </div>
+
         <button
           type="submit"
+          disabled
           class="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3.5 text-sm font-bold text-white shadow-[0_10px_18px_-12px_rgba(13,148,136,0.7)] transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
         >
           Enviar consulta

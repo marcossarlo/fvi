@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace FondoVerde\Forms;
 
+const MONITORING_BCC = 'webmaster@fondoverde.org';
+
 function escapeEmailHtml(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
