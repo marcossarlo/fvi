@@ -14,15 +14,19 @@ const fees = [
 
 <Features2
   id="derechos-de-inscripcion"
-  tagline="Derechos de inscripción"
+  tagline="Inscripción"
   title="Derechos de inscripción"
   columns={3}
   items={fees.map((fee) => ({ ...fee, icon: 'tabler:currency-dollar' }))}
   classes={{
     items: {
-      panel: 'items-center text-center',
+      panel: 'items-center text-center rounded-lg border border-slate-300 pt-4 pb-4 bg-white dark:bg-slate-800 dark:border-slate-700',
       title: 'text-center',
       description: 'text-center text-3xl md:text-4xl font-extrabold text-primary dark:text-accent',
     },
   }}
-/>
+>
+ <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+  </Features2>
