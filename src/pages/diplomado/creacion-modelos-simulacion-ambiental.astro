@@ -282,12 +282,17 @@ const facultyBio = `
       {/* MODALIDAD */}
       <Modality />
 
+      {/* PROFESORES */}
       <HeroSection
         id="profesores-ponentes"
         tagline="Profesores y ponentes"
         title="Aprende de expertos en sostenibilidad y medio ambiente"
         subtitle="Cada profesor y ponente aporta experiencia y conocimientos específicos para enriquecer tu formación."
-      />
+      >
+      <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+        </HeroSection>
       <FacultyMember name="Dr. Juan Martín García" specialty="Director del curso" bio={facultyBio}>
         <Fragment slot="bg">
           <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
