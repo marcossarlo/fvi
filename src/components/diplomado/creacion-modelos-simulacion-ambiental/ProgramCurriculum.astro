@@ -1,0 +1,85 @@
+---
+import HeroSection from '~/components/widgets/HeroSection.astro';
+
+const courseOneModules = [
+  'La Dinámica de Sistemas',
+  'Construcción de un Modelo de Simulación',
+  'Creación de Modelos de Simulación Ambiental',
+  'Creación de Modelos de Simulación Social',
+];
+
+const courseTwoModels = [
+  'Dinámica poblacional',
+  'Ecología de una reserva natural',
+  'Agricultura intensiva',
+  'Ganadería intensiva',
+  'Gestión pesquera',
+  'Evaluación del impacto ambiental',
+  'Presa-depredador',
+  'Desarrollo de una epidemia',
+  'La catástrofe',
+  'Gestión de un proyecto',
+];
+---
+
+<HeroSection
+  id="curriculo-del-programa"
+  tagline="Currículo del programa"
+  title="Currículo del programa"
+  subtitle="El currículo del programa de diplomado se organiza en dos cursos y un Trabajo Final."
+>
+  <Fragment slot="content">
+    <div class="mx-auto mt-8 grid max-w-6xl gap-6 text-left lg:grid-cols-2">
+      <section class="rounded-xl border border-slate-200 bg-white/80 p-6 dark:border-slate-700 dark:bg-slate-900/70">
+        <h3 class="text-xl font-bold text-primary dark:text-accent">
+          Curso 1: Modelos en Ecología y Gestión de Recursos Naturales
+        </h3>
+        <ol class="mt-5 space-y-3 text-base text-muted dark:text-slate-300">
+          {
+            courseOneModules.map((module, index) => (
+              <li class="flex gap-3">
+                <span class="shrink-0 font-bold text-primary">Módulo {index + 1}:</span>
+                <span>{module}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white/80 p-6 dark:border-slate-700 dark:bg-slate-900/70">
+        <h3 class="text-xl font-bold text-primary dark:text-accent">
+          Curso 2: Ejercicios prácticos de modelización y simulación de sistemas ambientales
+        </h3>
+        <ol class="mt-5 space-y-3 text-base text-muted dark:text-slate-300">
+          {
+            courseTwoModels.map((model) => (
+              <li class="flex gap-3">
+                <span class="shrink-0 font-bold text-primary">Modelo:</span>
+                <span>{model}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+
+    <section
+      class="mx-auto mt-6 max-w-6xl rounded-xl border border-primary/20 bg-primary/5 p-6 text-left dark:bg-primary/10"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-xl font-bold text-primary dark:text-accent">Trabajo Final: «Proyecto de Impacto»</h3>
+        <span class="rounded-full bg-primary/10 px-4 py-2 font-bold text-primary dark:bg-primary/20 dark:text-accent">
+          8 ECTS
+        </span>
+      </div>
+      <p class="mt-4 text-base leading-relaxed text-muted dark:text-slate-300">
+        Al final del curso se realiza un Trabajo Final que consiste en desarrollar un Proyecto de Impacto donde se
+        propongan soluciones concretas a problemas complejos del sector. Sus objetivos son:
+      </p>
+      <ul class="mt-4 list-disc space-y-2 pl-6 text-base text-muted dark:text-slate-300">
+        <li>Profundizar en las reflexiones individuales sobre los conceptos teóricos y prácticos del programa.</li>
+        <li>Aplicar el conocimiento adquirido en el programa a casos reales.</li>
+      </ul>
+    </section>
+  </Fragment>
+</HeroSection>
