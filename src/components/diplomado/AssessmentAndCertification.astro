@@ -1,14 +1,6 @@
 ---
 import HeroSection from '~/components/widgets/HeroSection.astro';
-
-interface Props {
-  evaluation: string;
-  certification: string;
-  credits: string;
-  legalInformation: string;
-}
-
-const { evaluation, certification, credits, legalInformation } = Astro.props;
+import Alert from '~/components/ui/Alert.astro';
 ---
 
 <HeroSection id="evaluacion-titulacion" tagline="Evaluación y Titulación" title="Evaluación y Titulación">
@@ -16,14 +8,39 @@ const { evaluation, certification, credits, legalInformation } = Astro.props;
     <div class="mx-auto max-w-4xl space-y-8 text-left text-base leading-relaxed text-muted dark:text-slate-300">
       <div>
         <h3 class="mb-3 text-xl font-bold text-primary dark:text-accent">Evaluación</h3>
-        <p>{evaluation}</p>
+        <p>
+          Los participantes son evaluados de forma continua durante todo el período lectivo. Se tienen en cuenta, cuando corresponde, la participación en los foros, los trabajos escritos y los cuestionarios de evaluación de cada curso. Además, deben presentar un <strong>Trabajo Final individual</strong>, tutorizado por un profesional experto en el área.
+        </p>
       </div>
       <div>
         <h3 class="mb-3 text-xl font-bold text-primary dark:text-accent">Titulación</h3>
-        <p>{certification}</p>
-        <p class="mt-4">{credits}</p>
+        <p>
+          Al finalizar el programa académico y aprobar el Trabajo Final, se expedirá un diploma que acredita haber
+          cursado el programa.
+        </p>
+        <p class="mt-4">
+          El programa comprende <strong>24 créditos ECTS</strong>. Un crédito ECTS equivale a 25 horas de trabajo.
+        </p>
       </div>
-      <p set:html={legalInformation} />
+      <div class="space-y-4">
+        <Alert variant="success" title="Expedición del diploma">
+          El diploma es expedido por <strong>Fondo Verde España</strong>, inscrito en el Registro de Entidades
+          Colaboradoras de la Junta de Castilla y León (España) en materia de Formación Profesional Ocupacional, con el
+          número <strong>11001</strong>. Se envía en formato electrónico al correo del estudiante una vez aprobado el
+          programa.
+        </Alert>
+        <Alert variant="info" title="Legalización y apostilla de documentos">
+          Desde España se realiza el proceso de apostilla de La Haya y la legitimación de firmas. Consulta la
+          <a
+            href="https://www.fondoverde.org/apostilla"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-primary underline underline-offset-2"
+          >
+            información sobre legalización y apostilla de documentos de Fondo Verde
+          </a>.
+        </Alert>
+      </div>
     </div>
   </Fragment>
 </HeroSection>
