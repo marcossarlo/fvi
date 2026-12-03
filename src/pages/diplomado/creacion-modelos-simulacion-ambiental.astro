@@ -7,6 +7,7 @@ import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import HeroSection from '~/components/widgets/HeroSection.astro';
 import FacultyMember from '~/components/widgets/FacultyMember.astro';
+import { faculty } from '~/data/faculty';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import AcademicRequestForm from '~/components/common/AcademicRequestForm.astro';
 import StudyPlan from '~/components/diplomado/StudyPlan.astro';
@@ -26,6 +27,9 @@ const metadata = {
   keywords:
     'simulación ambiental, modelos ambientales, análisis ambiental, sostenibilidad, cambio climático, gestión de aguas, contaminación, impacto ambiental',
 };
+
+const facultyIds = ['angela-martin'];
+const facultyList = facultyIds.map((id) => faculty[id]).filter(Boolean);
 
 const tabs = [
   { id: 'presentacion', label: '1. Presentación' },
@@ -128,11 +132,6 @@ const finalProject = {
   ],
 };
 
-const facultyBio = `
-  <p>Doctor Ingeniero Industrial. Diplomado en el MIT (Massachusetts Institute of Technology, Estados Unidos). Ha impartido el curso «Modelos Dinámicos en Ecología y Gestión de Recursos Naturales», así como docencia en el Máster en Sostenibilidad y en el programa de Tecnología, Desarrollo Sostenible y Cambio Global organizados por la Cátedra UNESCO en Desarrollo Sostenible de la Universidad Politécnica de Cataluña (Barcelona). También ha participado en cursos de universidades de Lleida, el País Vasco y Deusto, en España; del Colegio de Postgraduados de México; de la Universidad de Panamá y del ISCTE de Portugal.</p>
-  <p>Cuenta con más de 30 años de experiencia en Dinámica de Sistemas. Es director de ATC, empresa consultora en gestión que ayuda a desarrollar planes estratégicos para grandes empresas. También ha colaborado en proyectos de investigación con empresas y organismos públicos como KPMG, CIEMAT, la Fundación Vasca de Innovación e Investigación Sanitaria y REPSOL, en España; Petrobras, en Brasil; YPF, en Argentina; el Ministerio de Electricidad y Energía Renovable, en Ecuador; y la Comisión Federal de Electricidad, en México.</p>
-  <p>Es autor de numerosas ponencias en congresos internacionales sobre las aplicaciones prácticas de los modelos de simulación y de libros sobre la toma de decisiones en entornos complejos.</p>
-`;
 ---
 
 <Layout metadata={metadata} showSecondaryNav={false}>
@@ -293,11 +292,15 @@ const facultyBio = `
           <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
         </Fragment>
         </HeroSection>
-      <FacultyMember name="Dr. Juan Martín García" specialty="Director del curso" bio={facultyBio}>
-        <Fragment slot="bg">
-          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
-        </Fragment>
-      </FacultyMember>
+      {
+        facultyList.map((prof) => (
+          <FacultyMember {...prof}>
+            <Fragment slot="bg">
+              <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+            </Fragment>
+          </FacultyMember>
+        ))
+      }
 
       <AssessmentAndCertification
         evaluation="Los participantes son evaluados de forma continua durante todo el período lectivo. Se tienen en cuenta, cuando corresponde, la participación en los foros, los trabajos escritos y los cuestionarios de evaluación de cada curso. Además, deben presentar un Trabajo Final individual, tutorizado por un profesional experto en el área."
