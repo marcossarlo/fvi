@@ -86,25 +86,47 @@ const audience = [
   '<strong>Profesionales de empresas e instituciones públicas</strong> que deban identificar formas eficientes de alcanzar sus objetivos mediante software de simulación.',
 ];
 
-const courseOneModules = [
-  'La Dinámica de Sistemas',
-  'Construcción de un Modelo de Simulación',
-  'Creación de Modelos de Simulación Ambiental',
-  'Creación de Modelos de Simulación Social',
+const curriculumCourses = [
+  {
+    title: 'Modelos en Ecología y Gestión de Recursos Naturales',
+    credits: '8 ECTS',
+    itemType: 'Módulo',
+    items: [
+      'La Dinámica de Sistemas',
+      'Construcción de un Modelo de Simulación',
+      'Creación de Modelos de Simulación Ambiental',
+      'Creación de Modelos de Simulación Social',
+    ],
+  },
+  {
+    title: 'Ejercicios prácticos de modelización y simulación de sistemas ambientales',
+    credits: '8 ECTS',
+    itemType: 'Modelo',
+    items: [
+      'Dinámica poblacional',
+      'Ecología de una reserva natural',
+      'Agricultura intensiva',
+      'Ganadería intensiva',
+      'Gestión pesquera',
+      'Evaluación del impacto ambiental',
+      'Presa-depredador',
+      'Desarrollo de una epidemia',
+      'La catástrofe',
+      'Gestión de un proyecto',
+    ],
+  },
 ];
 
-const courseTwoModels = [
-  'Dinámica poblacional',
-  'Ecología de una reserva natural',
-  'Agricultura intensiva',
-  'Ganadería intensiva',
-  'Gestión pesquera',
-  'Evaluación del impacto ambiental',
-  'Presa-depredador',
-  'Desarrollo de una epidemia',
-  'La catástrofe',
-  'Gestión de un proyecto',
-];
+const finalProject = {
+  title: 'Trabajo Final: «Proyecto de Impacto»',
+  credits: '8 ECTS',
+  description:
+    'Al final del curso se realiza un Trabajo Final que consiste en desarrollar un Proyecto de Impacto donde se propongan soluciones concretas a problemas complejos del sector. Sus objetivos son:',
+  objectives: [
+    'Profundizar en las reflexiones individuales sobre los conceptos teóricos y prácticos del programa.',
+    'Aplicar el conocimiento adquirido en el programa a casos reales.',
+  ],
+};
 
 const facultyBio = `
   <p>Doctor Ingeniero Industrial. Diplomado en el MIT (Massachusetts Institute of Technology, Estados Unidos). Ha impartido el curso «Modelos Dinámicos en Ecología y Gestión de Recursos Naturales», así como docencia en el Máster en Sostenibilidad y en el programa de Tecnología, Desarrollo Sostenible y Cambio Global organizados por la Cátedra UNESCO en Desarrollo Sostenible de la Universidad Politécnica de Cataluña (Barcelona). También ha participado en cursos de universidades de Lleida, el País Vasco y Deusto, en España; del Colegio de Postgraduados de México; de la Universidad de Panamá y del ISCTE de Portugal.</p>
@@ -205,69 +227,50 @@ const facultyBio = `
         id="curriculo-del-programa"
         tagline="Currículo"
         title="Currículo del programa"
-        subtitle="El currículo del programa de diplomado se organiza en dos cursos y un Trabajo Final."
+        subtitle="El currículo del programa de diplomado se organiza en cursos y un Trabajo Final."
       >
         <Fragment slot="content">
           <div class="mx-auto mt-8 grid max-w-6xl items-start gap-6 text-left lg:grid-cols-2">
-            <div class="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-700 dark:bg-slate-900">
-              <div class="flex min-h-[5.5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300 lg:min-h-[5rem]">
-                <h3 class="min-w-0 text-sm md:text-base">
-                  Curso 1: Modelos en Ecología y Gestión de Recursos Naturales
-                </h3>
-                <span class="shrink-0 text-sm md:text-base">8 ECTS</span>
-              </div>
-              <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
-                {
-                  courseOneModules.map((module, index) => (
-                    <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
-                      <span>
-                        <span class="font-bold text-primary">Módulo {index + 1}:</span> {module}
-                      </span>
-                    </div>
-                  ))
-                }
-              </div>
-            </div>
-
-            <div class="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-700 dark:bg-slate-900">
-              <div class="flex min-h-[5.5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300 lg:min-h-[5rem]">
-                <h3 class="min-w-0 text-sm md:text-base">
-                  Curso 2: Ejercicios prácticos de modelización y simulación de sistemas ambientales
-                </h3>
-                <span class="shrink-0 text-sm md:text-base">8 ECTS</span>
-              </div>
-              <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
-                {
-                  courseTwoModels.map((model) => (
-                    <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
-                      <span>
-                        <span class="font-bold text-primary">Modelo:</span> {model}
-                      </span>
-                    </div>
-                  ))
-                }
-              </div>
-            </div>
+            {
+              curriculumCourses.map((course, courseIndex) => (
+                <div class="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-700 dark:bg-slate-900">
+                  <div class="flex min-h-[5.5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300 lg:min-h-[5rem]">
+                    <h3 class="min-w-0 text-sm md:text-base">
+                      Curso {courseIndex + 1}: {course.title}
+                    </h3>
+                    <span class="shrink-0 text-sm md:text-base">{course.credits}</span>
+                  </div>
+                  <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
+                    {course.items.map((item, index) => (
+                      <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span>
+                          <span class="font-bold text-primary">
+                            {course.itemType === 'Módulo' ? `Módulo ${index + 1}:` : `${course.itemType}:`}
+                          </span>{' '}
+                          {item}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
           </div>
 
           <div class="group mx-auto mt-6 max-w-6xl overflow-hidden rounded-lg border border-gray-200 bg-white text-left shadow-md dark:border-gray-700 dark:bg-slate-900">
             <div class="flex min-h-[5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300">
-              <h3 class="text-sm md:text-base">Trabajo Final: «Proyecto de Impacto»</h3>
-              <span class="shrink-0 text-sm md:text-base">8 ECTS</span>
+              <h3 class="text-sm md:text-base">{finalProject.title}</h3>
+              <span class="shrink-0 text-sm md:text-base">{finalProject.credits}</span>
             </div>
             <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
-              <p class="px-4 py-4">
-                Al final del curso se realiza un Trabajo Final que consiste en desarrollar un Proyecto de Impacto donde
-                se propongan soluciones concretas a problemas complejos del sector. Sus objetivos son:
-              </p>
-              <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
-                <span class="font-bold text-primary">Objetivo 1:</span> Profundizar en las reflexiones individuales
-                sobre los conceptos teóricos y prácticos del programa.
-              </div>
-              <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
-                <span class="font-bold text-primary">Objetivo 2:</span> Aplicar el conocimiento adquirido en el
-                programa a casos reales.
-              </div>
+              <p class="px-4 py-4">{finalProject.description}</p>
+              {
+                finalProject.objectives.map((objective, index) => (
+                  <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span class="font-bold text-primary">Objetivo {index + 1}:</span> {objective}
+                  </div>
+                ))
+              }
             </div>
           </div>
         </Fragment>
