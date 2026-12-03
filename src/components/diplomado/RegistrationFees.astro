@@ -1,11 +1,15 @@
 ---
 import Features2 from '~/components/widgets/Features2.astro';
 
-interface Props {
-  fees: Array<{ title: string; description: string }>;
-}
-
-const { fees } = Astro.props;
+const fees = [
+  { title: 'Tarifa general', description: '<strong>USD $1,787</strong>' },
+  { title: 'Tarifa para exalumnos', description: '<strong>USD $1,683</strong>' },
+  {
+    title: 'Beca del 50%',
+    description: '<strong>US$ 894</strong>',
+    classes: { panel: 'sm:col-span-2 lg:col-span-1' },
+  },
+];
 ---
 
 <Features2
@@ -14,4 +18,11 @@ const { fees } = Astro.props;
   title="Derechos de inscripción"
   columns={3}
   items={fees.map((fee) => ({ ...fee, icon: 'tabler:currency-dollar' }))}
+  classes={{
+    items: {
+      panel: 'items-center text-center',
+      title: 'text-center',
+      description: 'text-center text-3xl md:text-4xl font-extrabold text-primary dark:text-accent',
+    },
+  }}
 />
