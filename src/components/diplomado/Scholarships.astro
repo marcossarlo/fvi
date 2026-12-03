@@ -1,11 +1,26 @@
 ---
 import Features2 from '~/components/widgets/Features2.astro';
 
-interface Props {
-  offers: Array<{ title: string; description: string }>;
-}
-
-const { offers } = Astro.props;
+const offers = [
+  {
+    title: 'Acuerdos corporativos',
+    description: 'Descuentos de hasta el 20% para empresas.',
+  },
+  {
+    title: 'Inscripciones múltiples',
+    description:
+      'Descuentos para inscripciones individuales o de equipos, de hasta el 25% cuando cuatro personas se inscriben juntas en un mismo programa.',
+  },
+  {
+    title: 'Inscripción en varios diplomados',
+    description: 'Al cursar más de un diplomado, se acumulan beneficios de entre el 5% y el 15% de descuento.',
+  },
+  {
+    title: 'Consulta condiciones y becas parciales',
+    description:
+      'Contacta con el <a href="#solicitudes" class="text-primary underline underline-offset-2">equipo de Ventas y Admisión</a> para conocer las condiciones y más detalles.',
+  },
+];
 ---
 
 <Features2

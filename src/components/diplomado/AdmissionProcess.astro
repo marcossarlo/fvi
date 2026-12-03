@@ -1,11 +1,18 @@
 ---
 import Steps from '~/components/widgets/Steps.astro';
 
-interface Props {
-  steps: Array<{ title: string; description: string }>;
-}
-
-const { steps } = Astro.props;
+const steps = [
+  {
+    title: 'Completa la inscripción online',
+    description:
+      '<a href="https://www.fondoverde.org/diplomados/formulario-inscripcion" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">Accede al formulario de inscripción online</a> y envía tus datos.',
+  },
+  {
+    title: 'Solicita una beca parcial, si corresponde',
+    description:
+      'Adjunta a la inscripción la <a href="https://www.fondoverde.org/diplomados/docs/Solicitud-Beca-Diplomados-FV.docx" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">solicitud de beca</a>.',
+  },
+];
 ---
 
 <Steps

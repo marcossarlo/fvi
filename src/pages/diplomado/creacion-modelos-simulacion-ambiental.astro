@@ -279,9 +279,8 @@ const facultyBio = `
         </Fragment>
       </HeroSection>
 
-      <Modality
-        description="Todas las sesiones del programa se imparten online y en directo con el profesor, mediante plataformas certificadas que permiten la interacción en tiempo real. Durante el programa se realizan actividades prácticas y foros de discusión, y se facilitan recursos adicionales. A través de los canales de chat, foros y servicios de mensajería podrás contactar con otros alumnos y realizar consultas a tu tutor."
-      />
+      {/* MODALIDAD */}
+      <Modality />
 
       <HeroSection
         id="profesores-ponentes"
@@ -310,43 +309,9 @@ const facultyBio = `
         ]}
       />
 
-      <Scholarships
-        offers={[
-          {
-            title: 'Acuerdos corporativos',
-            description: 'Descuentos de hasta el 20% para empresas.',
-          },
-          {
-            title: 'Inscripciones múltiples',
-            description:
-              'Descuentos para inscripciones individuales o de equipos, de hasta el 25% cuando cuatro personas se inscriben juntas en un mismo programa.',
-          },
-          {
-            title: 'Inscripción en varios diplomados',
-            description: 'Al cursar más de un diplomado, se acumulan beneficios de entre el 5% y el 15% de descuento.',
-          },
-          {
-            title: 'Consulta condiciones y becas parciales',
-            description:
-              'Contacta con el <a href="#solicitudes" class="text-primary underline underline-offset-2">equipo de Ventas y Admisión</a> para conocer las condiciones y más detalles.',
-          },
-        ]}
-      />
+      <Scholarships />
 
-      <AdmissionProcess
-        steps={[
-          {
-            title: 'Completa la inscripción online',
-            description:
-              '<a href="https://www.fondoverde.org/diplomados/formulario-inscripcion" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">Accede al formulario de inscripción online</a> y envía tus datos.',
-          },
-          {
-            title: 'Solicita una beca parcial, si corresponde',
-            description:
-              'Adjunta a la inscripción la <a href="https://www.fondoverde.org/diplomados/docs/Solicitud-Beca-Diplomados-FV.docx" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">solicitud de beca</a>.',
-          },
-        ]}
-      />
+      <AdmissionProcess />
 
       <PaymentMethods
         paymentOptions={[
