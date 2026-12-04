@@ -5,19 +5,32 @@ const steps = [
   {
     title: 'Completa la inscripción online',
     description:
-      '<a href="https://www.fondoverde.org/diplomados/formulario-inscripcion" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">Accede al formulario de inscripción online</a> y envía tus datos.<br />En caso de que el participante solicite beca parcial debe anexar a la inscripción la solicitud de beca.',
+      '<a href="https://www.fondoverde.org/diplomados/formulario-inscripcion" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">Accede al formulario de inscripción online</a> y envía tus datos.<br /> Si solicitas una beca parcial, descarga la <a href="/docs/Solicitud-Beca-Diplomados-FV.docx" download class="text-primary underline underline-offset-2">solicitud de beca</a> y adjúntala a la inscripción.',
+    icon: 'tabler:file-pencil',
   },
   {
-    title: 'Solicita una beca parcial, si corresponde',
+    title: 'Confirmación de Solicitud',
     description:
-      'Adjunta a la inscripción la <a href="https://www.fondoverde.org/diplomados/docs/Solicitud-Beca-Diplomados-FV.docx" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">solicitud de beca</a>.',
+      'El Departamento de Admisión del <strong>Centro de Formación Profesional Ocupacional (CEFPRO)</strong> de <a href="https://www.fondoverde.org" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">Fondo Verde</a> contacta al participante por correo electrónico para comunicarle que su solicitud ha sido recibida e informarle si ha sido aceptada. También le informa de las fechas del programa, el horario aproximado y los datos bancarios y de facturación necesarios para formalizar la cuota de inscripción.',
+    icon: 'tabler:mail',
+  },
+  {
+    title: 'Procedimiento de Pago',
+    description:
+      'Si la solicitud de beca ha sido aceptada, el participante formaliza el pago de la cuota de inscripción antes del inicio del curso. Este pago es imprescindible para cursar el programa y acceder al material de estudio.',
+    icon: 'tabler:currency-dollar',
+  },
+  {
+    title: 'Acceso al Campus Virtual',
+    description:
+      'Días antes del inicio del programa, el participante recibe un correo electrónico para darse de alta como usuario y acceder al <a href="https://www.fondoverdeopen.net" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">Campus Virtual de Fondo Verde</a>, donde encontrará los cuestionarios y el material de estudio.',
+    icon: 'tabler:device-desktop',
   },
 ];
 ---
 
-<Steps
-  id="proceso-admision"
-  tagline="Proceso de admisión"
-  title="Proceso de admisión"
-  items={steps.map((step) => ({ ...step, icon: 'tabler:arrow-right' }))}
-/>
+<Steps id="proceso-admision" tagline="Proceso de admisión" title="Proceso de admisión" items={steps} >
+  <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+  </Fragment>
+</Steps>
