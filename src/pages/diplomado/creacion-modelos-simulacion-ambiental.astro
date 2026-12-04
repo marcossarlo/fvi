@@ -8,7 +8,6 @@ import Features2 from '~/components/widgets/Features2.astro';
 import HeroSection from '~/components/widgets/HeroSection.astro';
 import FacultyMember from '~/components/widgets/FacultyMember.astro';
 import { faculty } from '~/data/faculty';
-import CallToAction from '~/components/widgets/CallToAction.astro';
 import AcademicRequestForm from '~/components/common/AcademicRequestForm.astro';
 import StudyPlan from '~/components/diplomado/StudyPlan.astro';
 import Modality from '~/components/diplomado/Modality.astro';
@@ -314,20 +313,7 @@ const finalProject = {
       <AdmissionProcess />
 
       {/* MEDIOS DE PAGO */}
-      <PaymentMethods
-        paymentOptions={[
-          {
-            title: 'Tarifa general · USD $1,787',
-            description:
-              'Pago fraccionado en cuatro cuotas de USD 469. <a href="https://www.paypal.com/ncp/payment/BV8LED9TF49MS" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex font-semibold text-primary underline underline-offset-2">Pagar con PayPal</a>',
-          },
-          {
-            title: 'Tarifa con beca del 50% · US$ 894',
-            description:
-              'Pago fraccionado en cuatro cuotas de USD 235. <a href="https://www.paypal.com/ncp/payment/AY7S5V59N6K8J" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex font-semibold text-primary underline underline-offset-2">Pagar con PayPal</a>',
-          },
-        ]}
-      />    
+      <PaymentMethods />
 
       {/* FORMULARIO DE SOLICITUD */}
       <AcademicRequestForm

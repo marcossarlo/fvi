@@ -1,18 +1,40 @@
 ---
 import Features2 from '~/components/widgets/Features2.astro';
 
-interface Props {
-  paymentOptions: Array<{ title: string; description: string }>;
-}
-
-const { paymentOptions } = Astro.props;
+const paymentOptions = [
+  {
+    title: 'Tarjeta de crédito o débito',
+    description:
+      'Se generará un <strong>link de pago vía OpenPay</strong> para realizar el cargo a tu tarjeta de crédito o débito.',
+    icon: 'tabler:credit-card',
+  },
+  {
+    title: 'Giro postal',
+    description:
+      'Realiza el envío por medio de <strong>WESTERN UNION</strong> o <strong>MONEY GRAM</strong>. Para consultar esta opción y recibir los datos necesarios para efectuar el pago, escribe a <a href="mailto:cefpro@fondoverde.org" class="text-primary underline underline-offset-2">cefpro@fondoverde.org</a>.',
+    icon: 'tabler:mail-forward',
+  },
+  {
+    title: 'Transferencia bancaria',
+    description:
+      '<dl class="space-y-2 text-sm"><div><dt class="font-semibold">Titular de la cuenta</dt><dd>Fondo Verde</dd></div><div><dt class="font-semibold">Nombre del banco</dt><dd>Interbank</dd></div><div><dt class="font-semibold">Localidad</dt><dd>La Merced, Chanchamayo, Junín (Perú)</dd></div><div><dt class="font-semibold">N.º de cuenta corriente US$</dt><dd>546-3001611473</dd></div><div><dt class="font-semibold">Código SWIFT</dt><dd>BINPPEPL</dd></div><div><dt class="font-semibold">CCI (Código Cuenta Interbancaria)</dt><dd>003-546-003001611473-95</dd></div></dl>',
+    icon: 'tabler:building-bank',
+  },
+  {
+    title: 'Vía PayPal',
+    description:
+      '<p>Elige el monto de inscripción y haz clic en el botón «Pagar con PayPal». Serás redirigido directamente al sitio web de PayPal para finalizar tu compra. Los montos incluyen las comisiones que cobra PayPal.</p><div class="mt-4 grid gap-4 md:grid-cols-2"><div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700"><h4 class="font-semibold">Tarifa general · USD $1,787</h4><p class="mt-2">Pago fraccionado en cuatro cuotas de USD 469.</p><a href="https://www.paypal.com/ncp/payment/BV8LED9TF49MS" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex font-semibold text-primary underline underline-offset-2">Pagar con PayPal</a></div><div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700"><h4 class="font-semibold">Tarifa con beca del 50% · US$ 894</h4><p class="mt-2">Pago fraccionado en cuatro cuotas de USD 235.</p><a href="https://www.paypal.com/ncp/payment/AY7S5V59N6K8J" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex font-semibold text-primary underline underline-offset-2">Pagar con PayPal</a></div></div>',
+    icon: 'tabler:brand-paypal',
+    classes: { panel: 'sm:col-span-2 lg:col-span-3' },
+  },
+];
 ---
 
 <Features2
   id="medios-de-pago"
   tagline="Medios de Pago"
   title="Medios de Pago"
-  subtitle="Elige la tarifa y la modalidad de pago que prefieras. Los montos indicados para PayPal incluyen sus comisiones."
-  columns={2}
-  items={paymentOptions.map((option) => ({ ...option, icon: 'tabler:brand-paypal' }))}
+  subtitle="Elige la opción que prefieras para realizar el pago de tu inscripción."
+  columns={3}
+  items={paymentOptions}
 />
