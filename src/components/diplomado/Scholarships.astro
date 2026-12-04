@@ -7,44 +7,32 @@ const offers = [
   {
     title: 'Empresas y equipos',
     description:
-      'Acuerdos corporativos con empresas con descuentos de hasta el <strong>20%</strong>. Las inscripciones múltiples, individuales o para equipos, pueden alcanzar un <strong>25%</strong> de descuento cuando cuatro personas se inscriben juntas en un mismo programa. Si cursas más de un diplomado, acumulas beneficios de entre el <strong>5% y el 15%</strong>.',
+      '<span class="block mb-2">&bull; Acuerdos corporativos con empresas: hasta el <strong>20%</strong> de descuento.</span><span class="block mb-2">&bull; Descuentos por inscripciones múltiples, tanto individuales como para equipos: hasta el <strong>25%</strong> si cuatro personas se inscriben juntas a un mismo programa.</span><span class="block">&bull; Si cursas más de un diplomado, acumulas beneficios de entre el <strong>5% y el 15%</strong> de descuento.</span>',
+    icon: 'tabler:building-community',
   },
   {
     title: 'Ex alumnos de Fondo Verde',
     description:
       'Precio especial con un <strong>15% de descuento</strong>. Además, puedes recomendar a dos participantes y ayudarles a obtener un <strong>15% de descuento</strong> a cada uno.',
+    icon: 'tabler:users-group',
   },
   {
     title: 'Becas parciales',
     description:
       'Becas del <strong>50%</strong>, que cubren la mitad del coste del curso. Están disponibles para alumnos de cualquier nacionalidad desde el momento en que son admitidos en alguno de los programas formativos.',
+    icon: 'tabler:award',
   },
 ];
 ---
 
-<Features2
-  id="descuentos-becas"
-  tagline="Descuentos y becas"
-  title="Descuentos y becas"
-  columns={3}
-  items={offers.map((offer) => ({ ...offer, icon: 'tabler:discount-2' }))}
-/>
+<Features2 id="descuentos-becas" tagline="Descuentos y becas" title="Descuentos y becas" columns={3} items={offers} />
 
 <WidgetWrapper containerClass="max-w-7xl mx-auto pt-0 md:pt-0">
-  <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-    <Alert variant="info" classes={{ container: 'h-full mb-0' }}>
-      <a href="#solicitudes" class="font-semibold underline underline-offset-2">Contacta aquí</a>
-      con el equipo de Ventas &amp; Admisión para conocer las condiciones y más detalles.
-    </Alert>
-    <Alert variant="info" classes={{ container: 'h-full mb-0' }}>
-      <a href="#solicitudes" class="font-semibold underline underline-offset-2">Contacta aquí</a>
-      con el equipo de Ventas &amp; Admisión para conocer las condiciones y más detalles.
-    </Alert>
-    <Alert variant="info" classes={{ container: 'h-full mb-0' }}>
-      <a href="#solicitudes" class="font-semibold underline underline-offset-2">Contacta aquí</a>
-      con el equipo de Ventas &amp; Admisión para conocer los criterios y proceso de admisión.
-    </Alert>
-  </div>
+  <Alert variant="info" classes={{ container: 'max-w-4xl mx-auto mb-0' }}>
+    <a href="#solicitudes" class="font-semibold underline underline-offset-2">Contacta aquí</a>
+    con el equipo de Ventas &amp; Admisión para conocer las condiciones y más detalles, así como los criterios y el proceso
+    de admisión.
+  </Alert>
   <Fragment slot="bg">
     <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
   </Fragment>
