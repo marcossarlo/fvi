@@ -1,24 +1,23 @@
 ---
 import Features2 from '~/components/widgets/Features2.astro';
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 
 const offers = [
   {
-    title: 'Acuerdos corporativos',
-    description: 'Descuentos de hasta el 20% para empresas.',
-  },
-  {
-    title: 'Inscripciones múltiples',
+    title: 'Empresas y equipos',
     description:
-      'Descuentos para inscripciones individuales o de equipos, de hasta el 25% cuando cuatro personas se inscriben juntas en un mismo programa.',
+      'Acuerdos corporativos con empresas con descuentos de hasta el <strong>20%</strong>. Las inscripciones múltiples, individuales o para equipos, pueden alcanzar un <strong>25%</strong> de descuento cuando cuatro personas se inscriben juntas en un mismo programa. Si cursas más de un diplomado, acumulas beneficios de entre el <strong>5% y el 15%</strong>.',
   },
   {
-    title: 'Inscripción en varios diplomados',
-    description: 'Al cursar más de un diplomado, se acumulan beneficios de entre el 5% y el 15% de descuento.',
-  },
-  {
-    title: 'Consulta condiciones y becas parciales',
+    title: 'Ex alumnos de Fondo Verde',
     description:
-      'Contacta con el <a href="#solicitudes" class="text-primary underline underline-offset-2">equipo de Ventas y Admisión</a> para conocer las condiciones y más detalles.',
+      'Precio especial con un <strong>15% de descuento</strong>. Además, puedes recomendar a dos participantes y ayudarles a obtener un <strong>15% de descuento</strong> a cada uno.',
+  },
+  {
+    title: 'Becas parciales',
+    description:
+      'Becas del <strong>50%</strong>, que cubren la mitad del coste del curso. Están disponibles para alumnos de cualquier nacionalidad desde el momento en que son admitidos en alguno de los programas formativos.',
   },
 ];
 ---
@@ -27,6 +26,26 @@ const offers = [
   id="descuentos-becas"
   tagline="Descuentos y becas"
   title="Descuentos y becas"
-  columns={2}
+  columns={3}
   items={offers.map((offer) => ({ ...offer, icon: 'tabler:discount-2' }))}
 />
+
+<WidgetWrapper containerClass="max-w-7xl mx-auto pt-0 md:pt-0">
+  <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <Alert variant="info" classes={{ container: 'h-full mb-0' }}>
+      <a href="#solicitudes" class="font-semibold underline underline-offset-2">Contacta aquí</a>
+      con el equipo de Ventas &amp; Admisión para conocer las condiciones y más detalles.
+    </Alert>
+    <Alert variant="info" classes={{ container: 'h-full mb-0' }}>
+      <a href="#solicitudes" class="font-semibold underline underline-offset-2">Contacta aquí</a>
+      con el equipo de Ventas &amp; Admisión para conocer las condiciones y más detalles.
+    </Alert>
+    <Alert variant="info" classes={{ container: 'h-full mb-0' }}>
+      <a href="#solicitudes" class="font-semibold underline underline-offset-2">Contacta aquí</a>
+      con el equipo de Ventas &amp; Admisión para conocer los criterios y proceso de admisión.
+    </Alert>
+  </div>
+  <Fragment slot="bg">
+    <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+  </Fragment>
+</WidgetWrapper>
