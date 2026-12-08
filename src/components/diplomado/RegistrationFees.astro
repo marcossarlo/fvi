@@ -1,5 +1,6 @@
 ---
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Features2 from '~/components/widgets/Features2.astro';
 
 const prices = [
   {
@@ -27,12 +28,17 @@ const prices = [
   },
 ];
 ---
-
-<WidgetWrapper containerClass="max-w-6xl mx-auto py-8 md:py-12">
-  <div id="derechos-de-inscripcion">
-    <h2 class="text-center text-2xl md:text-3xl font-bold text-slate-800 dark:text-white uppercase">
-      Derechos de inscripción
-    </h2>
+<Features2
+  id="derechos-de-inscripcion"
+  tagline="Inscripción"
+  title="Derechos de inscripción"
+>
+   <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+  </Fragment>
+</Features2>
+<WidgetWrapper containerClass="max-w-6xl mx-auto">
+  
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
       {
         prices.map((price) => (
@@ -169,7 +175,7 @@ const prices = [
         ))
       }
     </div>
-  </div>
+
   <Fragment slot="bg">
     <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
   </Fragment>
