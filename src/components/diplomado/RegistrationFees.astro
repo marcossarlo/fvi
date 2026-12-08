@@ -1,44 +1,175 @@
 ---
-import Features2 from '~/components/widgets/Features2.astro';
-import Alert from '~/components/ui/Alert.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 
-const fees = [
-  { title: 'Tarifa general', description: '<strong>USD $1,787</strong>' },
-  { title: 'Tarifa para exalumnos', description: '<strong>USD $1,683</strong>' },
+const prices = [
   {
-    title: 'Beca del 50%',
-    description: '<strong>US$ 894</strong>',
-    classes: { panel: 'sm:col-span-2 lg:col-span-1' },
+    title: 'Tarifa general',
+    cost: '1,876',
+    cashPrice: '1,782.20',
+    monthlyPrice: '469',
+    theme: 'normal',
+  },
+  {
+    title: 'Tarifa con Beca del 50%',
+    cost: '940',
+    cashPrice: '893',
+    monthlyPrice: '235',
+    theme: 'scholarship',
+    badge: 'Beca 50%',
+  },
+  {
+    title: 'Tarifa para exalumnos',
+    cost: '1,770',
+    cashPrice: '1,681.50',
+    monthlyPrice: '442.50',
+    theme: 'alumni',
+    badge: 'Exalumnos',
   },
 ];
 ---
 
-<Features2
-  id="derechos-de-inscripcion"
-  tagline="Inscripción"
-  title="Derechos de inscripción"
-  columns={3}
-  items={fees.map((fee) => ({ ...fee, icon: 'tabler:currency-dollar' }))}
-  classes={{
-    items: {
-      panel:
-        'items-center text-center rounded-lg border border-slate-300 pt-4 pb-4 bg-white dark:bg-slate-800 dark:border-slate-700',
-      title: 'text-center',
-      description: 'text-center text-3xl md:text-4xl font-extrabold text-primary dark:text-accent',
-    },
-  }}
->
-  <Fragment slot="bg">
-    <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
-  </Fragment>
-</Features2>
+<WidgetWrapper containerClass="max-w-6xl mx-auto py-8 md:py-12">
+  <div id="derechos-de-inscripcion">
+    <h2 class="text-center text-2xl md:text-3xl font-bold text-slate-800 dark:text-white uppercase">
+      Derechos de inscripción
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+      {
+        prices.map((price) => (
+          <div
+            class:list={[
+              'flex flex-col bg-white dark:bg-slate-900 rounded-lg shadow-lg border overflow-hidden transition-transform duration-300 hover:-translate-y-1',
+              price.theme === 'normal' && 'border-slate-400 dark:border-slate-700',
+              price.theme === 'scholarship' && 'border-secondary shadow-xl relative md:scale-105 z-10',
+              price.theme === 'alumni' && 'border-primary relative',
+            ]}
+          >
+            {price.badge && (
+              <div
+                class:list={[
+                  'absolute top-0 right-0 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg z-20 uppercase tracking-wider shadow-sm',
+                  price.theme === 'scholarship' && 'bg-secondary',
+                  price.theme === 'alumni' && 'bg-primary',
+                ]}
+              >
+                {price.badge}
+              </div>
+            )}
+            <div
+              class:list={[
+                'p-4 text-center border-b',
+                price.theme === 'normal' && 'bg-gray-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700',
+                price.theme === 'scholarship' &&
+                  'bg-orange-100/80 dark:bg-slate-800 border-orange-300 dark:border-slate-700',
+                price.theme === 'alumni' && 'bg-green-50 dark:bg-slate-800 border-green-400 dark:border-slate-700',
+              ]}
+            >
+              <h3
+                class:list={[
+                  'text-xl font-bold uppercase',
+                  price.theme === 'normal' && 'text-slate-800 dark:text-white',
+                  price.theme === 'scholarship' && 'text-secondary',
+                  price.theme === 'alumni' && 'text-primary',
+                ]}
+              >
+                {price.title}
+              </h3>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div class="text-center pb-4 border-b border-gray-200 dark:border-slate-700">
+                <span class="text-sm font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide">
+                  Costo del diplomado
+                </span>
+                <div class="mt-2">
+                  <span class="font-bold text-2xl text-slate-800 dark:text-slate-200">{price.cost}</span>{' '}
+                  <span class="text-slate-600 dark:text-slate-400">USD</span>
+                </div>
+              </div>
 
-<WidgetWrapper containerClass="max-w-7xl mx-auto pt-0 md:pt-0">
-  <Alert variant="info" classes={{ container: 'mb-0' }}>
-    <a href="#solicitudes" class="font-semibold underline underline-offset-2"> Consúltenos </a>
-    acerca de nuestros acuerdos corporativos, cuotas para inscripciones múltiples y becas parciales.
-  </Alert>
+              <div class="mt-6 flex flex-col gap-4">
+                <div
+                  class:list={[
+                    'p-4 rounded-lg border text-center',
+                    price.theme === 'normal' &&
+                      'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700',
+                    price.theme === 'scholarship' &&
+                      'bg-orange-50/50 dark:bg-slate-800/50 border-orange-100 dark:border-slate-700',
+                    price.theme === 'alumni' &&
+                      'bg-green-50/50 dark:bg-slate-800/50 border-green-300 dark:border-slate-700',
+                  ]}
+                >
+                  <span
+                    class:list={[
+                      'text-xs font-bold uppercase block mb-1',
+                      price.theme === 'normal' && 'text-primary',
+                      price.theme === 'scholarship' && 'text-secondary',
+                      price.theme === 'alumni' && 'text-primary',
+                    ]}
+                  >
+                    Alternativa 1: Al Contado
+                  </span>
+                  <span class="text-sm text-muted block mb-2">(Descuento del 5%)</span>
+                  <span class="font-bold text-xl text-slate-800 dark:text-slate-200">{price.cashPrice}</span>{' '}
+                  <span class="text-sm text-slate-600 dark:text-slate-400">USD</span>
+                </div>
+
+                <div
+                  class:list={[
+                    'p-4 rounded-lg border',
+                    price.theme === 'normal' &&
+                      'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700',
+                    price.theme === 'scholarship' &&
+                      'bg-orange-50/50 dark:bg-slate-800/50 border-orange-100 dark:border-slate-700',
+                    price.theme === 'alumni' &&
+                      'bg-green-50/50 dark:bg-slate-800/50 border-green-300 dark:border-slate-700',
+                  ]}
+                >
+                  <div
+                    class:list={[
+                      'text-center border-b pb-2 mb-3',
+                      price.theme === 'normal' && 'border-slate-200 dark:border-slate-700',
+                      price.theme === 'scholarship' && 'border-orange-100 dark:border-slate-700',
+                      price.theme === 'alumni' && 'border-green-100 dark:border-slate-700',
+                    ]}
+                  >
+                    <span
+                      class:list={[
+                        'text-xs font-bold uppercase',
+                        price.theme === 'normal' && 'text-primary',
+                        price.theme === 'scholarship' && 'text-secondary',
+                        price.theme === 'alumni' && 'text-primary',
+                      ]}
+                    >
+                      Alternativa 2: Financiado
+                    </span>
+                  </div>
+                  <div class="flex justify-between items-center text-sm py-1">
+                    <span class="text-muted font-bold dark:text-slate-400">Cuotas:</span>
+                    <span class="font-bold bg-muted text-white dark:bg-slate-700 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-600">
+                      4
+                    </span>
+                  </div>
+                  <div class="flex justify-between items-center text-sm py-1 mt-1">
+                    <span class="text-muted font-bold dark:text-slate-400">Mensual:</span>
+                    <span
+                      class:list={[
+                        'font-bold text-lg',
+                        price.theme === 'normal' && 'text-slate-800 dark:text-slate-200',
+                        price.theme === 'scholarship' && 'text-secondary',
+                        price.theme === 'alumni' && 'text-primary',
+                      ]}
+                    >
+                      {price.monthlyPrice} <span class="text-xs font-normal">USD</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
   <Fragment slot="bg">
     <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
   </Fragment>
