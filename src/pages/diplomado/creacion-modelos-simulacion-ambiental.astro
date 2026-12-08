@@ -6,6 +6,7 @@ import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
 import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import HeroSection from '~/components/widgets/HeroSection.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import FacultyMember from '~/components/widgets/FacultyMember.astro';
 import { faculty } from '~/data/faculty';
 import AcademicRequestForm from '~/components/common/AcademicRequestForm.astro';
@@ -41,7 +42,7 @@ const tabs = [
   { id: 'proceso-admision', label: '8. Proceso de admisión' },
   { id: 'evaluacion-titulacion', label: '9. Evaluación y Titulación' },
   { id: 'descuentos-becas', label: '10. Descuentos y becas' },
-  { id: 'derechos-de-inscripcion', label: '11. Derechos de inscripción' },   
+  { id: 'derechos-de-inscripcion', label: '11. Derechos de inscripción' },
   { id: 'medios-de-pago', label: '12. Medios de Pago' },
 ];
 
@@ -221,61 +222,58 @@ const finalProject = {
       <StudyPlan />
 
       {/* CURRICULO */}
-      <HeroSection
-        id="curriculo-del-programa"
-        tagline="Currículo"
-        title="Currículo del programa"
-        subtitle="El currículo del programa de diplomado se organiza en cursos y un Trabajo Final."
-      >
-        <Fragment slot="content">
-          <div class="mx-auto mt-8 grid max-w-6xl items-start gap-6 text-left lg:grid-cols-2">
+      <WidgetWrapper id="curriculo-del-programa" containerClass="max-w-7xl mx-auto pt-0">
+        <div class="mx-auto grid max-w-6xl items-start gap-6 text-left lg:grid-cols-2">
+          {
+            curriculumCourses.map((course, courseIndex) => (
+              <div class="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-700 dark:bg-slate-900">
+                <div class="flex min-h-[5.5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300 lg:min-h-[5rem]">
+                  <h3 class="min-w-0 text-sm md:text-base">
+                    Curso {courseIndex + 1}: {course.title}
+                  </h3>
+                  <span class="shrink-0 text-sm md:text-base">{course.credits}</span>
+                </div>
+                <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
+                  {course.items.map((item, index) => (
+                    <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
+                      <span>
+                        <span class="font-bold text-primary">
+                          {course.itemType === 'Módulo' ? `Módulo ${index + 1}:` : `${course.itemType}:`}
+                        </span>{' '}
+                        {item}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div
+          class="group mx-auto mt-6 max-w-6xl overflow-hidden rounded-lg border border-gray-200 bg-white text-left shadow-md dark:border-gray-700 dark:bg-slate-900"
+        >
+          <div
+            class="flex min-h-[5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300"
+          >
+            <h3 class="text-sm md:text-base">{finalProject.title}</h3>
+            <span class="shrink-0 text-sm md:text-base">{finalProject.credits}</span>
+          </div>
+          <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
+            <p class="px-4 py-4">{finalProject.description}</p>
             {
-              curriculumCourses.map((course, courseIndex) => (
-                <div class="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-700 dark:bg-slate-900">
-                  <div class="flex min-h-[5.5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300 lg:min-h-[5rem]">
-                    <h3 class="min-w-0 text-sm md:text-base">
-                      Curso {courseIndex + 1}: {course.title}
-                    </h3>
-                    <span class="shrink-0 text-sm md:text-base">{course.credits}</span>
-                  </div>
-                  <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
-                    {course.items.map((item, index) => (
-                      <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
-                        <span>
-                          <span class="font-bold text-primary">
-                            {course.itemType === 'Módulo' ? `Módulo ${index + 1}:` : `${course.itemType}:`}
-                          </span>{' '}
-                          {item}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+              finalProject.objectives.map((objective, index) => (
+                <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <span class="font-bold text-primary">Objetivo {index + 1}:</span> {objective}
                 </div>
               ))
             }
           </div>
-
-          <div class="group mx-auto mt-6 max-w-6xl overflow-hidden rounded-lg border border-gray-200 bg-white text-left shadow-md dark:border-gray-700 dark:bg-slate-900">
-            <div class="flex min-h-[5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300">
-              <h3 class="text-sm md:text-base">{finalProject.title}</h3>
-              <span class="shrink-0 text-sm md:text-base">{finalProject.credits}</span>
-            </div>
-            <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
-              <p class="px-4 py-4">{finalProject.description}</p>
-              {
-                finalProject.objectives.map((objective, index) => (
-                  <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <span class="font-bold text-primary">Objetivo {index + 1}:</span> {objective}
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </Fragment>
+        </div>
         <Fragment slot="bg">
           <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
         </Fragment>
-      </HeroSection>
+      </WidgetWrapper>
 
       {/* MODALIDAD */}
       <Modality />
