@@ -38,10 +38,10 @@ const tabs = [
   { id: 'curriculo-del-programa', label: '5. Currículo del programa' },
   { id: 'modalidad', label: '6. Modalidad' },
   { id: 'profesores-ponentes', label: '7. Profesores y ponentes' },
-  { id: 'evaluacion-titulacion', label: '8. Evaluación y Titulación' },
+  { id: 'proceso-admision', label: '8. Proceso de admisión' },
+  { id: 'evaluacion-titulacion', label: '9. Evaluación y Titulación' },
   { id: 'descuentos-becas', label: '10. Descuentos y becas' },
-  { id: 'derechos-de-inscripcion', label: '9. Derechos de inscripción' },  
-  { id: 'proceso-admision', label: '11. Proceso de admisión' },
+  { id: 'derechos-de-inscripcion', label: '11. Derechos de inscripción' },   
   { id: 'medios-de-pago', label: '12. Medios de Pago' },
 ];
 
@@ -300,6 +300,10 @@ const finalProject = {
           </FacultyMember>
         ))
       }
+
+      {/* PROCESO DE ADMISIÓN */}
+      <AdmissionProcess />
+
       {/* EVALUACIÓN Y TITULACIÓN */}
       <AssessmentAndCertification />
 
@@ -308,9 +312,6 @@ const finalProject = {
 
       {/* DERECHOS DE INSCRIPCIÓN */}
       <RegistrationFees />      
-
-      {/* PROCESO DE ADMISIÓN */}
-      <AdmissionProcess />
 
       {/* MEDIOS DE PAGO */}
       <PaymentMethods />
