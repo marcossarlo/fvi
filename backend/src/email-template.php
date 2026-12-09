@@ -18,12 +18,14 @@ function buildEmailContent(array $submission): array
         'master' => 'Nueva solicitud de información sobre maestría',
         'phd' => 'Nueva solicitud de información sobre doctorado',
         'postdoc' => 'Nueva solicitud de información sobre posdoctorado',
+        'diploma' => 'Nueva solicitud de información sobre diplomado',
     ];
     $headings = [
         'contact' => 'Nueva consulta de contacto',
         'master' => 'Nueva solicitud de información sobre maestría',
         'phd' => 'Nueva solicitud de información sobre doctorado',
         'postdoc' => 'Nueva solicitud de información sobre posdoctorado',
+        'diploma' => 'Nueva solicitud de información sobre diplomado',
     ];
 
     $rows = [

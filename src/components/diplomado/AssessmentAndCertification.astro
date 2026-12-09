@@ -1,0 +1,58 @@
+---
+import Features from '~/components/widgets/Features.astro';
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+export interface Props {
+  credits: string;
+}
+
+const { credits } = Astro.props;
+---
+
+<Features
+  id="evaluacion-titulacion"
+  tagline="Evaluación y Titulación"
+  title="Evaluación y Titulación"
+  columns={2}
+  items={[
+    {
+      title: 'Evaluación',
+      description:
+        'Los participantes son evaluados de forma continua durante todo el período lectivo. Se tienen en cuenta, cuando corresponde, la participación en los foros, los trabajos escritos y los cuestionarios de evaluación de cada curso. Además, deben presentar un <strong>Trabajo Final individual</strong>, tutorizado por un profesional experto en el área.',
+      icon: 'tabler:clipboard-check',
+    },
+    {
+      title: 'Titulación',
+      description: `Al finalizar el programa académico y aprobar el Trabajo Final, se expedirá un diploma que acredita haber cursado el programa. <br><br>Comprende <strong>${credits}</strong>; un crédito ECTS equivale a 25 horas de trabajo.`,
+      icon: 'tabler:certificate',
+    },
+  ]}
+>
+  <Fragment slot="bg">
+    <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+  </Fragment>
+</Features>
+
+<WidgetWrapper containerClass="max-w-5xl mx-auto pt-0 md:pt-0">
+  <Alert variant="success" title="Expedición del diploma">
+    El diploma es expedido por <strong>Fondo Verde España</strong>, inscrito en el Registro de Entidades Colaboradoras
+    de la Junta de Castilla y León (España) en materia de Formación Profesional Ocupacional, con el número <strong
+      >11001</strong
+    >. Se envía en formato electrónico al correo del estudiante una vez aprobado el programa.
+  </Alert>
+  <Alert variant="info" title="Legalización y apostilla de documentos">
+    Desde España se realiza el proceso de apostilla de La Haya y la legitimación de firmas. Consulta la
+    <a
+      href="https://www.fondoverde.org/apostilla"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-semibold text-primary underline underline-offset-2"
+    >
+      información sobre legalización y apostilla de documentos de Fondo Verde
+    </a>.
+  </Alert>
+  <Fragment slot="bg">
+    <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+  </Fragment>
+</WidgetWrapper>

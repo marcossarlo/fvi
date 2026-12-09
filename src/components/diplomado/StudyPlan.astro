@@ -1,0 +1,20 @@
+---
+import HeroSection from '~/components/widgets/HeroSection.astro';
+
+export interface Props {
+  duration: string;
+  totalCredits: string;
+  coreCredits: string;
+  projectCredits: string;
+  projectTitle: string;
+}
+
+const { duration, totalCredits, coreCredits, projectCredits, projectTitle } = Astro.props;
+---
+
+<HeroSection
+  id="malla-academica"
+  tagline="Malla académica"
+  title="Malla académica"
+  subtitle={`El programa tiene una duración de ${duration} y ofrece <strong>${totalCredits} créditos ECTS</strong>. El plan de estudios se divide en dos segmentos: una <strong>primera fase de ${coreCredits} ECTS</strong>, que recorre las materias fundamentales, y una <strong>segunda fase de ${projectCredits} créditos ECTS</strong>, «<strong>${projectTitle}</strong>», orientada a identificar un problema, proponer una solución y aplicar las herramientas adquiridas en los módulos. <br /><br /> El currículo del programa de diplomado se precisa a continuación:`}
+/>

@@ -148,6 +148,7 @@ $successMessages = [
     'master' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
     'phd' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
     'postdoc' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
+    'diploma' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
 ];
 
 respond(200, ['ok' => true, 'message' => $successMessages[$submission['form_type']]]);

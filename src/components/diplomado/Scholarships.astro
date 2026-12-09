@@ -1,0 +1,38 @@
+---
+import Features2 from '~/components/widgets/Features2.astro';
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+const offers = [
+  {
+    title: 'Empresas y equipos',
+    description:
+      '<ul class="ml-5 list-disc space-y-2"><li>Acuerdos corporativos con empresas: hasta el <strong>20%</strong> de descuento.</li><li>Descuentos por inscripciones múltiples, tanto a nivel individual como para equipos, que pueden llegar al <strong>25%</strong> si cuatro personas se inscriben juntas a un mismo programa.</li><li>Si cursas más de un diplomado, irás acumulando beneficios que pueden ir desde el <strong>5% hasta el 15%</strong> de descuento.</li></ul>',
+    icon: 'tabler:building-community',
+    classes: { panel: 'bg-sky-100 dark:bg-sky-950' },
+  },
+  {
+    title: 'Ex alumnos de Fondo Verde',
+    description:
+      'Precio especial con un <strong>15% de descuento</strong>. Además, puedes recomendar a dos participantes y ayudarles a obtener un <strong>15% de descuento</strong> a cada uno.',
+    icon: 'tabler:users-group',
+    classes: { panel: 'bg-emerald-100 dark:bg-emerald-950' },
+  },
+  {
+    title: 'Becas parciales',
+    description:
+      'Becas del <strong>50%</strong>, que cubren la mitad del coste del curso. Están disponibles para alumnos de cualquier nacionalidad desde el momento en que son admitidos en alguno de los programas formativos.',
+    icon: 'tabler:award',
+    classes: { panel: 'bg-lime-50 dark:bg-lime-950' },
+  },
+];
+---
+
+<Features2 id="descuentos-becas" tagline="Descuentos y becas" title="Descuentos y becas" columns={3} items={offers} />
+
+<WidgetWrapper containerClass="max-w-7xl mx-auto pt-0 md:pt-0">
+  <Alert variant="info" classes={{ container: 'mb-0' }}>
+    <a href="#solicitudes" class="font-semibold underline underline-offset-2">Contacta aquí</a>
+    con el equipo de Ventas &amp; Admisión para conocer las condiciones y más detalles, así como los criterios y el proceso de admisión.
+  </Alert>
+</WidgetWrapper>
