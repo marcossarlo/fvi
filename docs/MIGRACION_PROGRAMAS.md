@@ -15,24 +15,30 @@ Durante el proceso de vuelco de información hacia los componentes `.astro`, la 
 ## Fases del Flujo de Trabajo
 
 ### 1. Extracción automatizada (Scraping)
+
 Se utiliza un script de Python temporal (`extract.py`) para consumir la URL del programa original e identificar las pestañas (tabs) y acordeones.
+
 - Se debe extraer usando `BeautifulSoup` buscando clases como `tab-pane` y `accordion-item`.
 - El resultado se guarda en un archivo de texto limpio (ej. `temp_data.txt`).
 
 ### 2. Estructuración y Tipado (Generación de TypeScript)
+
 El contenido curricular suele requerir transformación a arrays y objetos TypeScript.
+
 - Se crea otro script temporal en Python (`fix_ts.py`) que usa expresiones regulares para leer `temp_data.txt` y generar el código TS.
 - Se debe exportar un objeto que cumpla con la interfaz requerida (ej. `ProgramCurriculum`, `ResearchCurriculum`) hacia un archivo en `src/data/masters/` o `src/data/phd/`.
 
 ### 3. Mapeo del Profesorado
+
 - Leer la sección de "Profesorado" extraída.
 - Cruzar los nombres de los docentes con los IDs existentes en `src/data/faculty.ts`.
 - Anotar los IDs (`'angel-guillemes'`, `'juan-silva'`, etc.) para inyectarlos iterativamente en el componente Astro.
 
 ### 4. Construcción de la Página Astro (`.astro`)
+
 - Crear el componente en `src/pages/[categoria]/[nombre-del-programa].astro`.
 - Utilizar el **Layout principal** (`Layout`) y los **Widgets** estándar de AstroWind:
-  - `HeroPrograms`: Para el encabezado, título, imagen y *tagline*.
+  - `HeroPrograms`: Para el encabezado, título, imagen y _tagline_.
   - `StatsData`: Para los datos estadísticos generales.
   - `ProgramTOC`: Para la tabla de contenidos lateral.
   - `Content` y `Features2` / `Features`: Para las secciones de objetivos, beneficios, campos de acción, etc.
@@ -41,11 +47,13 @@ El contenido curricular suele requerir transformación a arrays y objetos TypeSc
   - Snippets de matrícula (`Scholarship`, `Admission`, `Payments`, etc.).
 
 ### 5. Validación y Limpieza
+
 - Ejecutar terminal: `npm run build`.
 - Si existen errores (ej. un `tabler:icon` que no existe o un property undefined), solucionarlos mediante `sed` o reeditando el archivo.
 - Una vez que la build es existosa (Exit Code 0), **eliminar** obligatoriamente los archivos `.py` y `.txt` temporales creados en los pasos 1 y 2.
 
 ## Notas importantes para la IA
+
 - **Nunca hacer copy-paste manual a ciegas** para partes extensas como la malla curricular, siempre utilizar código para estructurarlo y evitar errores humanos.
 - Mantener los estilos de color dictados en `copilot-instructions.md`.
 - Cada página del programa debe contar con los metadatos (`title`, `description`, `keywords`).
@@ -80,7 +88,7 @@ import { nombreExportado } from '~/data/diplomado';
    - Contenido particular, como presentación, público objetivo, ventajas, docente, plan de estudios y proyecto final. Colocarlo en la ficha del nuevo diplomado.
    - Sección exclusiva, que solo aparece en ese diplomado. Añadir sus datos al tipo `DiplomaProgramData` (o a un tipo específico importado por este) y renderizarla condicionalmente en `ProgramPage.astro`. Si requiere una presentación independiente, crear un componente Astro reutilizable para esa sección; no clonar la página completa.
 3. **Mapear el profesorado.** Buscar cada docente en `src/data/faculty.ts`. Usar sus IDs en `facultyIds` y `presentation.facultyId`; no volver a copiar su biografía ni crear datos de perfil duplicados. Si el docente no existe en el registro, confirmar la información y agregarlo siguiendo el patrón de ese archivo.
-4. **Crear la ficha tipada.** Crear `src/data/diplomado/<slug>.ts` y exportar el objeto con tipo `DiplomaProgramData`. Usar como `name` el nombre oficial limpio, sin sufijos SEO como `| Fondo Verde`; `metadata.title` sí puede incluir ese sufijo. Completar hero, pestañas, presentación, ventajas, público, plan, cursos y trabajo final con los datos verificados. Usar rutas locales para imágenes existentes en `src/assets/images/`.
+4. **Crear la ficha tipada.** Crear `src/data/diplomado/<slug>.ts` y exportar el objeto con tipo `DiplomaProgramData`. Usar como `name` el nombre oficial limpio. En `metadata.title`, incluir solo el título del programa, sin sufijos de marca como `| Fondo Verde`; Astro agrega automáticamente el sufijo configurado `— Fondo Verde Institute`. Usar etiquetas breves en las pestañas para que quepan en una línea; para `por-que-elegir`, usar `¿Por qué elegirnos?`. Completar hero, pestañas, presentación, ventajas, público, plan, cursos y trabajo final con los datos verificados. Usar rutas locales para imágenes existentes en `src/assets/images/`.
 5. **Registrar el programa.** Importar y exportar la nueva ficha en `src/data/diplomado/index.ts`, y añadirla a `diplomaPrograms`. Esa lista alimenta el selector del formulario compartido.
 6. **Crear la ruta.** Crear `src/pages/diplomado/<slug>.astro` con el patrón del ejemplo anterior, importando la ficha correcta. La plantilla ya presenta las secciones comunes y sus componentes; no mover la información particular de vuelta a esta página.
 7. **Sincronizar la validación del formulario.** Añadir el valor exacto de `name` a `ACADEMIC_PROGRAMS['diploma']` en `backend/src/validation.php`. El formulario ya usa el tipo `diploma`; no inventar un `form_type` nuevo por cada programa. Verificar que la opción visible en el formulario coincide exactamente con el nombre que acepta el backend. Ejecutar `php backend/tests/validation-test.php`.

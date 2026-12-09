@@ -136,6 +136,17 @@ expect(
     $diploma['recipient'] === 'marcos.sarmiento@fondoverde.org',
     'Diploma submissions must be sent to the test mailbox.'
 );
+$newDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Medicina de la Conservación y Biodiversidad',
+    'objective' => 'asesoria',
+]));
+expect(
+    $newDiploma['program'] === 'Diplomado en Medicina de la Conservación y Biodiversidad',
+    'Diploma submissions must accept the official program name.'
+);
 expect(
     buildEmailContent($diploma)['subject'] === 'Nueva solicitud de información sobre diplomado',
     'Diploma email subject must identify the program type.'

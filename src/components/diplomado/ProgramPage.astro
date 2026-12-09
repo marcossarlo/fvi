@@ -119,26 +119,25 @@ const facultyList = program.facultyIds.map((id) => faculty[id]);
               </div>
             ))
           }
-        </div>
-
-        <div
-          class="group mx-auto mt-6 max-w-6xl overflow-hidden rounded-lg border border-gray-200 bg-white text-left shadow-md dark:border-gray-700 dark:bg-slate-900"
-        >
           <div
-            class="flex min-h-[5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300"
+            class="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-700 dark:bg-slate-900"
           >
-            <h3 class="text-sm md:text-base">{program.finalProject.title}</h3>
-            <span class="shrink-0 text-sm md:text-base">{program.finalProject.credits}</span>
-          </div>
-          <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
-            <p class="px-4 py-4">{program.finalProject.description}</p>
-            {
-              program.finalProject.objectives.map((objective, index) => (
-                <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
-                  <span class="font-bold text-primary">Objetivo {index + 1}:</span> {objective}
-                </div>
-              ))
-            }
+            <div
+              class="flex min-h-[5.5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300 lg:min-h-[5rem]"
+            >
+              <h3 class="min-w-0 text-sm md:text-base">{program.finalProject.title}</h3>
+              <span class="shrink-0 text-sm md:text-base">{program.finalProject.credits}</span>
+            </div>
+            <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
+              <p class="px-4 py-4">{program.finalProject.description}</p>
+              {
+                program.finalProject.objectives.map((objective, index) => (
+                  <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span class="font-bold text-primary">Objetivo {index + 1}:</span> {objective}
+                  </div>
+                ))
+              }
+            </div>
           </div>
         </div>
         <Fragment slot="bg">
