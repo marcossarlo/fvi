@@ -1,6 +1,6 @@
-# Flujo de Trabajo para Migración de Programas (Doctorados y Maestrías)
+# Flujo de Trabajo para Migración de Programas Académicos
 
-Este documento describe el procedimiento estandarizado para migrar programas académicos desde el sitio antiguo de Joomla a la nueva plataforma en Astro. Debe ser consultado por el asistente de IA antes de iniciar la migración masiva de Maestrías u otros programas.
+Este documento describe el procedimiento estandarizado para migrar programas académicos desde el sitio antiguo de Joomla a la nueva plataforma en Astro. Debe ser consultado por el asistente de IA antes de iniciar la migración de diplomados, maestrías o doctorados.
 
 ## Criterios Editoriales y Adaptación de Contenido
 
@@ -49,3 +49,47 @@ El contenido curricular suele requerir transformación a arrays y objetos TypeSc
 - **Nunca hacer copy-paste manual a ciegas** para partes extensas como la malla curricular, siempre utilizar código para estructurarlo y evitar errores humanos.
 - Mantener los estilos de color dictados en `copilot-instructions.md`.
 - Cada página del programa debe contar con los metadatos (`title`, `description`, `keywords`).
+
+## Creación de diplomados con plantilla compartida
+
+Los diplomados usan una estructura distinta a las páginas individuales de maestrías y doctorados. No se debe copiar toda la página Astro del diplomado anterior. La plantilla común está en `src/components/diplomado/ProgramPage.astro`; los datos propios de cada programa viven en un archivo TypeScript independiente y tipado.
+
+### Archivos y responsabilidades
+
+- `src/types/diplomado.ts`: define `DiplomaProgramData`, el contrato requerido por cada diplomado, y `DiplomaCommonData`, los datos compartidos.
+- `src/data/diplomado/<slug>.ts`: contiene el contenido y los valores específicos del diplomado.
+- `src/data/diplomado/common.ts`: contiene lo que actualmente comparten todos los diplomados, como estadísticas de convocatoria y derechos de inscripción. Los cambios aquí afectan a todos.
+- `src/data/diplomado/index.ts`: registra y exporta las fichas de los diplomados y crea la lista `diplomaPrograms` que usa el selector del formulario.
+- `src/components/diplomado/ProgramPage.astro`: presenta el contenido usando la estructura y los componentes compartidos. Mantener aquí el diseño y la lógica de presentación; no copiarlo por programa.
+- `src/pages/diplomado/<slug>.astro`: conecta la URL con su ficha y la plantilla. Debe ser delgada, siguiendo este patrón:
+
+```astro
+---
+import DiplomaProgramPage from '~/components/diplomado/ProgramPage.astro';
+import { nombreExportado } from '~/data/diplomado';
+---
+
+<DiplomaProgramPage program={nombreExportado} />
+```
+
+### Pasos para añadir un diplomado
+
+1. **Verificar la fuente original.** Consultar la página oficial del diplomado y extraer su contenido real antes de redactar. Confirmar con especial cuidado nombre oficial, convocatoria, duración, créditos, fechas, cursos, docente, precios, descuentos, inscripción, pagos y enlaces. No inferir datos por similitud con otros programas.
+2. **Clasificar el contenido.** Revisar `ProgramPage.astro` y distinguir entre:
+   - Secciones comunes, identificadas con el comentario `(common)` o implementadas por componentes comunes. No duplicar su presentación ni volver a declarar datos que ya están en `common.ts`.
+   - Contenido particular, como presentación, público objetivo, ventajas, docente, plan de estudios y proyecto final. Colocarlo en la ficha del nuevo diplomado.
+   - Sección exclusiva, que solo aparece en ese diplomado. Añadir sus datos al tipo `DiplomaProgramData` (o a un tipo específico importado por este) y renderizarla condicionalmente en `ProgramPage.astro`. Si requiere una presentación independiente, crear un componente Astro reutilizable para esa sección; no clonar la página completa.
+3. **Mapear el profesorado.** Buscar cada docente en `src/data/faculty.ts`. Usar sus IDs en `facultyIds` y `presentation.facultyId`; no volver a copiar su biografía ni crear datos de perfil duplicados. Si el docente no existe en el registro, confirmar la información y agregarlo siguiendo el patrón de ese archivo.
+4. **Crear la ficha tipada.** Crear `src/data/diplomado/<slug>.ts` y exportar el objeto con tipo `DiplomaProgramData`. Usar como `name` el nombre oficial limpio, sin sufijos SEO como `| Fondo Verde`; `metadata.title` sí puede incluir ese sufijo. Completar hero, pestañas, presentación, ventajas, público, plan, cursos y trabajo final con los datos verificados. Usar rutas locales para imágenes existentes en `src/assets/images/`.
+5. **Registrar el programa.** Importar y exportar la nueva ficha en `src/data/diplomado/index.ts`, y añadirla a `diplomaPrograms`. Esa lista alimenta el selector del formulario compartido.
+6. **Crear la ruta.** Crear `src/pages/diplomado/<slug>.astro` con el patrón del ejemplo anterior, importando la ficha correcta. La plantilla ya presenta las secciones comunes y sus componentes; no mover la información particular de vuelta a esta página.
+7. **Sincronizar la validación del formulario.** Añadir el valor exacto de `name` a `ACADEMIC_PROGRAMS['diploma']` en `backend/src/validation.php`. El formulario ya usa el tipo `diploma`; no inventar un `form_type` nuevo por cada programa. Verificar que la opción visible en el formulario coincide exactamente con el nombre que acepta el backend. Ejecutar `php backend/tests/validation-test.php`.
+8. **Revisar contenido y enlaces.** Confirmar que todas las pestañas de `tabs` enlacen a IDs existentes, que los botones lleven a rutas válidas y que precios, identificadores de pago y datos bancarios correspondan al programa y a la fuente aprobada. No copiar IDs de pago de otro curso sin confirmación.
+9. **Validar antes de entregar.** Ejecutar `npm run check:astro` y `npm run build`. Verificar que la ruta nueva se genera en `dist/diplomado/<slug>/`. Ejecutar Prettier para los archivos modificados y revisar `git diff --check`.
+
+### Reglas para los datos compartidos
+
+- Si cambia una fecha, modalidad, duración o crédito que sea común a todos, editar `src/data/diplomado/common.ts` una sola vez; no replicar el cambio en cada ficha.
+- Los derechos de inscripción están centralizados en `common.ts` mientras sean iguales para todos. Si un diplomado tiene una excepción aprobada, modelarla de forma explícita y opcional en el tipo de datos, con un valor predeterminado común en la plantilla. No duplicar todo el bloque de precios.
+- Si una sección común necesita mostrar un valor particular del programa, pasar ese valor tipado desde la ficha a la sección común, como se hace con los datos de `studyPlan`.
+- No eliminar ni debilitar tipos para acomodar contenido incierto. Verificar el dato original o dejar fuera el campo/sección que no pueda confirmarse.
