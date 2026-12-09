@@ -147,6 +147,17 @@ expect(
     $newDiploma['program'] === 'Diplomado en Medicina de la Conservación y Biodiversidad',
     'Diploma submissions must accept the official program name.'
 );
+$rehabilitacionDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Rehabilitación Ambiental Terrestre',
+    'objective' => 'asesoria',
+]));
+expect(
+    $rehabilitacionDiploma['program'] === 'Diplomado en Rehabilitación Ambiental Terrestre',
+    'Diploma submissions must accept the official rehabilitation program name.'
+);
 expect(
     buildEmailContent($diploma)['subject'] === 'Nueva solicitud de información sobre diplomado',
     'Diploma email subject must identify the program type.'
