@@ -28,12 +28,11 @@ const {
                     <Fragment set:html={image} />
                 ) : (
                     <Image
-                    class="absolute inset-0 w-full h-full object-cover object-right sm:object-center"
-                    widths={[400, 768, 1024, 2040]}
+                    class="absolute inset-0 w-full h-full object-cover object-center"
                     sizes="100vw"
+                    layout="fullWidth"
                     loading="eager"
-                    width={2040}
-                    height={1080}
+                    style="height: 100%;"
                     {...image}
                     />
                 )}
