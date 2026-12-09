@@ -7,14 +7,14 @@ export const medicinaConservacionBiodiversidad: DiplomaProgramData = {
   metadata: {
     title: `${name}`,
     description:
-      'Protege la biodiversidad y la salud global mediante la conservación y el uso sostenible de los ecosistemas.',
+      'Protege la biodiversidad y la salud global mediante la conservación y el uso sostenible de los ecosistemas',
     keywords:
       'conservación, biodiversidad, medicina de la conservación, ecosistemas, sostenibilidad, cambio climático, salud global',
   },
   hero: {
     tagline: 'Diplomado en',
     title: 'Medicina de la Conservación<br /><span class="text-secondary">y Biodiversidad</span>',
-    subtitle: 'Conservación local es salud global. Conviértete en defensor de la conservación.',
+    subtitle: 'Conservación local es salud global. Conviértete en defensor de la conservación',
     image: {
       src: '~/assets/images/diplomados/fvi_medicina-conservacion-biodiversidad_hero.webp',
       alt: name,

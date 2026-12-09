@@ -14,7 +14,7 @@ export const rehabilitacionAmbientalTerrestre: DiplomaProgramData = {
   hero: {
     tagline: 'Diplomado en',
     title: 'Rehabilitación Ambiental<br /><span class="text-secondary">Terrestre</span>',
-    subtitle: 'La rehabilitación ambiental es crucial para revitalizar nuestra Tierra.',
+    subtitle: 'La rehabilitación ambiental es crucial para revitalizar nuestra Tierra',
     image: {
       src: '~/assets/images/diplomados/fvi_rehabilitacion-ambiental-terrestre_hero.webp',
       alt: name,
