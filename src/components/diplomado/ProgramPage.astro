@@ -1,0 +1,189 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroPrograms from '~/components/widgets/HeroPrograms.astro';
+import StatsData from '~/components/diplomado/StatsData.astro';
+import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import HeroSection from '~/components/widgets/HeroSection.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import FacultyMember from '~/components/widgets/FacultyMember.astro';
+import { faculty } from '~/data/faculty';
+import Requests from '~/components/diplomado/Requests.astro';
+import type { DiplomaProgramData } from '~/types/diplomado';
+import StudyPlan from '~/components/diplomado/StudyPlan.astro';
+import Modality from '~/components/diplomado/Modality.astro';
+import AssessmentAndCertification from '~/components/diplomado/AssessmentAndCertification.astro';
+import RegistrationFees from '~/components/diplomado/RegistrationFees.astro';
+import Scholarships from '~/components/diplomado/Scholarships.astro';
+import AdmissionProcess from '~/components/diplomado/AdmissionProcess.astro';
+import PaymentMethods from '~/components/diplomado/PaymentMethods.astro';
+
+export interface Props {
+  program: DiplomaProgramData;
+}
+
+const { program } = Astro.props;
+const facultyList = program.facultyIds.map((id) => faculty[id]);
+---
+
+<Layout metadata={program.metadata} showSecondaryNav={false}>
+  {/* HERO PROGRAMS */}
+  <HeroPrograms
+    tagline={program.hero.tagline}
+    title={program.hero.title}
+    subtitle={program.hero.subtitle}
+    actions={program.hero.actions}
+    image={program.hero.image}
+  />
+  {/* STATS */}
+  <StatsData {...program.stats} />
+
+  <div class="relative max-w-[100vw] overflow-x-hidden">
+    <ProgramTOC tabs={program.tabs} />
+
+    <div data-program-content class="pb-24 transition-[margin-left] duration-500 ease-in-out lg:pb-0">
+      {/* PRESENTACIÓN */}
+      <Content
+        id="presentacion"
+        tagline="Presentación"
+        title={program.presentation.director}
+        subtitle={program.presentation.role}
+        image={faculty[program.presentation.facultyId].image}
+      >
+        <Fragment slot="content">
+          <h3 class="text-2xl font-semibold tracking-tight dark:text-white mb-2">
+            {program.presentation.heading}{' '}
+            <span class="text-primary">{program.presentation.highlight}</span>.
+          </h3>
+          {program.presentation.paragraphs.map((paragraph) => <p class="pb-1">{paragraph}</p>)}
+        </Fragment>
+
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </Content>
+
+      {/* PORQUE ELEGIRNOS */}
+      <Features2
+        id="por-que-elegir"
+        tagline="El programa"
+        title="¿Por qué elegir el programa?"
+        columns={2}
+        items={program.whyChooseItems}
+      />
+
+      {/* A QUIEN VA DIRIGIDO */}
+      <Content
+        id="a-quien-va-dirigido"
+        tagline="Perfil del participante"
+        title="¿A quién va dirigido?"
+        content="Este diplomado está dirigido a:"
+        items={program.audience.map((description) => ({ description, icon: 'tabler:users' }))}
+      >
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </Content>
+
+      {/* MALLA ACADÉMICA (common) */}
+      <StudyPlan {...program.studyPlan} />
+
+      {/* CURRICULO */}
+      <WidgetWrapper id="curriculo-del-programa" containerClass="max-w-7xl mx-auto pt-0">
+        <div class="mx-auto grid max-w-6xl items-start gap-6 text-left lg:grid-cols-2">
+          {
+            program.curriculumCourses.map((course, courseIndex) => (
+              <div class="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-700 dark:bg-slate-900">
+                <div class="flex min-h-[5.5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300 lg:min-h-[5rem]">
+                  <h3 class="min-w-0 text-sm md:text-base">
+                    Curso {courseIndex + 1}: {course.title}
+                  </h3>
+                  <span class="shrink-0 text-sm md:text-base">{course.credits}</span>
+                </div>
+                <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
+                  {course.items.map((item, index) => (
+                    <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
+                      <span>
+                        <span class="font-bold text-primary">
+                          {course.itemType === 'Módulo' ? `Módulo ${index + 1}:` : `${course.itemType}:`}
+                        </span>{' '}
+                        {item}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div
+          class="group mx-auto mt-6 max-w-6xl overflow-hidden rounded-lg border border-gray-200 bg-white text-left shadow-md dark:border-gray-700 dark:bg-slate-900"
+        >
+          <div
+            class="flex min-h-[5rem] items-center justify-between gap-4 bg-slate-800 dark:bg-slate-700 px-4 py-3 font-bold text-white group-hover:bg-primary transition-colors duration-300"
+          >
+            <h3 class="text-sm md:text-base">{program.finalProject.title}</h3>
+            <span class="shrink-0 text-sm md:text-base">{program.finalProject.credits}</span>
+          </div>
+          <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
+            <p class="px-4 py-4">{program.finalProject.description}</p>
+            {
+              program.finalProject.objectives.map((objective, index) => (
+                <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <span class="font-bold text-primary">Objetivo {index + 1}:</span> {objective}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </WidgetWrapper>
+
+      {/* MODALIDAD (common) */}
+      <Modality />
+
+      {/* PROFESORES */}
+      <HeroSection
+        id="profesores-ponentes"
+        tagline="Profesores y ponentes"
+        title="Aprende de expertos en sostenibilidad y medio ambiente"
+        subtitle="Cada profesor y ponente aporta experiencia y conocimientos específicos para enriquecer tu formación."
+      >
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </HeroSection>
+      {
+        facultyList.map((prof) => (
+          <FacultyMember {...prof}>
+            <Fragment slot="bg">
+              <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark" />
+            </Fragment>
+          </FacultyMember>
+        ))
+      }
+
+      {/* PROCESO DE ADMISIÓN (common) */}
+      <AdmissionProcess />
+
+      {/* EVALUACIÓN Y TITULACIÓN (common) */}
+      <AssessmentAndCertification credits={program.stats.credits} />
+
+      {/* DESCUENTOS Y BECAS (common) */}
+      <Scholarships />
+
+      {/* DERECHOS DE INSCRIPCIÓN (common) */}
+      <RegistrationFees prices={program.registrationFees} />
+
+      {/* MEDIOS DE PAGO (common) */}
+      <PaymentMethods />
+
+      {/* FORMULARIO DE SOLICITUD (common) */}
+      <Requests program={program.name} />
+    </div>
+  </div>
+</Layout>

@@ -2,6 +2,12 @@
 import Features from '~/components/widgets/Features.astro';
 import Alert from '~/components/ui/Alert.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+export interface Props {
+  credits: string;
+}
+
+const { credits } = Astro.props;
 ---
 
 <Features
@@ -18,14 +24,13 @@ import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
     },
     {
       title: 'Titulación',
-      description:
-        'Al finalizar el programa académico y aprobar el Trabajo Final, se expedirá un diploma que acredita haber cursado el programa. <br><br>Comprende <strong>24 créditos ECTS</strong>; un crédito ECTS equivale a 25 horas de trabajo.',
+      description: `Al finalizar el programa académico y aprobar el Trabajo Final, se expedirá un diploma que acredita haber cursado el programa. <br><br>Comprende <strong>${credits}</strong>; un crédito ECTS equivale a 25 horas de trabajo.`,
       icon: 'tabler:certificate',
     },
   ]}
 >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+  <Fragment slot="bg">
+    <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
   </Fragment>
 </Features>
 
@@ -48,6 +53,6 @@ import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
     </a>.
   </Alert>
   <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+    <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
   </Fragment>
 </WidgetWrapper>

@@ -1,31 +1,13 @@
 ---
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import type { DiplomaPrice } from '~/types/diplomado';
 
-const prices = [
-  {
-    title: 'Precio general',
-    cost: '1,876',
-    cashPrice: '1,787',
-    monthlyPrice: '469',
-    theme: 'normal',
-  },
-  {
-    title: 'Precio con Beca del 50%',
-    cost: '940',
-    cashPrice: '895',
-    monthlyPrice: '235',
-    theme: 'scholarship',
-    badge: 'Beca 50%',
-  },
-  {
-    title: 'Precio para exalumnos',
-    cost: '1,770',
-    cashPrice: '1,682',
-    monthlyPrice: '443',
-    theme: 'alumni',
-  },
-];
+export interface Props {
+  prices: DiplomaPrice[];
+}
+
+const { prices } = Astro.props;
 ---
 
 <Features2
