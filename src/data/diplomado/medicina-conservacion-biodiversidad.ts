@@ -12,8 +12,8 @@ export const medicinaConservacionBiodiversidad: DiplomaProgramData = {
       'conservación, biodiversidad, medicina de la conservación, ecosistemas, sostenibilidad, cambio climático, salud global',
   },
   hero: {
-    tagline: 'Diplomado en',
-    title: 'Medicina de la Conservación<br /><span class="text-secondary">y Biodiversidad</span>',
+    tagline: 'Convocatoria Abierta 2027',
+    title: 'Diplomado en<br /><span class="text-secondary">Medicina de la Conservación y Biodiversidad</span>',
     subtitle: 'Conservación local es salud global. Conviértete en defensor de la conservación',
     image: {
       src: '~/assets/images/diplomados/fvi_medicina-conservacion-biodiversidad_hero.webp',

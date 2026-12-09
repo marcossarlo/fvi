@@ -12,8 +12,8 @@ export const rehabilitacionAmbientalTerrestre: DiplomaProgramData = {
       'rehabilitación ambiental terrestre, restauración ecológica, ecosistemas degradados, conservación de la naturaleza, rehabilitación de suelos',
   },
   hero: {
-    tagline: 'Diplomado en',
-    title: 'Rehabilitación Ambiental<br /><span class="text-secondary">Terrestre</span>',
+    tagline: 'Convocatoria Abierta 2027',
+    title: 'Diplomado en<br /><span class="text-secondary">Rehabilitación Ambiental Terrestre</span>',
     subtitle: 'La rehabilitación ambiental es crucial para revitalizar nuestra Tierra',
     image: {
       src: '~/assets/images/diplomados/fvi_rehabilitacion-ambiental-terrestre_hero.webp',
