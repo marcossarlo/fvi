@@ -153,6 +153,7 @@ export const medicinaConservacionBiodiversidad: DiplomaProgramData = {
   curriculumCourses: [
     {
       title: 'Análisis de biodiversidad para biología de la conservación',
+      credits: '6 ECTS',
       itemType: 'Módulo',
       items: [
         'Biodiversidad y biología de la conservación',
@@ -163,6 +164,7 @@ export const medicinaConservacionBiodiversidad: DiplomaProgramData = {
     },
     {
       title: 'Medicina de la Conservación: Salud ecológica en práctica',
+      credits: '5 ECTS',
       itemType: 'Módulo',
       items: [
         'El enfoque de la Medicina de la Conservación',
@@ -173,6 +175,7 @@ export const medicinaConservacionBiodiversidad: DiplomaProgramData = {
     },
     {
       title: 'Enfermedades Emergentes y Reemergentes',
+      credits: '5 ECTS',
       itemType: 'Módulo',
       items: [
         'Ecología de enfermedades y su relación con la conservación de especies',
