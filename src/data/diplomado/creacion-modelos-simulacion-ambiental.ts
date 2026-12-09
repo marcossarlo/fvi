@@ -98,14 +98,48 @@ export const creacionModelosSimulacionAmbiental: DiplomaProgramData = {
     },
   ],
   audience: [
-    '<strong>Directivos y técnicos de planificación de proyectos ambientales</strong> en empresas, instituciones y organismos públicos.',
-    '<strong>Estudiantes de ciencias e ingenierías</strong> y doctorandos que deseen complementar su formación.',
-    '<strong>Especialistas en sistemas de información</strong>, dirección de proyectos y planificación operativa y estratégica.',
-    '<strong>Investigadores</strong> que quieran analizar sistemas complejos con software de simulación, validar hipótesis y estudiar la sensibilidad del sistema ante distintos cambios.',
-    '<strong>Responsables y técnicos municipales y regionales</strong> en gestión de recursos naturales.',
-    '<strong>Consultores del área ambiental</strong>, energías renovables, estudios de impacto ambiental y gestión de recursos naturales.',
-    '<strong>Consultores</strong> que deseen analizar escenarios futuros y evaluar el impacto de distintas acciones mediante simulaciones.',
-    '<strong>Profesionales de empresas e instituciones públicas</strong> que deban identificar formas eficientes de alcanzar sus objetivos mediante software de simulación.',
+    {
+      title: 'Directivos y técnicos de planificación de proyectos ambientales',
+      description: 'En empresas, instituciones y organismos públicos.',
+      icon: 'tabler:briefcase',
+    },
+    {
+      title: 'Estudiantes de ciencias e ingenierías',
+      description: 'Y doctorandos que deseen complementar su formación.',
+      icon: 'tabler:school',
+    },
+    {
+      title: 'Especialistas en sistemas de información',
+      description: 'También vinculados con dirección de proyectos y planificación operativa y estratégica.',
+      icon: 'tabler:database-cog',
+    },
+    {
+      title: 'Investigadores',
+      description:
+        'Que quieran analizar sistemas complejos con software de simulación, validar hipótesis y estudiar la sensibilidad del sistema ante distintos cambios.',
+      icon: 'tabler:microscope',
+    },
+    {
+      title: 'Responsables y técnicos municipales y regionales',
+      description: 'En gestión de recursos naturales.',
+      icon: 'tabler:building-community',
+    },
+    {
+      title: 'Consultores del área ambiental',
+      description: 'En energías renovables, estudios de impacto ambiental y gestión de recursos naturales.',
+      icon: 'tabler:leaf',
+    },
+    {
+      title: 'Consultores',
+      description:
+        'Que deseen analizar escenarios futuros y evaluar el impacto de distintas acciones mediante simulaciones.',
+      icon: 'tabler:chart-line',
+    },
+    {
+      title: 'Profesionales de empresas e instituciones públicas',
+      description: 'Que deban identificar formas eficientes de alcanzar sus objetivos mediante software de simulación.',
+      icon: 'tabler:target',
+    },
   ],
   studyPlan: {
     duration: 'tres meses',

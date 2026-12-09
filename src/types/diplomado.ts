@@ -45,7 +45,11 @@ export interface DiplomaProgramData {
     description: string;
     icon: string;
   }>;
-  audience: string[];
+  audience: Array<{
+    title: string;
+    description: string;
+    icon: string;
+  }>;
   studyPlan: {
     duration: string;
     totalCredits: string;

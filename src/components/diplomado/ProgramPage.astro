@@ -4,6 +4,7 @@ import HeroPrograms from '~/components/widgets/HeroPrograms.astro';
 import StatsData from '~/components/diplomado/StatsData.astro';
 import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
 import Content from '~/components/widgets/Content.astro';
+import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import HeroSection from '~/components/widgets/HeroSection.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
@@ -75,17 +76,18 @@ const facultyList = program.facultyIds.map((id) => faculty[id]);
       />
 
       {/* A QUIEN VA DIRIGIDO */}
-      <Content
+      <Features
         id="a-quien-va-dirigido"
         tagline="Perfil del participante"
         title="¿A quién va dirigido?"
-        content="Este diplomado está dirigido a:"
-        items={program.audience.map((description) => ({ description, icon: 'tabler:users' }))}
+        subtitle="Este diplomado está dirigido a:"
+        columns={2}
+        items={program.audience}
       >
         <Fragment slot="bg">
           <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
         </Fragment>
-      </Content>
+      </Features>
 
       {/* MALLA ACADÉMICA (common) */}
       <StudyPlan {...program.studyPlan} />
