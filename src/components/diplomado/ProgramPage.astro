@@ -102,7 +102,7 @@ const facultyList = program.facultyIds.map((id) => faculty[id]);
                   <h3 class="min-w-0 text-sm md:text-base">
                     Curso {courseIndex + 1}: {course.title}
                   </h3>
-                  <span class="shrink-0 text-sm md:text-base">{course.credits}</span>
+                  {course.credits && <span class="shrink-0 text-sm md:text-base">{course.credits}</span>}
                 </div>
                 <div class="divide-y divide-gray-200 text-base text-gray-700 dark:divide-gray-700 dark:text-gray-300">
                   {course.items.map((item, index) => (
