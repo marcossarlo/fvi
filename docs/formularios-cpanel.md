@@ -12,6 +12,7 @@ El endpoint elige el destinatario en el servidor; nunca acepta una dirección de
 | Maestrías                                                    | `marcos.sarmiento@fondoverde.org` |
 | Doctorados                                                   | `marcos.sarmiento@fondoverde.org` |
 | Posdoctorados                                                | `marcos.sarmiento@fondoverde.org` |
+| Diplomados                                                   | `marcos.sarmiento@fondoverde.org` |
 
 Durante las pruebas todos los formularios se entregan a `marcos.sarmiento@fondoverde.org`, con copia oculta fija a `webmaster@fondoverde.org`. El mensaje sigue saliendo desde `webmaster@fondoverde.org` y la dirección del visitante se usa como Reply-To.
 
