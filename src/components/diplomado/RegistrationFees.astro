@@ -6,14 +6,14 @@ const prices = [
   {
     title: 'Tarifa general',
     cost: '1,876',
-    cashPrice: '1,782.20',
+    cashPrice: '1,787',
     monthlyPrice: '469',
     theme: 'normal',
   },
   {
-    title: 'Tarifa con Beca del 50%',
+    title: 'Tarifa Beca del 50%',
     cost: '940',
-    cashPrice: '893',
+    cashPrice: '895',
     monthlyPrice: '235',
     theme: 'scholarship',
     badge: 'Beca 50%',
@@ -21,10 +21,9 @@ const prices = [
   {
     title: 'Tarifa para exalumnos',
     cost: '1,770',
-    cashPrice: '1,681.50',
-    monthlyPrice: '442.50',
+    cashPrice: '1,682',
+    monthlyPrice: '443',
     theme: 'alumni',
-    badge: 'Exalumnos',
   },
 ];
 ---
@@ -42,7 +41,7 @@ const prices = [
     <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
   </Fragment>
 </Features2>
-<WidgetWrapper containerClass="max-w-6xl mx-auto pt-2">
+<WidgetWrapper containerClass="max-w-6xl mx-auto pt-2 pb-14">
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-0">
     {
       prices.map((price) => (
