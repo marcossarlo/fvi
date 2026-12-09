@@ -1,5 +1,9 @@
 ---
 import Features2 from '~/components/widgets/Features2.astro';
+import { Icon } from 'astro-icon/components';
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import PayPalHostedButtons from '~/components/common/PayPalHostedButtons.astro';
 
 const paymentOptions = [
   {
@@ -20,13 +24,6 @@ const paymentOptions = [
       '<dl class="space-y-2 text-sm"><div><dt class="font-semibold">Titular de la cuenta</dt><dd><span class="font-semibold text-primary">Fondo Verde</span></dd></div><div><dt class="font-semibold">Nombre del banco</dt><dd><span class="font-semibold text-primary">Interbank</span></dd></div><div><dt class="font-semibold">Localidad</dt><dd><span class="font-semibold text-primary">La Merced, Chanchamayo, Junín (Perú)</span></dd></div><div><dt class="font-semibold"><span class="font-semibold text-primary">N.º de cuenta corriente US$</span></dt><dd><span class="font-semibold text-primary">546-3001611473</span></dd></div><div><dt class="font-semibold">Código SWIFT</dt><dd><span class="font-semibold text-primary"><span class="font-semibold text-primary">BINPPEPL</span></dd></div><div><dt class="font-semibold">CCI (Código Cuenta Interbancaria)</dt><dd><span class="font-semibold text-primary">003-546-003001611473-95</span></dd></div></dl>',
     icon: 'tabler:building-bank',
   },
-  {
-    title: 'Vía PayPal',
-    description:
-      '<p>Elige el monto de inscripción y haz clic en el botón «Pagar con PayPal». Serás redirigido directamente al sitio web de PayPal para finalizar tu compra. Los montos incluyen las comisiones que cobra PayPal.</p><div class="mt-4 grid gap-4 md:grid-cols-2"><div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700"><h4 class="font-semibold">Tarifa general · USD $1,787</h4><p class="mt-2">Pago fraccionado en cuatro cuotas de USD 469.</p><a href="https://www.paypal.com/ncp/payment/BV8LED9TF49MS" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex font-semibold text-primary underline underline-offset-2">Pagar con PayPal</a></div><div class="rounded-lg border border-slate-200 p-4 dark:border-slate-700"><h4 class="font-semibold">Tarifa con beca del 50% · US$ 894</h4><p class="mt-2">Pago fraccionado en cuatro cuotas de USD 235.</p><a href="https://www.paypal.com/ncp/payment/AY7S5V59N6K8J" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex font-semibold text-primary underline underline-offset-2">Pagar con PayPal</a></div></div>',
-    icon: 'tabler:brand-paypal',
-    classes: { panel: 'sm:col-span-2 lg:col-span-3' },
-  },
 ];
 ---
 
@@ -38,3 +35,35 @@ const paymentOptions = [
   columns={3}
   items={paymentOptions}
 />
+
+<WidgetWrapper>
+  <div
+    class="relative flex flex-col rounded-lg border border-[#ffffff29] bg-white p-6 shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur dark:bg-pageDark dark:shadow-[0_4px_30px_rgba(0,0,0,0.1)]"
+  >
+    <div class="flex items-center gap-3 text-xl font-bold">
+      <Icon name="tabler:brand-paypal" class="h-10 w-10 text-primary" />
+      Vía PayPal
+    </div>
+    <div class="mt-2 text-muted">
+      <div class="space-y-6 text-left">
+        <p class="mb-6 text-base">
+          Elige el monto de inscripción y haz clic en el botón "Pagar con PayPal". Serás redirigido directamente al
+          sitio web de PayPal para finalizar tu compra.
+        </p>
+
+        <Alert variant="warning" title="Atención" classes={{ container: 'md:p-5' }}>
+          Los montos incluyen las comisiones de pago con las que se queda PayPal.
+        </Alert>
+
+        <PayPalHostedButtons
+          columns={3}
+          buttons={[
+            { title: 'Precio general', hostedButtonId: 'BV8LED9TF49MS' },
+            { title: 'Precio con Beca del 50%', hostedButtonId: 'AY7S5V59N6K8J' },
+            { title: 'Precio para exalumnos', hostedButtonId: 'C93N2WS9HS5VJ' },
+          ]}
+        />
+      </div>
+    </div>
+  </div>
+</WidgetWrapper>
