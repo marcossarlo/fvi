@@ -5,7 +5,7 @@ const name = 'Diplomado en Creación de Modelos de Simulación Ambiental';
 export const creacionModelosSimulacionAmbiental: DiplomaProgramData = {
   name,
   metadata: {
-    title: `${name} | Fondo Verde`,
+    title: `${name}`,
     description:
       'Aprende a aplicar simulaciones ambientales para análisis confiables en sostenibilidad y gestión de recursos naturales.',
     keywords:
