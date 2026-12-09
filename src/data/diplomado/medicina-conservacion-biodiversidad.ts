@@ -41,7 +41,7 @@ export const medicinaConservacionBiodiversidad: DiplomaProgramData = {
   facultyIds: ['juan-silva', 'susan-smith'],
   tabs: [
     { id: 'presentacion', label: '1. Presentación' },
-    { id: 'por-que-elegir', label: '2. ¿Por qué elegir el programa?' },
+    { id: 'por-que-elegir', label: '2. ¿Por qué elegirnos?' },
     { id: 'a-quien-va-dirigido', label: '3. ¿A quién va dirigido?' },
     { id: 'malla-academica', label: '4. Malla académica' },
     { id: 'modalidad', label: '5. Modalidad' },
