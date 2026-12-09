@@ -30,12 +30,6 @@ export interface DiplomaProgramData {
       class: string;
     }>;
   };
-  stats: {
-    duration: string;
-    modality: string;
-    credits: string;
-    startDate: string;
-  };
   facultyIds: Array<keyof typeof import('~/data/faculty').faculty>;
   tabs: Array<{ id: string; label: string }>;
   presentation: {
@@ -70,6 +64,15 @@ export interface DiplomaProgramData {
     credits: string;
     description: string;
     objectives: string[];
+  };
+}
+
+export interface DiplomaCommonData {
+  stats: {
+    duration: string;
+    modality: string;
+    credits: string;
+    startDate: string;
   };
   registrationFees: DiplomaPrice[];
 }

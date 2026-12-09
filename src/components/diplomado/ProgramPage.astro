@@ -10,6 +10,7 @@ import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import FacultyMember from '~/components/widgets/FacultyMember.astro';
 import { faculty } from '~/data/faculty';
 import Requests from '~/components/diplomado/Requests.astro';
+import { diplomaCommonData } from '~/data/diplomado';
 import type { DiplomaProgramData } from '~/types/diplomado';
 import StudyPlan from '~/components/diplomado/StudyPlan.astro';
 import Modality from '~/components/diplomado/Modality.astro';
@@ -37,7 +38,7 @@ const facultyList = program.facultyIds.map((id) => faculty[id]);
     image={program.hero.image}
   />
   {/* STATS */}
-  <StatsData {...program.stats} />
+  <StatsData {...diplomaCommonData.stats} />
 
   <div class="relative max-w-[100vw] overflow-x-hidden">
     <ProgramTOC tabs={program.tabs} />
@@ -171,13 +172,13 @@ const facultyList = program.facultyIds.map((id) => faculty[id]);
       <AdmissionProcess />
 
       {/* EVALUACIÓN Y TITULACIÓN (common) */}
-      <AssessmentAndCertification credits={program.stats.credits} />
+      <AssessmentAndCertification credits={diplomaCommonData.stats.credits} />
 
       {/* DESCUENTOS Y BECAS (common) */}
       <Scholarships />
 
       {/* DERECHOS DE INSCRIPCIÓN (common) */}
-      <RegistrationFees prices={program.registrationFees} />
+      <RegistrationFees prices={diplomaCommonData.registrationFees} />
 
       {/* MEDIOS DE PAGO (common) */}
       <PaymentMethods />
