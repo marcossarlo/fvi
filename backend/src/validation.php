@@ -9,6 +9,7 @@ const RECIPIENTS = [
     'master' => 'marcos.sarmiento@fondoverde.org',
     'phd' => 'marcos.sarmiento@fondoverde.org',
     'postdoc' => 'marcos.sarmiento@fondoverde.org',
+    'diploma' => 'marcos.sarmiento@fondoverde.org',
 ];
 
 const FORM_LABELS = [
@@ -16,6 +17,7 @@ const FORM_LABELS = [
     'master' => 'Solicitud de maestría',
     'phd' => 'Solicitud de doctorado',
     'postdoc' => 'Solicitud de posdoctorado',
+    'diploma' => 'Solicitud de diplomado',
 ];
 
 const CONTACT_AREAS = [
@@ -85,6 +87,9 @@ const ACADEMIC_PROGRAMS = [
         'Posdoctorado en Sistemas de Gestión de la Seguridad y Salud en el trabajo',
         'Posdoctorado en Ciencias de la Sostenibilidad',
         'Posdoctorado en Ciencias de la Educación Ambiental',
+    ],
+    'diploma' => [
+        'Diplomado en Creación de Modelos de Simulación Ambiental',
     ],
 ];
 

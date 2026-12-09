@@ -125,6 +125,22 @@ expect(
     'Postdoctorate submissions must be sent to the test mailbox.'
 );
 
+$diploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Creación de Modelos de Simulación Ambiental',
+    'objective' => 'asesoria',
+]));
+expect(
+    $diploma['recipient'] === 'marcos.sarmiento@fondoverde.org',
+    'Diploma submissions must be sent to the test mailbox.'
+);
+expect(
+    buildEmailContent($diploma)['subject'] === 'Nueva solicitud de información sobre diplomado',
+    'Diploma email subject must identify the program type.'
+);
+
 expectInvalid(array_merge($base, ['form_type' => 'custom', 'recipient' => 'attacker@example.com']), 'unknown form type');
 expectInvalid(array_merge($base, ['email' => 'invalid-address']), 'invalid email');
 expectInvalid(array_merge($base, ['privacy' => '']), 'missing privacy consent');

@@ -9,7 +9,7 @@ import HeroSection from '~/components/widgets/HeroSection.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import FacultyMember from '~/components/widgets/FacultyMember.astro';
 import { faculty } from '~/data/faculty';
-import AcademicRequestForm from '~/components/common/AcademicRequestForm.astro';
+import Requests from '~/components/diplomado/Requests.astro';
 import StudyPlan from '~/components/diplomado/StudyPlan.astro';
 import Modality from '~/components/diplomado/Modality.astro';
 import AssessmentAndCertification from '~/components/diplomado/AssessmentAndCertification.astro';
@@ -314,12 +314,7 @@ const finalProject = {
       <PaymentMethods />
 
       {/* FORMULARIO DE SOLICITUD */}
-      <AcademicRequestForm
-        program={programName}
-        programs={[programName]}
-        programLabel="Diplomado"
-        formPrefix="diploma-creacion-modelos"
-      />
+      <Requests program={programName} />
     </div>
   </div>
 </Layout>

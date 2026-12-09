@@ -1,0 +1,15 @@
+---
+import AcademicRequestForm from '~/components/common/AcademicRequestForm.astro';
+import CorporateSolutions from '~/components/common/CorporateSolutions.astro';
+
+export interface Props {
+  program: string;
+}
+
+const { program } = Astro.props;
+
+const programs = ['Diplomado en Creación de Modelos de Simulación Ambiental'];
+---
+
+<AcademicRequestForm program={program} programs={programs} programLabel="Diplomado" formPrefix="diploma" />
+<CorporateSolutions />
