@@ -136,6 +136,17 @@ expect(
     $diploma['recipient'] === 'marcos.sarmiento@fondoverde.org',
     'Diploma submissions must be sent to the test mailbox.'
 );
+$gestionProyectosAmbientalesDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Gestión de Proyectos Ambientales',
+    'objective' => 'asesoria',
+]));
+expect(
+    $gestionProyectosAmbientalesDiploma['program'] === 'Diplomado en Gestión de Proyectos Ambientales',
+    'Diploma submissions must accept the official environmental project management program name.'
+);
 $newDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
