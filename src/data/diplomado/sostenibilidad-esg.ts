@@ -15,7 +15,7 @@ export const sostenibilidadEsg: DiplomaProgramData = {
     tagline: 'Convocatoria 2027',
     title:
       'Diplomado en<br /><span class="text-secondary">Sostenibilidad &amp; ESG - Medio ambiente, Social y Gobierno Corporativo</span>',
-    subtitle: '<strong>Live Online</strong> | Inicio: <strong>20 de enero de 2027</strong> | 12 semanas',
+    subtitle: 'Liderar la sostenibilidad como motor del <strong>éxito empresarial</strong>',
     image: {
       src: '~/assets/images/diplomados/fvi-sostenibilidad-ESG_hero.webp',
       alt: name,
