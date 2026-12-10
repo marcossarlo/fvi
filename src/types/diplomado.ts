@@ -60,7 +60,7 @@ export interface DiplomaProgramData {
   curriculumCourses: Array<{
     title: string;
     credits: string;
-    itemType: 'Módulo' | 'Modelo';
+    itemType: 'Módulo' | 'Modelo' | 'Caso';
     items: string[];
   }>;
   finalProject: {

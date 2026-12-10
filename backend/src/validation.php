@@ -96,6 +96,7 @@ const ACADEMIC_PROGRAMS = [
         'Diplomado en Medicina de la Conservación y Biodiversidad',
         'Diplomado en Rehabilitación Ambiental Terrestre',
         'Diplomado en Sostenibilidad & ESG - Medio ambiente, Social y Gobierno Corporativo',
+        'Diplomado en Economía Circular',
     ],
 ];
 

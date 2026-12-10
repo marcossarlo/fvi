@@ -181,6 +181,17 @@ expect(
         'Diplomado en Sostenibilidad & ESG - Medio ambiente, Social y Gobierno Corporativo',
     'Diploma submissions must accept the official sustainability and ESG program name.'
 );
+$economiaCircularDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Economía Circular',
+    'objective' => 'asesoria',
+]));
+expect(
+    $economiaCircularDiploma['program'] === 'Diplomado en Economía Circular',
+    'Diploma submissions must accept the official circular economy program name.'
+);
 $gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
