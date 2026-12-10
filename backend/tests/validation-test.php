@@ -169,6 +169,17 @@ expect(
     $gestionNegociosSolaresDiploma['program'] === 'Diplomado en Gestión de Negocios Solares',
     'Diploma submissions must accept the official solar business program name.'
 );
+$ingenieriaAguasDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Ingeniería para el Tratamiento de Aguas Especiales',
+    'objective' => 'asesoria',
+]));
+expect(
+    $ingenieriaAguasDiploma['program'] === 'Diplomado en Ingeniería para el Tratamiento de Aguas Especiales',
+    'Diploma submissions must accept the official water treatment program name.'
+);
 expect(
     buildEmailContent($diploma)['subject'] === 'Nueva solicitud de información sobre diplomado',
     'Diploma email subject must identify the program type.'
