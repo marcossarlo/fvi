@@ -13,29 +13,45 @@ const {
   id,
   isDark = false,
   classes = {},
+  compact = false,
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
   <Headline title={title} subtitle={subtitle} tagline={tagline} />
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-y-8 text-center items-start">
+  <div class:list={['grid grid-cols-2 md:grid-cols-4 text-center items-start', compact ? 'gap-y-2' : 'gap-y-8']}>
     {
       stats &&
         stats.map(({ amount, title, icon }) => (
-          <div class="px-2 py-4 text-center md:border-r md:last:border-none dark:md:border-slate-500 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade intersect-quarter">
+          <div
+            class:list={[
+              'px-2 text-center md:border-r md:last:border-none dark:md:border-slate-500 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade intersect-quarter',
+              compact ? 'py-2 md:py-3' : 'py-4',
+            ]}
+          >
             {icon && (
-              <div class="flex items-center justify-center mx-auto mb-4 text-primary">
-                <Icon name={icon} class="w-10 h-10" />
+              <div class:list={['flex items-center justify-center mx-auto text-primary', compact ? 'mb-2' : 'mb-4']}>
+                <Icon name={icon} class:list={compact ? 'h-8 w-8' : 'h-10 w-10'} />
               </div>
             )}
             {amount && (
-              <div class="font-heading text-primary text-3xl font-bold dark:text-white lg:text-4xl xl:text-5xl whitespace-nowrap tracking-tight">
+              <div
+                class:list={[
+                  'font-heading text-primary font-bold dark:text-white whitespace-nowrap tracking-tight',
+                  compact ? 'text-2xl md:text-3xl xl:text-4xl' : 'text-3xl lg:text-4xl xl:text-5xl',
+                ]}
+              >
                 {amount}
               </div>
             )}
             {title && (
-              <div class="text-[0.7rem] font-medium uppercase tracking-widest text-gray-800 dark:text-slate-400 lg:text-xs">
+              <div
+                class:list={[
+                  'font-medium uppercase text-gray-800 dark:text-slate-400',
+                  compact ? 'text-[0.7rem] tracking-wide' : 'text-[0.7rem] tracking-widest lg:text-xs',
+                ]}
+              >
                 {title}
               </div>
             )}
