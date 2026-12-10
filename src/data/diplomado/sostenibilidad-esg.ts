@@ -40,33 +40,6 @@ export const sostenibilidadEsg: DiplomaProgramData = {
     ],
   },
   facultyIds: ['erick-brenes'],
-  registrationFees: [
-    { title: 'Tarifa general', amount: '1,787' },
-    { title: 'Tarifa exalumnos', amount: '1,683' },
-    { title: 'Beca del 50%', amount: '894' },
-  ],
-  paypalButtons: [
-    { title: 'Tarifa general: 4 pagos de USD 469', hostedButtonId: 'BV8LED9TF49MS' },
-    { title: 'Beca del 50%: 4 pagos de USD 235', hostedButtonId: 'AY7S5V59N6K8J' },
-  ],
-  scholarshipOffers: [
-    {
-      title: 'Acuerdos corporativos',
-      description: 'Acuerdos con empresas con descuentos de hasta el 20%.',
-      icon: 'tabler:building-community',
-    },
-    {
-      title: 'Inscripciones múltiples',
-      description:
-        'Descuentos por inscripciones múltiples que pueden llegar al 25% si cuatro personas se inscriben juntas en un mismo programa.',
-      icon: 'tabler:users-group',
-    },
-    {
-      title: 'Más de un diplomado',
-      description: 'Beneficios acumulables de entre el 5% y el 15% si cursas más de un diplomado.',
-      icon: 'tabler:certificate',
-    },
-  ],
   tabs: [
     { id: 'presentacion', label: '1. Presentación' },
     { id: 'por-que-elegir', label: '2. ¿Por qué elegirnos?' },
@@ -174,6 +147,7 @@ export const sostenibilidadEsg: DiplomaProgramData = {
   curriculumCourses: [
     {
       title: 'Dirección y Gestión de la Sostenibilidad',
+      credits: '8 ECTS',
       itemType: 'Módulo',
       items: [
         'Teoría de la sustentabilidad ambiental y ODS',
@@ -184,6 +158,7 @@ export const sostenibilidadEsg: DiplomaProgramData = {
     },
     {
       title: 'Pilares estratégicos para la competitividad empresarial',
+      credits: '8 ECTS',
       itemType: 'Módulo',
       items: [
         'Análisis de Ciclo de Vida ISO 14040: Cuantificación del impacto ambiental de un producto',
