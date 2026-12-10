@@ -107,6 +107,12 @@ export const sostenibilidadEsg: DiplomaProgramData = {
         'Comprende su significado y evolución, así como la importancia de la ciencia de materiales, las estructuras económicas e institucionales y la tecnología.',
       icon: 'tabler:refresh',
     },
+    {
+      title: 'Impulsar la sostenibilidad en su ámbito de influencia',
+      description:
+        'Adquiere herramientas y conocimientos para impulsar la sostenibilidad en tus círculos de influencia.',
+      icon: 'tabler:world',
+    },
   ],
   audience: [
     {
@@ -132,8 +138,14 @@ export const sostenibilidadEsg: DiplomaProgramData = {
       icon: 'tabler:building',
     },
     {
-      title: 'Profesionales motivados por la sostenibilidad',
-      description: 'Personas interesadas en profundizar en el paradigma ambiental y en el desarrollo sustentable.',
+      title: 'Profesionales que buscan formarse en sostenibilidad',
+      description: 'Personas especialmente motivadas en formarse en el paradigma ambiental.',
+      icon: 'tabler:school',
+    },
+    {
+      title: 'Profesionales que buscan profundizar en el paradigma ambiental',
+      description:
+        'Personas interesadas en profundizar en el paradigma ambiental como una nueva forma de abordar la realidad y en el desarrollo sustentable como desafío a alcanzar.',
       icon: 'tabler:leaf',
     },
   ],
