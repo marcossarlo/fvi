@@ -90,6 +90,7 @@ const ACADEMIC_PROGRAMS = [
     ],
     'diploma' => [
         'Diplomado en Creación de Modelos de Simulación Ambiental',
+        'Diplomado en Gestión de Negocios Solares',
         'Diplomado en Medicina de la Conservación y Biodiversidad',
         'Diplomado en Rehabilitación Ambiental Terrestre',
     ],
