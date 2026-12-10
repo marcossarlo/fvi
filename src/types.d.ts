@@ -256,6 +256,7 @@ export interface Team extends Omit<Headline, 'classes'>, Widget {
 
 export interface Stats extends Omit<Headline, 'classes'>, Widget {
   stats?: Array<Stat>;
+  compact?: boolean;
 }
 
 export interface Pricing extends Omit<Headline, 'classes'>, Widget {

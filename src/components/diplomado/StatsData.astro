@@ -12,6 +12,8 @@ const { duration, modality, credits, startDate } = Astro.props;
 ---
 
 <Stats
+  compact
+  classes={{ container: 'p-4 md:p-5' }}
   stats={[
     { amount: duration, title: 'Semanas de duración', icon: 'tabler:calendar' },
     { amount: modality, title: 'Modalidad', icon: 'tabler:device-laptop' },
