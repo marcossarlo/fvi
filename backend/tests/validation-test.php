@@ -169,6 +169,18 @@ expect(
     $rehabilitacionDiploma['program'] === 'Diplomado en Rehabilitación Ambiental Terrestre',
     'Diploma submissions must accept the official rehabilitation program name.'
 );
+$sostenibilidadEsgDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Sostenibilidad & ESG - Medio ambiente, Social y Gobierno Corporativo',
+    'objective' => 'asesoria',
+]));
+expect(
+    $sostenibilidadEsgDiploma['program'] ===
+        'Diplomado en Sostenibilidad & ESG - Medio ambiente, Social y Gobierno Corporativo',
+    'Diploma submissions must accept the official sustainability and ESG program name.'
+);
 $gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',

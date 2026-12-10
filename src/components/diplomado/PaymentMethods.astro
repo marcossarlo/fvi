@@ -5,6 +5,15 @@ import Alert from '~/components/ui/Alert.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import PayPalHostedButtons from '~/components/common/PayPalHostedButtons.astro';
 
+export interface Props {
+  paypalButtons?: Array<{
+    title: string;
+    hostedButtonId: string;
+  }>;
+}
+
+const { paypalButtons } = Astro.props;
+
 const paymentOptions = [
   {
     title: 'Tarjeta de crédito o débito',
@@ -27,14 +36,18 @@ const paymentOptions = [
 ];
 ---
 
-<Features2
-  id="medios-de-pago"
-  tagline="Medios de Pago"
-  title="Medios de Pago"
-  subtitle="Elige la opción que prefieras para realizar el pago de tu inscripción."
-  columns={3}
-  items={paymentOptions}
-/>
+{
+  !paypalButtons && (
+    <Features2
+      id="medios-de-pago"
+      tagline="Medios de Pago"
+      title="Medios de Pago"
+      subtitle="Elige la opción que prefieras para realizar el pago de tu inscripción."
+      columns={3}
+      items={paymentOptions}
+    />
+  )
+}
 
 <WidgetWrapper>
   <div
@@ -56,8 +69,8 @@ const paymentOptions = [
         </Alert>
 
         <PayPalHostedButtons
-          columns={3}
-          buttons={[
+          columns={paypalButtons ? 2 : 3}
+          buttons={paypalButtons ?? [
             { title: 'Precio general', hostedButtonId: 'BV8LED9TF49MS' },
             { title: 'Precio con Beca del 50%', hostedButtonId: 'AY7S5V59N6K8J' },
             { title: 'Precio para exalumnos', hostedButtonId: 'C93N2WS9HS5VJ' },

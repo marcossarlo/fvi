@@ -95,6 +95,7 @@ const ACADEMIC_PROGRAMS = [
         'Diplomado en Ingeniería para el Tratamiento de Aguas Especiales',
         'Diplomado en Medicina de la Conservación y Biodiversidad',
         'Diplomado en Rehabilitación Ambiental Terrestre',
+        'Diplomado en Sostenibilidad & ESG - Medio ambiente, Social y Gobierno Corporativo',
     ],
 ];
 

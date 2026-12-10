@@ -31,6 +31,19 @@ export interface DiplomaProgramData {
     }>;
   };
   facultyIds: Array<keyof typeof import('~/data/faculty').faculty>;
+  registrationFees?: Array<{
+    title: string;
+    amount: string;
+  }>;
+  paypalButtons?: Array<{
+    title: string;
+    hostedButtonId: string;
+  }>;
+  scholarshipOffers?: Array<{
+    title: string;
+    description: string;
+    icon: string;
+  }>;
   tabs: Array<{ id: string; label: string }>;
   presentation: {
     facultyId: keyof typeof import('~/data/faculty').faculty;
@@ -59,7 +72,7 @@ export interface DiplomaProgramData {
   };
   curriculumCourses: Array<{
     title: string;
-    credits: string;
+    credits?: string;
     itemType: 'Módulo' | 'Modelo';
     items: string[];
   }>;

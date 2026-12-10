@@ -4,6 +4,7 @@ import { gestionNegociosSolares } from './gestion-negocios-solares';
 import { ingenieriaTratamientoAguasEspeciales } from './ingenieria-tratamiento-aguas-especiales';
 import { medicinaConservacionBiodiversidad } from './medicina-conservacion-biodiversidad';
 import { rehabilitacionAmbientalTerrestre } from './rehabilitacion-ambiental-terrestre';
+import { sostenibilidadEsg } from './sostenibilidad-esg';
 
 export {
   creacionModelosSimulacionAmbiental,
@@ -12,6 +13,7 @@ export {
   ingenieriaTratamientoAguasEspeciales,
   medicinaConservacionBiodiversidad,
   rehabilitacionAmbientalTerrestre,
+  sostenibilidadEsg,
 };
 export { diplomaCommonData } from './common';
 
@@ -22,4 +24,5 @@ export const diplomaPrograms = [
   ingenieriaTratamientoAguasEspeciales.name,
   medicinaConservacionBiodiversidad.name,
   rehabilitacionAmbientalTerrestre.name,
+  sostenibilidadEsg.name,
 ];
