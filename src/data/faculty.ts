@@ -106,25 +106,6 @@ export const faculty: Record<string, FacultyMemberData> = {
       alt: 'Juan Silva, PhD. (Venezuela)',
     },
   },
-  'victoria-freyssinier': {
-    name: 'Victoria Freyssinier, MSc. PhDc',
-    specialty: 'Especialista en sostenibilidad aplicada a infraestructura',
-    bio: `
-      <p>Especialista en sostenibilidad aplicada a infraestructura, con formación de posgrado, diplomados y certificaciones internacionales en evaluación de proyectos y gobernanza. Es la primera ENVISION Sustainability Professional (ENV SP) en México, asociada a la Escuela de Ingeniería de Columbia University y asesora en iniciativas vinculadas al Fondo Verde Internacional. Egresada del Doctorado en Sostenibilidad de Fondo Verde-UEMA-UNICEPES.</p>
-      <p>Ha colaborado con instituciones como el Metropolitan Transportation Authority (MTA) de Nueva York, PEMEX y la Secretaría de Energía, participando en proyectos estratégicos de infraestructura y movilidad en Estados Unidos, México y Latinoamérica, incluidos la modernización del sistema de transporte en Times Square y el Tren Maya (tramo Cancún–Mérida). Su experiencia incluye la creación de capacidades, el acompañamiento y la supervisión de calidad en sostenibilidad de proyectos hasta su conclusión y entrega a entidades gubernamentales.</p>
-      <p>Cuenta con trayectoria como articulista especializada y en formación y desarrollo de capacidades. Ha entrenado a profesionales del sector infraestructura en entornos académicos y de campo, fortaleciendo competencias en sostenibilidad, resiliencia y toma de decisiones estratégicas. Su enfoque combina rigor técnico y aplicación práctica para impulsar proyectos de alto impacto con valor sostenible a largo plazo.</p>
-    `,
-    awards: [
-      'Primera ENVISION Sustainability Professional (ENV SP) en México',
-      'Colaboró con el MTA de Nueva York, PEMEX y la Secretaría de Energía',
-      'Experiencia en proyectos de infraestructura y movilidad en Estados Unidos, México y Latinoamérica',
-      'Formadora de profesionales en sostenibilidad, resiliencia y toma de decisiones',
-    ],
-    image: {
-      src: '~/assets/images/users/fvi-victoria-freyssinier.webp',
-      alt: 'Victoria Freyssinier, MSc. PhDc',
-    },
-  },
   'loraine-giraud': {
     name: 'Loraine Giraud (Venezuela)',
     specialty: 'Doctora en Desarrollo Sostenible',
@@ -276,6 +257,25 @@ export const faculty: Record<string, FacultyMemberData> = {
     image: {
       src: '~/assets/images/users/fvi-pablo-manzano.webp',
       alt: 'Dr. Pablo Manzano Insuasti',
+    },
+  },
+  'victoria-freyssinier': {
+    name: 'Victoria Freyssinier, MSc. PhDc',
+    specialty: 'Especialista en sostenibilidad aplicada a infraestructura',
+    bio: `
+      <p>Especialista en sostenibilidad aplicada a infraestructura, con formación de posgrado, diplomados y certificaciones internacionales en evaluación de proyectos y gobernanza. Es la primera ENVISION Sustainability Professional (ENV SP) en México, asociada a la Escuela de Ingeniería de Columbia University y asesora en iniciativas vinculadas al Fondo Verde Internacional. Egresada del Doctorado en Sostenibilidad de Fondo Verde-UEMA-UNICEPES.</p>
+      <p>Ha colaborado con instituciones como el Metropolitan Transportation Authority (MTA) de Nueva York, PEMEX y la Secretaría de Energía, participando en proyectos estratégicos de infraestructura y movilidad en Estados Unidos, México y Latinoamérica, incluidos la modernización del sistema de transporte en Times Square y el Tren Maya (tramo Cancún–Mérida). Su experiencia incluye la creación de capacidades, el acompañamiento y la supervisión de calidad en sostenibilidad de proyectos hasta su conclusión y entrega a entidades gubernamentales.</p>
+      <p>Cuenta con trayectoria como articulista especializada y en formación y desarrollo de capacidades. Ha entrenado a profesionales del sector infraestructura en entornos académicos y de campo, fortaleciendo competencias en sostenibilidad, resiliencia y toma de decisiones estratégicas. Su enfoque combina rigor técnico y aplicación práctica para impulsar proyectos de alto impacto con valor sostenible a largo plazo.</p>
+    `,
+    awards: [
+      'Primera ENVISION Sustainability Professional (ENV SP) en México',
+      'Colaboró con el MTA de Nueva York, PEMEX y la Secretaría de Energía',
+      'Experiencia en proyectos de infraestructura y movilidad en Estados Unidos, México y Latinoamérica',
+      'Formadora de profesionales en sostenibilidad, resiliencia y toma de decisiones',
+    ],
+    image: {
+      src: '~/assets/images/users/fvi-victoria-freyssinier.webp',
+      alt: 'Victoria Freyssinier, MSc. PhDc',
     },
   },
 };
