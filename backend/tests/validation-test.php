@@ -227,6 +227,18 @@ expect(
         'Diplomado en Inteligencia artificial aplicada a la innovación turística sostenible',
     'Diploma submissions must accept the official AI and sustainable tourism program name.'
 );
+$educacionAmbientalDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Educación Ambiental, diseño de proyectos ambientales en centros escolares',
+    'objective' => 'asesoria',
+]));
+expect(
+    $educacionAmbientalDiploma['program'] ===
+        'Diplomado en Educación Ambiental, diseño de proyectos ambientales en centros escolares',
+    'Diploma submissions must accept the official environmental education program name.'
+);
 $gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
