@@ -102,6 +102,7 @@ const ACADEMIC_PROGRAMS = [
         'Diplomado en Inteligencia artificial aplicada a la innovación turística sostenible',
         'Diplomado en Educación Ambiental, diseño de proyectos ambientales en centros escolares',
         'Diplomado en Estrategias de Naturación Urbana para ciudades responsables y resilientes',
+        'Diplomado en Finanzas Responsables y Mercado de Carbono',
     ],
 ];
 

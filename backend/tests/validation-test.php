@@ -251,6 +251,18 @@ expect(
         'Diplomado en Estrategias de Naturación Urbana para ciudades responsables y resilientes',
     'Diploma submissions must accept the official urban nature program name.'
 );
+$finanzasResponsablesMercadoCarbonoDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Finanzas Responsables y Mercado de Carbono',
+    'objective' => 'asesoria',
+]));
+expect(
+    $finanzasResponsablesMercadoCarbonoDiploma['program'] ===
+        'Diplomado en Finanzas Responsables y Mercado de Carbono',
+    'Diploma submissions must accept the official responsible finance and carbon market program name.'
+);
 $gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',

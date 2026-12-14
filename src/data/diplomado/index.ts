@@ -11,6 +11,7 @@ import { ciudadesInteligentesSostenibles } from './ciudades-inteligentes-sosteni
 import { inteligenciaArtificialTuristicaSostenible } from './inteligencia-artificial-aplicada-innovacion-turistica-sostenible';
 import { educacionAmbientalCentrosEscolares } from './educacion-ambiental-diseno-de-proyectos-ambientales';
 import { estrategiasNaturacionUrbana } from './estrategias-naturacion-urbana';
+import { finanzasResponsablesMercadoCarbono } from './finanzas-responsables-y-mercado-de-carbono';
 
 export {
   creacionModelosSimulacionAmbiental,
@@ -26,6 +27,7 @@ export {
   inteligenciaArtificialTuristicaSostenible,
   educacionAmbientalCentrosEscolares,
   estrategiasNaturacionUrbana,
+  finanzasResponsablesMercadoCarbono,
 };
 export { diplomaCommonData } from './common';
 
@@ -43,4 +45,5 @@ export const diplomaPrograms = [
   inteligenciaArtificialTuristicaSostenible.name,
   educacionAmbientalCentrosEscolares.name,
   estrategiasNaturacionUrbana.name,
+  finanzasResponsablesMercadoCarbono.name,
 ];
