@@ -14,7 +14,7 @@ export const ciudadesInteligentesSostenibles: DiplomaProgramData = {
   hero: {
     tagline: 'Convocatoria 2027',
     title:
-      'Diplomado en<br /><span class="text-secondary">Ciudades Inteligentes y Sostenibles: Diseñando las ciudades del futuro</span>',
+      'Diplomado en<br /><span class="text-secondary">Ciudades Inteligentes y Sostenibles:</span> Diseñando las ciudades del futuro',
     subtitle: 'Liderar la transformación urbana para enfrentar los desafíos del <strong>crecimiento urbano</strong>',
     image: {
       src: '~/assets/images/diplomados/fvi_ciudades-inteligentes-sostenibles_hero.webp',
