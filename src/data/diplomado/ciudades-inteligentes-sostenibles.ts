@@ -84,10 +84,16 @@ export const ciudadesInteligentesSostenibles: DiplomaProgramData = {
       icon: 'tabler:settings',
     },
     {
-      title: 'Acceder a conocimientos de vanguardia',
+      title: 'Profundizar en estrategias urbanas',
       description:
-        'Profundiza en transición energética, gobernanza urbana, movilidad, economía circular, cambio climático, soluciones basadas en la naturaleza y diseño inteligente.',
+        'Estudia transición energética, gobernanza urbana y movilidad como áreas clave para la transformación de las ciudades.',
       icon: 'tabler:world',
+    },
+    {
+      title: 'Integrar naturaleza y circularidad en el diseño urbano',
+      description:
+        'Explora economía circular, cambio climático, soluciones basadas en la naturaleza y diseño de ciudades sanas e inteligentes.',
+      icon: 'tabler:leaf',
     },
     {
       title: 'Generar impacto en redes y comunidades',
@@ -98,10 +104,16 @@ export const ciudadesInteligentesSostenibles: DiplomaProgramData = {
   ],
   audience: [
     {
-      title: 'Arquitectos, urbanistas y diseñadores urbanos',
+      title: 'Arquitectos y diseñadores urbanos',
       description:
         'Profesionales que buscan integrar la sostenibilidad y la inteligencia tecnológica en sus proyectos.',
       icon: 'tabler:building',
+    },
+    {
+      title: 'Urbanistas',
+      description:
+        'Profesionales interesados en las tendencias urbanas y en soluciones para diseñar ciudades sostenibles e inteligentes.',
+      icon: 'tabler:map',
     },
     {
       title: 'Funcionarios públicos y gestores de políticas urbanas',
