@@ -99,6 +99,7 @@ const ACADEMIC_PROGRAMS = [
         'Diplomado en Economía Circular',
         'Diplomado en Energía Solar',
         'Diplomado en Ciudades Inteligentes y Sostenibles: Diseñando las ciudades del futuro',
+        'Diplomado en Inteligencia artificial aplicada a la innovación turística sostenible',
     ],
 ];
 
