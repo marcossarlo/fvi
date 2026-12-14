@@ -263,6 +263,17 @@ expect(
         'Diplomado en Finanzas Responsables y Mercado de Carbono',
     'Diploma submissions must accept the official responsible finance and carbon market program name.'
 );
+$infraestructuraSostenibleDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Infraestructura Sostenible',
+    'objective' => 'asesoria',
+]));
+expect(
+    $infraestructuraSostenibleDiploma['program'] === 'Diplomado en Infraestructura Sostenible',
+    'Diploma submissions must accept the official sustainable infrastructure program name.'
+);
 $gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',

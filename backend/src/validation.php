@@ -103,6 +103,7 @@ const ACADEMIC_PROGRAMS = [
         'Diplomado en Educación Ambiental, diseño de proyectos ambientales en centros escolares',
         'Diplomado en Estrategias de Naturación Urbana para ciudades responsables y resilientes',
         'Diplomado en Finanzas Responsables y Mercado de Carbono',
+        'Diplomado en Infraestructura Sostenible',
     ],
 ];
 
