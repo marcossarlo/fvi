@@ -10,6 +10,7 @@ import { energiaSolar } from './energia-solar';
 import { ciudadesInteligentesSostenibles } from './ciudades-inteligentes-sostenibles';
 import { inteligenciaArtificialTuristicaSostenible } from './inteligencia-artificial-aplicada-innovacion-turistica-sostenible';
 import { educacionAmbientalCentrosEscolares } from './educacion-ambiental-diseno-de-proyectos-ambientales';
+import { estrategiasNaturacionUrbana } from './estrategias-naturacion-urbana';
 
 export {
   creacionModelosSimulacionAmbiental,
@@ -24,6 +25,7 @@ export {
   ciudadesInteligentesSostenibles,
   inteligenciaArtificialTuristicaSostenible,
   educacionAmbientalCentrosEscolares,
+  estrategiasNaturacionUrbana,
 };
 export { diplomaCommonData } from './common';
 
@@ -40,4 +42,5 @@ export const diplomaPrograms = [
   ciudadesInteligentesSostenibles.name,
   inteligenciaArtificialTuristicaSostenible.name,
   educacionAmbientalCentrosEscolares.name,
+  estrategiasNaturacionUrbana.name,
 ];

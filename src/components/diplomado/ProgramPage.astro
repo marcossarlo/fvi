@@ -89,6 +89,23 @@ const facultyList = program.facultyIds.map((id) => faculty[id]);
         </Fragment>
       </Features>
 
+      {
+        program.professionalOutcomes && (
+          <Features
+            id="desempeno-laboral"
+            tagline="Campo profesional"
+            title={program.professionalOutcomes.title}
+            subtitle={program.professionalOutcomes.subtitle}
+            columns={2}
+            items={program.professionalOutcomes.items}
+          >
+            <Fragment slot="bg">
+              <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark" />
+            </Fragment>
+          </Features>
+        )
+      }
+
       {/* MALLA ACADÉMICA (common) */}
       <StudyPlan {...program.studyPlan} />
 

@@ -239,6 +239,18 @@ expect(
         'Diplomado en Educación Ambiental, diseño de proyectos ambientales en centros escolares',
     'Diploma submissions must accept the official environmental education program name.'
 );
+$estrategiasNaturacionUrbanaDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Estrategias de Naturación Urbana para ciudades responsables y resilientes',
+    'objective' => 'asesoria',
+]));
+expect(
+    $estrategiasNaturacionUrbanaDiploma['program'] ===
+        'Diplomado en Estrategias de Naturación Urbana para ciudades responsables y resilientes',
+    'Diploma submissions must accept the official urban nature program name.'
+);
 $gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',

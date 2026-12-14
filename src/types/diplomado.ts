@@ -50,6 +50,15 @@ export interface DiplomaProgramData {
     description: string;
     icon: string;
   }>;
+  professionalOutcomes?: {
+    title: string;
+    subtitle: string;
+    items: Array<{
+      title: string;
+      description: string;
+      icon: string;
+    }>;
+  };
   studyPlan: {
     duration: string;
     totalCredits: string;
