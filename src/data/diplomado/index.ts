@@ -7,6 +7,7 @@ import { rehabilitacionAmbientalTerrestre } from './rehabilitacion-ambiental-ter
 import { sostenibilidadEsg } from './sostenibilidad-esg';
 import { economiaCircular } from './economia-circular';
 import { energiaSolar } from './energia-solar';
+import { ciudadesInteligentesSostenibles } from './ciudades-inteligentes-sostenibles';
 
 export {
   creacionModelosSimulacionAmbiental,
@@ -18,6 +19,7 @@ export {
   sostenibilidadEsg,
   economiaCircular,
   energiaSolar,
+  ciudadesInteligentesSostenibles,
 };
 export { diplomaCommonData } from './common';
 
@@ -31,4 +33,5 @@ export const diplomaPrograms = [
   sostenibilidadEsg.name,
   economiaCircular.name,
   energiaSolar.name,
+  ciudadesInteligentesSostenibles.name,
 ];

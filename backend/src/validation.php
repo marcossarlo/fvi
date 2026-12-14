@@ -98,6 +98,7 @@ const ACADEMIC_PROGRAMS = [
         'Diplomado en Sostenibilidad & ESG - Medio ambiente, Social y Gobierno Corporativo',
         'Diplomado en Economía Circular',
         'Diplomado en Energía Solar',
+        'Diplomado en Ciudades Inteligentes y Sostenibles: Diseñando las ciudades del futuro',
     ],
 ];
 

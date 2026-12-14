@@ -203,6 +203,18 @@ expect(
     $energiaSolarDiploma['program'] === 'Diplomado en Energía Solar',
     'Diploma submissions must accept the official solar energy program name.'
 );
+$ciudadesInteligentesDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Ciudades Inteligentes y Sostenibles: Diseñando las ciudades del futuro',
+    'objective' => 'asesoria',
+]));
+expect(
+    $ciudadesInteligentesDiploma['program'] ===
+        'Diplomado en Ciudades Inteligentes y Sostenibles: Diseñando las ciudades del futuro',
+    'Diploma submissions must accept the official smart and sustainable cities program name.'
+);
 $gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
