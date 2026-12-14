@@ -67,26 +67,7 @@ export const faculty: Record<string, FacultyMemberData> = {
       src: '~/assets/images/users/fvi-maria-teresa-perez.webp',
       alt: 'María Teresa Pérez Martín, Dra. (España)',
     },
-  },
-  'pablo-manzano': {
-    name: 'Pablo Manzano Insuasti, Dr. (Ecuador)',
-    specialty: 'Doctor Internacional en Turismo por la Universidad Anáhuac (México)',
-    bio: `
-      <p>Ingeniero en Empresas Turísticas y Áreas Naturales, con maestrías en Marketing Turístico y Hotelero, y en Ecoturismo y Manejo de Áreas Naturales; cuenta también con másteres en Neuromarketing Turístico y Revenue Management, un Doctorado Internacional en Turismo por la Universidad Anáhuac (México) y una certificación de Formador de Formadores emitida por el Ministerio de Trabajo.</p>
-      <p>Tiene experiencia como docente universitario de pregrado y posgrado, y ha dirigido tesis de ingeniería y maestría. Coordina la Red Ecuatoriana de Investigación en Turismo y Sostenibilidad (REDITUS). Ha desarrollado proyectos de consultoría hotelera y turística en Cotopaxi, Tungurahua, Chimborazo y Orellana, Ecuador. Es Guía Profesional de Turismo acreditado por el Ministerio del ramo y ha desempeñado esta labor durante más de 18 años con operadoras nacionales e internacionales.</p>
-      <p>Actualmente es Gerente de Marketing en Dream Garden Lodge, Gerente General de Soultrain Tours y Administrador del Hotel Tren Dorado de Riobamba. Recibió el reconocimiento a la excelencia UTE-2019, edición «Juan Cruz Albornoz».</p>
-    `,
-    awards: [
-      'Coordinador de la Red Ecuatoriana de Investigación en Turismo y Sostenibilidad (REDITUS)',
-      'Más de 18 años como Guía Profesional de Turismo',
-      'Experiencia docente universitaria de pregrado y posgrado',
-      'Reconocimiento a la excelencia UTE-2019 «Juan Cruz Albornoz»',
-    ],
-    image: {
-      src: '~/assets/images/users/fvi-pablo-manzano.webp',
-      alt: 'Dr. Pablo Manzano Insuasti',
-    },
-  },
+  },  
   'gonzalo-fuente': {
     name: 'Gonzalo De La Fuente De Val (España)',
     specialty: 'Doctor en Ciencias Biológicas',
@@ -257,6 +238,25 @@ export const faculty: Record<string, FacultyMemberData> = {
     image: {
       src: '~/assets/images/users/fvi-yandy-rodriguez.webp',
       alt: 'Yandy Rodríguez, PhD.',
+    },
+  },
+  'pablo-manzano': {
+    name: 'Pablo Manzano Insuasti, Dr. (Ecuador)',
+    specialty: 'Doctor Internacional en Turismo por la Universidad Anáhuac (México)',
+    bio: `
+      <p>Ingeniero en Empresas Turísticas y Áreas Naturales, con maestrías en Marketing Turístico y Hotelero, y en Ecoturismo y Manejo de Áreas Naturales; cuenta también con másteres en Neuromarketing Turístico y Revenue Management, un Doctorado Internacional en Turismo por la Universidad Anáhuac (México) y una certificación de Formador de Formadores emitida por el Ministerio de Trabajo.</p>
+      <p>Tiene experiencia como docente universitario de pregrado y posgrado, y ha dirigido tesis de ingeniería y maestría. Coordina la Red Ecuatoriana de Investigación en Turismo y Sostenibilidad (REDITUS). Ha desarrollado proyectos de consultoría hotelera y turística en Cotopaxi, Tungurahua, Chimborazo y Orellana, Ecuador. Es Guía Profesional de Turismo acreditado por el Ministerio del ramo y ha desempeñado esta labor durante más de 18 años con operadoras nacionales e internacionales.</p>
+      <p>Actualmente es Gerente de Marketing en Dream Garden Lodge, Gerente General de Soultrain Tours y Administrador del Hotel Tren Dorado de Riobamba. Recibió el reconocimiento a la excelencia UTE-2019, edición «Juan Cruz Albornoz».</p>
+    `,
+    awards: [
+      'Coordinador de la Red Ecuatoriana de Investigación en Turismo y Sostenibilidad (REDITUS)',
+      'Más de 18 años como Guía Profesional de Turismo',
+      'Experiencia docente universitaria de pregrado y posgrado',
+      'Reconocimiento a la excelencia UTE-2019 «Juan Cruz Albornoz»',
+    ],
+    image: {
+      src: '~/assets/images/users/fvi-pablo-manzano.webp',
+      alt: 'Dr. Pablo Manzano Insuasti',
     },
   },
 };
