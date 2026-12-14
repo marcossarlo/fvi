@@ -66,35 +66,25 @@ export const gestionIntegralDelRiesgoDeDesastres: DiplomaProgramData = {
   },
   whyChooseItems: [
     {
-      title: 'Analizar los componentes del riesgo',
-      description: 'Comprende los componentes que intervienen en el riesgo de desastres.',
+      title: 'Analizar el riesgo y su construcción social',
+      description: 'Analiza los componentes del riesgo y su construcción social.',
       icon: 'tabler:alert-triangle',
     },
     {
-      title: 'Comprender la construcción social del riesgo',
-      description: 'Examina cómo se construyen socialmente las condiciones de riesgo.',
-      icon: 'tabler:users-group',
-    },
-    {
       title: 'Diseñar acciones de prevención',
-      description: 'Propón acciones para prevenir los efectos de eventos extremos.',
+      description: 'Diseña acciones de prevención ante eventos extremos.',
       icon: 'tabler:shield-check',
     },
     {
-      title: 'Impulsar mitigación y adaptación',
+      title: 'Proponer medidas de mitigación y adaptación',
       description: 'Diseña alternativas de mitigación y adaptación ante eventos extremos.',
       icon: 'tabler:leaf',
     },
     {
       title: 'Incidir en políticas públicas',
       description:
-        'Contribuye a políticas públicas de gestión integral del riesgo con enfoque territorial y participativo.',
+        'Incide en políticas públicas de gestión integral del riesgo de desastres con enfoque territorial, participativo y de derechos humanos.',
       icon: 'tabler:building-community',
-    },
-    {
-      title: 'Integrar los derechos humanos',
-      description: 'Aborda la gestión del riesgo desde un enfoque de derechos humanos.',
-      icon: 'tabler:scale',
     },
   ],
   audience: [
