@@ -50,6 +50,15 @@ export interface DiplomaProgramData {
     description: string;
     icon: string;
   }>;
+  professionalOutcomes?: {
+    title: string;
+    subtitle: string;
+    items: Array<{
+      title: string;
+      description: string;
+      icon: string;
+    }>;
+  };
   studyPlan: {
     duration: string;
     totalCredits: string;
@@ -60,7 +69,7 @@ export interface DiplomaProgramData {
   curriculumCourses: Array<{
     title: string;
     credits: string;
-    itemType: 'Módulo' | 'Modelo';
+    itemType: 'Módulo' | 'Modelo' | 'Caso';
     items: string[];
   }>;
   finalProject: {

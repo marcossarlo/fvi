@@ -136,6 +136,17 @@ expect(
     $diploma['recipient'] === 'marcos.sarmiento@fondoverde.org',
     'Diploma submissions must be sent to the test mailbox.'
 );
+$gestionProyectosAmbientalesDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Gestión de Proyectos Ambientales',
+    'objective' => 'asesoria',
+]));
+expect(
+    $gestionProyectosAmbientalesDiploma['program'] === 'Diplomado en Gestión de Proyectos Ambientales',
+    'Diploma submissions must accept the official environmental project management program name.'
+);
 $newDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
@@ -157,6 +168,157 @@ $rehabilitacionDiploma = validateSubmission(array_merge($base, [
 expect(
     $rehabilitacionDiploma['program'] === 'Diplomado en Rehabilitación Ambiental Terrestre',
     'Diploma submissions must accept the official rehabilitation program name.'
+);
+$sostenibilidadEsgDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Sostenibilidad & ESG - Medio ambiente, Social y Gobierno Corporativo',
+    'objective' => 'asesoria',
+]));
+expect(
+    $sostenibilidadEsgDiploma['program'] ===
+        'Diplomado en Sostenibilidad & ESG - Medio ambiente, Social y Gobierno Corporativo',
+    'Diploma submissions must accept the official sustainability and ESG program name.'
+);
+$economiaCircularDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Economía Circular',
+    'objective' => 'asesoria',
+]));
+expect(
+    $economiaCircularDiploma['program'] === 'Diplomado en Economía Circular',
+    'Diploma submissions must accept the official circular economy program name.'
+);
+$energiaSolarDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Energía Solar',
+    'objective' => 'asesoria',
+]));
+expect(
+    $energiaSolarDiploma['program'] === 'Diplomado en Energía Solar',
+    'Diploma submissions must accept the official solar energy program name.'
+);
+$ciudadesInteligentesDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Ciudades Inteligentes y Sostenibles: Diseñando las ciudades del futuro',
+    'objective' => 'asesoria',
+]));
+expect(
+    $ciudadesInteligentesDiploma['program'] ===
+        'Diplomado en Ciudades Inteligentes y Sostenibles: Diseñando las ciudades del futuro',
+    'Diploma submissions must accept the official smart and sustainable cities program name.'
+);
+$inteligenciaArtificialTuristicaDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Inteligencia artificial aplicada a la innovación turística sostenible',
+    'objective' => 'asesoria',
+]));
+expect(
+    $inteligenciaArtificialTuristicaDiploma['program'] ===
+        'Diplomado en Inteligencia artificial aplicada a la innovación turística sostenible',
+    'Diploma submissions must accept the official AI and sustainable tourism program name.'
+);
+$educacionAmbientalDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Educación Ambiental, diseño de proyectos ambientales en centros escolares',
+    'objective' => 'asesoria',
+]));
+expect(
+    $educacionAmbientalDiploma['program'] ===
+        'Diplomado en Educación Ambiental, diseño de proyectos ambientales en centros escolares',
+    'Diploma submissions must accept the official environmental education program name.'
+);
+$estrategiasNaturacionUrbanaDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Estrategias de Naturación Urbana para ciudades responsables y resilientes',
+    'objective' => 'asesoria',
+]));
+expect(
+    $estrategiasNaturacionUrbanaDiploma['program'] ===
+        'Diplomado en Estrategias de Naturación Urbana para ciudades responsables y resilientes',
+    'Diploma submissions must accept the official urban nature program name.'
+);
+$finanzasResponsablesMercadoCarbonoDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Finanzas Responsables y Mercado de Carbono',
+    'objective' => 'asesoria',
+]));
+expect(
+    $finanzasResponsablesMercadoCarbonoDiploma['program'] ===
+        'Diplomado en Finanzas Responsables y Mercado de Carbono',
+    'Diploma submissions must accept the official responsible finance and carbon market program name.'
+);
+$infraestructuraSostenibleDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Infraestructura Sostenible',
+    'objective' => 'asesoria',
+]));
+expect(
+    $infraestructuraSostenibleDiploma['program'] === 'Diplomado en Infraestructura Sostenible',
+    'Diploma submissions must accept the official sustainable infrastructure program name.'
+);
+$aprendizajeSituadoDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Aprendizaje situado en el ambiente y el desarrollo local',
+    'objective' => 'asesoria',
+]));
+expect(
+    $aprendizajeSituadoDiploma['program'] ===
+        'Diplomado en Aprendizaje situado en el ambiente y el desarrollo local',
+    'Diploma submissions must accept the official situated learning and local development program name.'
+);
+$gestionIntegralRiesgoDesastresDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Gestión Integral del Riesgo de Desastres',
+    'objective' => 'asesoria',
+]));
+expect(
+    $gestionIntegralRiesgoDesastresDiploma['program'] ===
+        'Diplomado en Gestión Integral del Riesgo de Desastres',
+    'Diploma submissions must accept the official integrated disaster risk management program name.'
+);
+$gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Gestión de Negocios Solares',
+    'objective' => 'asesoria',
+]));
+expect(
+    $gestionNegociosSolaresDiploma['program'] === 'Diplomado en Gestión de Negocios Solares',
+    'Diploma submissions must accept the official solar business program name.'
+);
+$ingenieriaAguasDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Ingeniería para el Tratamiento de Aguas Especiales',
+    'objective' => 'asesoria',
+]));
+expect(
+    $ingenieriaAguasDiploma['program'] === 'Diplomado en Ingeniería para el Tratamiento de Aguas Especiales',
+    'Diploma submissions must accept the official water treatment program name.'
 );
 expect(
     buildEmailContent($diploma)['subject'] === 'Nueva solicitud de información sobre diplomado',

@@ -6,6 +6,7 @@ import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
 import Content from '~/components/widgets/Content.astro';
 import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import Features3 from '~/components/widgets/Features3.astro';
 import HeroSection from '~/components/widgets/HeroSection.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import FacultyMember from '~/components/widgets/FacultyMember.astro';
@@ -89,6 +90,23 @@ const facultyList = program.facultyIds.map((id) => faculty[id]);
         </Fragment>
       </Features>
 
+      {
+        program.professionalOutcomes && (
+          <Features3
+            id="desempeno-laboral"
+            tagline="Campo profesional"
+            title={program.professionalOutcomes.title}
+            subtitle={program.professionalOutcomes.subtitle}
+            columns={2}
+            items={program.professionalOutcomes.items}
+          >
+            <Fragment slot="bg">
+              <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark" />
+            </Fragment>
+          </Features3>
+        )
+      }
+
       {/* MALLA ACADÉMICA (common) */}
       <StudyPlan {...program.studyPlan} />
 
@@ -109,7 +127,9 @@ const facultyList = program.facultyIds.map((id) => faculty[id]);
                     <div class="px-4 py-3 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800">
                       <span>
                         <span class="font-bold text-primary">
-                          {course.itemType === 'Módulo' ? `Módulo ${index + 1}:` : `${course.itemType}:`}
+                          {course.itemType === 'Módulo' || course.itemType === 'Caso'
+                            ? `${course.itemType} ${index + 1}:`
+                            : `${course.itemType}:`}
                         </span>{' '}
                         {item}
                       </span>

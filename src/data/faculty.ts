@@ -240,4 +240,42 @@ export const faculty: Record<string, FacultyMemberData> = {
       alt: 'Yandy Rodríguez, PhD.',
     },
   },
+  'pablo-manzano': {
+    name: 'Pablo Manzano Insuasti, Dr. (Ecuador)',
+    specialty: 'Doctor Internacional en Turismo por la Universidad Anáhuac (México)',
+    bio: `
+      <p>Ingeniero en Empresas Turísticas y Áreas Naturales, con maestrías en Marketing Turístico y Hotelero, y en Ecoturismo y Manejo de Áreas Naturales; cuenta también con másteres en Neuromarketing Turístico y Revenue Management, un Doctorado Internacional en Turismo por la Universidad Anáhuac (México) y una certificación de Formador de Formadores emitida por el Ministerio de Trabajo.</p>
+      <p>Tiene experiencia como docente universitario de pregrado y posgrado, y ha dirigido tesis de ingeniería y maestría. Coordina la Red Ecuatoriana de Investigación en Turismo y Sostenibilidad (REDITUS). Ha desarrollado proyectos de consultoría hotelera y turística en Cotopaxi, Tungurahua, Chimborazo y Orellana, Ecuador. Es Guía Profesional de Turismo acreditado por el Ministerio del ramo y ha desempeñado esta labor durante más de 18 años con operadoras nacionales e internacionales.</p>
+      <p>Actualmente es Gerente de Marketing en Dream Garden Lodge, Gerente General de Soultrain Tours y Administrador del Hotel Tren Dorado de Riobamba. Recibió el reconocimiento a la excelencia UTE-2019, edición «Juan Cruz Albornoz».</p>
+    `,
+    awards: [
+      'Coordinador de la Red Ecuatoriana de Investigación en Turismo y Sostenibilidad (REDITUS)',
+      'Más de 18 años como Guía Profesional de Turismo',
+      'Experiencia docente universitaria de pregrado y posgrado',
+      'Reconocimiento a la excelencia UTE-2019 «Juan Cruz Albornoz»',
+    ],
+    image: {
+      src: '~/assets/images/users/fvi-pablo-manzano.webp',
+      alt: 'Dr. Pablo Manzano Insuasti',
+    },
+  },
+  'victoria-freyssinier': {
+    name: 'Victoria Freyssinier, MSc. PhDc',
+    specialty: 'Especialista en sostenibilidad aplicada a infraestructura',
+    bio: `
+      <p>Especialista en sostenibilidad aplicada a infraestructura, con formación de posgrado, diplomados y certificaciones internacionales en evaluación de proyectos y gobernanza. Es la primera ENVISION Sustainability Professional (ENV SP) en México, asociada a la Escuela de Ingeniería de Columbia University y asesora en iniciativas vinculadas al Fondo Verde Internacional. Egresada del Doctorado en Sostenibilidad de Fondo Verde-UEMA-UNICEPES.</p>
+      <p>Ha colaborado con instituciones como el Metropolitan Transportation Authority (MTA) de Nueva York, PEMEX y la Secretaría de Energía, participando en proyectos estratégicos de infraestructura y movilidad en Estados Unidos, México y Latinoamérica, incluidos la modernización del sistema de transporte en Times Square y el Tren Maya (tramo Cancún–Mérida). Su experiencia incluye la creación de capacidades, el acompañamiento y la supervisión de calidad en sostenibilidad de proyectos hasta su conclusión y entrega a entidades gubernamentales.</p>
+      <p>Cuenta con trayectoria como articulista especializada y en formación y desarrollo de capacidades. Ha entrenado a profesionales del sector infraestructura en entornos académicos y de campo, fortaleciendo competencias en sostenibilidad, resiliencia y toma de decisiones estratégicas. Su enfoque combina rigor técnico y aplicación práctica para impulsar proyectos de alto impacto con valor sostenible a largo plazo.</p>
+    `,
+    awards: [
+      'Primera ENVISION Sustainability Professional (ENV SP) en México',
+      'Colaboró con el MTA de Nueva York, PEMEX y la Secretaría de Energía',
+      'Experiencia en proyectos de infraestructura y movilidad en Estados Unidos, México y Latinoamérica',
+      'Formadora de profesionales en sostenibilidad, resiliencia y toma de decisiones',
+    ],
+    image: {
+      src: '~/assets/images/users/fvi-victoria-freyssinier.webp',
+      alt: 'Victoria Freyssinier, MSc. PhDc',
+    },
+  },
 };

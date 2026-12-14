@@ -90,8 +90,22 @@ const ACADEMIC_PROGRAMS = [
     ],
     'diploma' => [
         'Diplomado en Creación de Modelos de Simulación Ambiental',
+        'Diplomado en Gestión de Proyectos Ambientales',
+        'Diplomado en Gestión de Negocios Solares',
+        'Diplomado en Ingeniería para el Tratamiento de Aguas Especiales',
         'Diplomado en Medicina de la Conservación y Biodiversidad',
         'Diplomado en Rehabilitación Ambiental Terrestre',
+        'Diplomado en Sostenibilidad & ESG - Medio ambiente, Social y Gobierno Corporativo',
+        'Diplomado en Economía Circular',
+        'Diplomado en Energía Solar',
+        'Diplomado en Ciudades Inteligentes y Sostenibles: Diseñando las ciudades del futuro',
+        'Diplomado en Inteligencia artificial aplicada a la innovación turística sostenible',
+        'Diplomado en Educación Ambiental, diseño de proyectos ambientales en centros escolares',
+        'Diplomado en Estrategias de Naturación Urbana para ciudades responsables y resilientes',
+        'Diplomado en Finanzas Responsables y Mercado de Carbono',
+        'Diplomado en Infraestructura Sostenible',
+        'Diplomado en Aprendizaje situado en el ambiente y el desarrollo local',
+        'Diplomado en Gestión Integral del Riesgo de Desastres',
     ],
 ];
 
