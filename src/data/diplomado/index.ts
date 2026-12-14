@@ -13,6 +13,7 @@ import { educacionAmbientalCentrosEscolares } from './educacion-ambiental-diseno
 import { estrategiasNaturacionUrbana } from './estrategias-naturacion-urbana';
 import { finanzasResponsablesMercadoCarbono } from './finanzas-responsables-y-mercado-de-carbono';
 import { infraestructuraSostenible } from './infraestructura-sostenible';
+import { aprendizajeSituadoAmbienteDesarrolloLocal } from './aprendizaje-situado-en-el-ambiente-desarrollo-local';
 
 export {
   creacionModelosSimulacionAmbiental,
@@ -30,6 +31,7 @@ export {
   estrategiasNaturacionUrbana,
   finanzasResponsablesMercadoCarbono,
   infraestructuraSostenible,
+  aprendizajeSituadoAmbienteDesarrolloLocal,
 };
 export { diplomaCommonData } from './common';
 
@@ -49,4 +51,5 @@ export const diplomaPrograms = [
   estrategiasNaturacionUrbana.name,
   finanzasResponsablesMercadoCarbono.name,
   infraestructuraSostenible.name,
+  aprendizajeSituadoAmbienteDesarrolloLocal.name,
 ];
