@@ -103,8 +103,12 @@ export const energiaSolar: DiplomaProgramData = {
     },
     {
       title: 'Personas motivadas por el sector solar',
-      description:
-        'Quienes desean comprender en detalle los principios físicos de cada tipo de célula solar y formarse en un sector en crecimiento.',
+      description: 'Quienes se sienten motivados por este sector en crecimiento.',
+      icon: 'tabler:users-group',
+    },
+    {
+      title: 'Interesados en los principios de las células solares',
+      description: 'Quienes desean comprender en detalle los principios físicos de cada tipo de célula solar.',
       icon: 'tabler:users-group',
     },
   ],
