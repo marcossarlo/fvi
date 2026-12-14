@@ -6,6 +6,7 @@ import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
 import Content from '~/components/widgets/Content.astro';
 import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import Features3 from '~/components/widgets/Features3.astro';
 import HeroSection from '~/components/widgets/HeroSection.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import FacultyMember from '~/components/widgets/FacultyMember.astro';
@@ -91,7 +92,7 @@ const facultyList = program.facultyIds.map((id) => faculty[id]);
 
       {
         program.professionalOutcomes && (
-          <Features
+          <Features3
             id="desempeno-laboral"
             tagline="Campo profesional"
             title={program.professionalOutcomes.title}
@@ -102,7 +103,7 @@ const facultyList = program.facultyIds.map((id) => faculty[id]);
             <Fragment slot="bg">
               <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark" />
             </Fragment>
-          </Features>
+          </Features3>
         )
       }
 
