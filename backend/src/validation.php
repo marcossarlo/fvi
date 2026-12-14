@@ -105,6 +105,7 @@ const ACADEMIC_PROGRAMS = [
         'Diplomado en Finanzas Responsables y Mercado de Carbono',
         'Diplomado en Infraestructura Sostenible',
         'Diplomado en Aprendizaje situado en el ambiente y el desarrollo local',
+        'Diplomado en Gestión Integral del Riesgo de Desastres',
     ],
 ];
 

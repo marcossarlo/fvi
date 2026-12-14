@@ -286,6 +286,18 @@ expect(
         'Diplomado en Aprendizaje situado en el ambiente y el desarrollo local',
     'Diploma submissions must accept the official situated learning and local development program name.'
 );
+$gestionIntegralRiesgoDesastresDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Gestión Integral del Riesgo de Desastres',
+    'objective' => 'asesoria',
+]));
+expect(
+    $gestionIntegralRiesgoDesastresDiploma['program'] ===
+        'Diplomado en Gestión Integral del Riesgo de Desastres',
+    'Diploma submissions must accept the official integrated disaster risk management program name.'
+);
 $gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
