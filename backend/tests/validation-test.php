@@ -192,6 +192,17 @@ expect(
     $economiaCircularDiploma['program'] === 'Diplomado en Economía Circular',
     'Diploma submissions must accept the official circular economy program name.'
 );
+$energiaSolarDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Energía Solar',
+    'objective' => 'asesoria',
+]));
+expect(
+    $energiaSolarDiploma['program'] === 'Diplomado en Energía Solar',
+    'Diploma submissions must accept the official solar energy program name.'
+);
 $gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',

@@ -97,6 +97,7 @@ const ACADEMIC_PROGRAMS = [
         'Diplomado en Rehabilitación Ambiental Terrestre',
         'Diplomado en Sostenibilidad & ESG - Medio ambiente, Social y Gobierno Corporativo',
         'Diplomado en Economía Circular',
+        'Diplomado en Energía Solar',
     ],
 ];
 

@@ -6,6 +6,7 @@ import { medicinaConservacionBiodiversidad } from './medicina-conservacion-biodi
 import { rehabilitacionAmbientalTerrestre } from './rehabilitacion-ambiental-terrestre';
 import { sostenibilidadEsg } from './sostenibilidad-esg';
 import { economiaCircular } from './economia-circular';
+import { energiaSolar } from './energia-solar';
 
 export {
   creacionModelosSimulacionAmbiental,
@@ -16,6 +17,7 @@ export {
   rehabilitacionAmbientalTerrestre,
   sostenibilidadEsg,
   economiaCircular,
+  energiaSolar,
 };
 export { diplomaCommonData } from './common';
 
@@ -28,4 +30,5 @@ export const diplomaPrograms = [
   rehabilitacionAmbientalTerrestre.name,
   sostenibilidadEsg.name,
   economiaCircular.name,
+  energiaSolar.name,
 ];
