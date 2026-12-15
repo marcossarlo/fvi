@@ -1,3 +1,4 @@
+import type { DiplomaProgramData } from '~/types/diplomado';
 import { creacionModelosSimulacionAmbiental } from './creacion-modelos-simulacion-ambiental';
 import { gestionProyectosAmbientales } from './gestion-proyectos-ambientales';
 import { gestionNegociosSolares } from './gestion-negocios-solares';
@@ -60,8 +61,12 @@ export const diplomaPrograms = [
   cadenasSuministroRegenerativas.name,
 ];
 
-export const diplomaShowcasePrograms = [
-  { program: gestionIntegralDelRiesgoDeDesastres, slug: 'gestion-integral-del-riesgo-de-desastres' },
+export const diplomaShowcasePrograms: Array<{
+  program: DiplomaProgramData;
+  slug: string;
+  isNew?: boolean;
+}> = [
+  { program: gestionIntegralDelRiesgoDeDesastres, slug: 'gestion-integral-del-riesgo-de-desastres', isNew: true },
   { program: aprendizajeSituadoAmbienteDesarrolloLocal, slug: 'aprendizaje-situado-en-el-ambiente-desarrollo-local' },
   { program: infraestructuraSostenible, slug: 'infraestructura-sostenible' },
   { program: finanzasResponsablesMercadoCarbono, slug: 'finanzas-responsables-y-mercado-de-carbono' },
