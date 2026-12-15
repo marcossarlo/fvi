@@ -2,6 +2,7 @@
 import ProgramShowcase from '~/components/widgets/ProgramShowcase.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Layout from '~/layouts/PageLayout.astro';
+import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import { diplomaCommonData, diplomaShowcasePrograms } from '~/data/diplomado';
 
@@ -43,6 +44,20 @@ const programs = diplomaShowcasePrograms.map(({ program, slug }) => ({
       El <span class="font-semibold text-primary dark:text-accent">CEFPRO</span> de <a href="https://www.fondoverde.org" target="_blank" class="text-primary dark:text-accent underline">Fondo Verde</a> da respuesta a través de los Estudios Propios de Fondo Verde a una necesidad en nuestra sociedad: la formación basada en un aprendizaje continuo, específico y actualizado. La formación de naturaleza laboral implica atender desde Fondo Verde las demandas de formación de toda persona trabajadora, ocupada o desempleada, con la finalidad de mejorar su cualificación, recualificación y adaptación profesional y facilitar la libre elección de profesión u oficio y la promoción profesional, sin que puedan sufrir ningún tipo de discriminación. La oferta de enseñanzas es variada, flexible, innovadora y de calidad y está dirigida a todas aquellas personas, empresas e instituciones interesadas en adquirir formación en sostenibilidad y medio ambiente en las que Fondo Verde es referente.
     </Fragment>
   </Hero>
+
+  <Content
+    tagline="Registro oficial"
+    title="Registro de Entidades Colaboradoras en materia de Formación Profesional Ocupacional"
+    content="Fondo Verde ONGD, con CIF/NIF G85788438, está inscrita en el <strong>Registro de Entidades Colaboradoras en materia de Formación Profesional Ocupacional de la Comunidad Autónoma de Castilla y León</strong>, con el n.º de registro 47/304/544 – 11001, desde el 26 de julio de 2011. La inscripción conlleva los efectos y obligaciones establecidos en el Decreto 156/1996, de 13 de junio, y en la Orden de 26 de julio de 1996."
+  />
+
+  <Content
+    tagline="Nuestra experiencia"
+    title="¿Por qué Fondo Verde?"
+    content={`<h3 class="text-xl font-semibold text-heading">Conectando empleadores y talento calificado</h3>
+      <p>En Fondo Verde somos especialistas en medio ambiente. Desde hace más de veinte años, contribuimos a reorientar la relación entre las empresas, la sociedad y el medio ambiente natural. Abordamos la ecología y la conservación, el desarrollo sostenible, la gestión de los recursos naturales, la energía y los residuos, así como el control de la contaminación en países en desarrollo y desarrollados.</p>
+      <p>Combinamos teoría, investigación de vanguardia y experiencia práctica para encontrar soluciones viables a los problemas ambientales actuales y futuros.</p>`}
+  />
 
   <Features2
     id="caracteristicas"
