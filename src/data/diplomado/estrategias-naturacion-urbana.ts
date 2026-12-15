@@ -209,7 +209,7 @@ export const estrategiasNaturacionUrbana: DiplomaProgramData = {
       itemType: 'Módulo',
       items: [
         'Sistemas de drenaje urbano sostenible',
-        'Agricultura Verde',
+        'Agricultura Urbana',
         'Muros y tejados verdes',
         'Participación ciudadana y estrategias de naturación urbana',
       ],
