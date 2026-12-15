@@ -278,4 +278,23 @@ export const faculty: Record<string, FacultyMemberData> = {
       alt: 'Victoria Freyssinier, MSc. PhDc',
     },
   },
+  'marcelo-valenzuela': {
+    name: 'Marcelo Valenzuela, PhD(c)',
+    specialty: 'Candidato a Doctorado en Sostenibilidad',
+    bio: `
+      <p>Profesional chileno con más de 25 años de experiencia en cadena de suministro, abastecimiento, logística e inventarios, con trayectoria en manufactura, alimentación rápida, alimentación y minería. Ha liderado operaciones complejas, negociaciones con proveedores, administración de contratos y procesos de optimización logística, siempre con enfoque en eficiencia, confiabilidad del servicio y control de costos.</p>
+      <p>Actualmente se desempeña como consultor y socio adjunto de Propósito360, donde integra su experiencia operacional con una mirada estratégica orientada a la sostenibilidad y la transformación regenerativa de las organizaciones.</p>
+      <p>Es Licenciado en Administración de Empresas y cuenta con formación de posgrado que incluye un Magíster en Administración y Gestión de Empresas, un Diploma en Finanzas Verdes, un Magíster en Finanzas Sostenibles y un Diploma en Finanzas Corporativas. Actualmente es candidato a Doctorado/PhD en Sostenibilidad y desarrolla una investigación centrada en turismo regenerativo y desarrollo territorial, articulando finanzas sostenibles, cadenas de suministro y creación de valor para comunidades y ecosistemas.</p>
+    `,
+    awards: [
+      '+25 años en cadena de suministro y operaciones',
+      'Experiencia en manufactura, alimentos y minería',
+      'Especialista en abastecimiento, logística e inventarios',
+      'Candidato a Doctorado/PhD en Sostenibilidad',
+    ],
+    image: {
+      src: '~/assets/images/users/fvi-marcelo-valenzuela.webp',
+      alt: 'Marcelo Valenzuela, PhD(c)',
+    },
+  },
 };
