@@ -59,3 +59,30 @@ export const diplomaPrograms = [
   gestionIntegralDelRiesgoDeDesastres.name,
   cadenasSuministroRegenerativas.name,
 ];
+
+export const diplomaShowcasePrograms = [
+  { program: gestionIntegralDelRiesgoDeDesastres, slug: 'gestion-integral-del-riesgo-de-desastres' },
+  { program: aprendizajeSituadoAmbienteDesarrolloLocal, slug: 'aprendizaje-situado-en-el-ambiente-desarrollo-local' },
+  { program: infraestructuraSostenible, slug: 'infraestructura-sostenible' },
+  { program: finanzasResponsablesMercadoCarbono, slug: 'finanzas-responsables-y-mercado-de-carbono' },
+  { program: cadenasSuministroRegenerativas, slug: 'cadenas-suministro-regenerativas' },
+  { program: estrategiasNaturacionUrbana, slug: 'estrategias-naturacion-urbana' },
+  {
+    program: educacionAmbientalCentrosEscolares,
+    slug: 'educacion-ambiental-diseno-de-proyectos-ambientales',
+  },
+  {
+    program: inteligenciaArtificialTuristicaSostenible,
+    slug: 'inteligencia-artificial-aplicada-innovacion-turistica-sostenible',
+  },
+  { program: ciudadesInteligentesSostenibles, slug: 'ciudades-inteligentes-sostenibles' },
+  { program: energiaSolar, slug: 'energia-solar' },
+  { program: economiaCircular, slug: 'economia-circular' },
+  { program: sostenibilidadEsg, slug: 'sostenibilidad-esg' },
+  { program: gestionProyectosAmbientales, slug: 'gestion-proyectos-ambientales' },
+  { program: ingenieriaTratamientoAguasEspeciales, slug: 'ingenieria-tratamiento-aguas-especiales' },
+  { program: gestionNegociosSolares, slug: 'gestion-negocios-solares' },
+  { program: rehabilitacionAmbientalTerrestre, slug: 'rehabilitacion-ambiental-terrestre' },
+  { program: medicinaConservacionBiodiversidad, slug: 'medicina-conservacion-biodiversidad' },
+  { program: creacionModelosSimulacionAmbiental, slug: 'creacion-modelos-simulacion-ambiental' },
+];

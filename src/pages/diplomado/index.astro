@@ -1,0 +1,80 @@
+---
+import ProgramShowcase from '~/components/widgets/ProgramShowcase.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import Features from '~/components/widgets/Features.astro';
+import { diplomaCommonData, diplomaShowcasePrograms } from '~/data/diplomado';
+
+const metadata = {
+  title: 'Diplomados de Formación Profesional Ocupacional',
+  description:
+    'Diplomados modulares online de Fondo Verde para profundizar en temas ambientales y aplicar conocimientos especializados en el ámbito profesional.',
+  keywords:
+    'diplomados, formación profesional ocupacional, medio ambiente, sostenibilidad, formación online, Fondo Verde',
+};
+
+const programs = diplomaShowcasePrograms.map(({ program, slug }) => ({
+  image: program.hero.image.src,
+  title: program.hero.title,
+  date: diplomaCommonData.stats.startDate,
+  mediaCaption: 'Formación profesional',
+  description: program.metadata.description,
+  button: {
+    text: 'Ver diplomado',
+    href: `/diplomado/${slug}`,
+    variant: 'primary' as const,
+  },
+}));
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Presentación"
+    image={{
+      src: '~/assets/images/fvi_diplomados_list.jpg',
+      alt: 'Diplomados de Fondo Verde Institute',
+    }}
+  >
+    <Fragment slot="title">
+      Diplomados de
+      <span class="text-primary dark:text-accent"> Formación Profesional Ocupacional</span>
+    </Fragment>
+    <Fragment slot="subtitle">
+      Los diplomados de Fondo Verde son programas de formación profesional de carácter modular, con una duración de
+      <strong> tres meses</strong> en formato online. Permiten profundizar en aspectos específicos del medio ambiente y aplicar
+      esos conocimientos en el ámbito profesional.
+    </Fragment>
+  </Hero>
+
+  <Features
+    id="caracteristicas"
+    tagline="Estudios Propios de Fondo Verde"
+    title="Formación especializada y flexible"
+    columns={3}
+    classes={{
+      container: 'max-w-7xl',
+      items: {
+        panel: 'max-w-none w-full',
+      },
+    }}
+    items={[
+      {
+        title: 'Carácter modular',
+        description: 'Una estructura modular para profundizar en áreas específicas de interés profesional.',
+        icon: 'tabler:books',
+      },
+      {
+        title: 'Duración de tres meses',
+        description: 'Programas diseñados para completarse en tres meses.',
+        icon: 'tabler:calendar',
+      },
+      {
+        title: 'Formato online',
+        description: 'Formación online compatible con el desarrollo de la actividad profesional.',
+        icon: 'tabler:device-laptop',
+      },
+    ]}
+  />
+
+  <ProgramShowcase id="programas-listado" tagline="Diplomados" items={programs} />
+</Layout>

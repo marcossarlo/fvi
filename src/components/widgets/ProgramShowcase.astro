@@ -16,6 +16,7 @@ const {
 
 const getProgramType = (title = '') => {
   const plainTitle = title.replace(/<[^>]*>/g, '');
+  if (plainTitle.startsWith('Diplomado')) return 'Diplomado';
   if (plainTitle.startsWith('Doctorado')) return 'Doctorado';
   if (plainTitle.startsWith('Postdoctorado')) return 'Postdoctorado';
   return 'Maestría';
@@ -74,6 +75,7 @@ const containerClass = typeof classes?.container === 'string' ? classes.containe
                           {
                             'border-emerald-400 bg-emerald-500/20 text-emerald-300':
                               getProgramType(title) === 'Doctorado',
+                            'border-teal-400 bg-teal-500/20 text-teal-300': getProgramType(title) === 'Diplomado',
                             'border-sky-400 bg-sky-500/20 text-sky-300': getProgramType(title) === 'Postdoctorado',
                             'border-orange-400 bg-orange-500/20 text-yellow-400': getProgramType(title) === 'Maestría',
                           },
