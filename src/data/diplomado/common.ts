@@ -1,11 +1,12 @@
 import type { DiplomaCommonData } from '~/types/diplomado';
 
 export const diplomaCommonData: DiplomaCommonData = {
+  catalogStartDate: '20 de enero de 2027',
   stats: {
     duration: '12',
     modality: 'Live Online',
     credits: '24 ECTS',
-    startDate: '20 de enero de 2027',
+    startDate: '20 Ene 2027',
   },
   registrationFees: [
     {
