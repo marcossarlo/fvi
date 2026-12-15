@@ -5,7 +5,7 @@ export const diplomaCommonData: DiplomaCommonData = {
     duration: '12',
     modality: 'Live Online',
     credits: '24 ECTS',
-    startDate: '20 ene. 2027',
+    startDate: '20 de enero de 2027',
   },
   registrationFees: [
     {
