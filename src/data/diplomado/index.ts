@@ -67,11 +67,11 @@ export const diplomaShowcasePrograms: Array<{
   isNew?: boolean;
 }> = [
   { program: gestionIntegralDelRiesgoDeDesastres, slug: 'gestion-integral-del-riesgo-de-desastres', isNew: true },
-  { program: aprendizajeSituadoAmbienteDesarrolloLocal, slug: 'aprendizaje-situado-en-el-ambiente-desarrollo-local' },
-  { program: infraestructuraSostenible, slug: 'infraestructura-sostenible' },
-  { program: finanzasResponsablesMercadoCarbono, slug: 'finanzas-responsables-y-mercado-de-carbono' },
-  { program: cadenasSuministroRegenerativas, slug: 'cadenas-suministro-regenerativas' },
-  { program: estrategiasNaturacionUrbana, slug: 'estrategias-naturacion-urbana' },
+  { program: aprendizajeSituadoAmbienteDesarrolloLocal, slug: 'aprendizaje-situado-en-el-ambiente-desarrollo-local', isNew: true },
+  { program: infraestructuraSostenible, slug: 'infraestructura-sostenible', isNew: true },
+  { program: finanzasResponsablesMercadoCarbono, slug: 'finanzas-responsables-y-mercado-de-carbono', isNew: true },
+  { program: cadenasSuministroRegenerativas, slug: 'cadenas-suministro-regenerativas', isNew: true },
+  { program: estrategiasNaturacionUrbana, slug: 'estrategias-naturacion-urbana', isNew: true },
   {
     program: educacionAmbientalCentrosEscolares,
     slug: 'educacion-ambiental-diseno-de-proyectos-ambientales',
