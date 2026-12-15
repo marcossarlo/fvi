@@ -106,6 +106,7 @@ const ACADEMIC_PROGRAMS = [
         'Diplomado en Infraestructura Sostenible',
         'Diplomado en Aprendizaje situado en el ambiente y el desarrollo local',
         'Diplomado en Gestión Integral del Riesgo de Desastres',
+        'Diplomado en Cadenas de Suministro Regenerativas',
     ],
 ];
 

@@ -298,6 +298,18 @@ expect(
         'Diplomado en Gestión Integral del Riesgo de Desastres',
     'Diploma submissions must accept the official integrated disaster risk management program name.'
 );
+$cadenasSuministroRegenerativasDiploma = validateSubmission(array_merge($base, [
+    'form_type' => 'diploma',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Diplomado en Cadenas de Suministro Regenerativas',
+    'objective' => 'asesoria',
+]));
+expect(
+    $cadenasSuministroRegenerativasDiploma['program'] ===
+        'Diplomado en Cadenas de Suministro Regenerativas',
+    'Diploma submissions must accept the official regenerative supply chain program name.'
+);
 $gestionNegociosSolaresDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
