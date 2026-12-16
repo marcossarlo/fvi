@@ -81,6 +81,7 @@ export interface DiplomaProgramData {
 }
 
 export interface DiplomaCommonData {
+  catalogStartDate: string;
   stats: {
     duration: string;
     modality: string;

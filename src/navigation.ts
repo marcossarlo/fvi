@@ -165,7 +165,7 @@ export const headerData = {
     },
     {
       text: 'Diplomados',
-      href: getPermalink('/diplomados'),
+      href: getPermalink('/diplomado'),
     },
     {
       text: 'Becas',

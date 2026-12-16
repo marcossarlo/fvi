@@ -16,6 +16,7 @@ const {
 
 const getProgramType = (title = '') => {
   const plainTitle = title.replace(/<[^>]*>/g, '');
+  if (plainTitle.startsWith('Diplomado')) return 'Diplomado';
   if (plainTitle.startsWith('Doctorado')) return 'Doctorado';
   if (plainTitle.startsWith('Postdoctorado')) return 'Postdoctorado';
   return 'Maestría';
@@ -46,18 +47,67 @@ const containerClass = typeof classes?.container === 'string' ? classes.containe
     {
       items.length > 0 && (
         <div class="grid gap-8 md:grid-cols-2">
-          {items.map(({ image, title, date, mediaCaption = 'Vanguardia Académica', description, button }, index) => (
-            <article class="program-card group" style={`--card-index: ${index};`}>
-              {button?.href ? (
-                <a
-                  href={button.href}
-                  class="program-card-media-link"
-                  aria-label={`Abrir programa: ${title?.replace(/<[^>]*>/g, '') || ''}`}
-                >
+          {items.map(
+            ({ image, title, date, isNew, mediaCaption = 'Vanguardia Académica', description, button }, index) => (
+              <article
+                class:list={['program-card group', isNew && 'program-card-new']}
+                style={`--card-index: ${index};`}
+              >
+                {button?.href ? (
+                  <a
+                    href={button.href}
+                    class="program-card-media-link"
+                    aria-label={`Abrir programa: ${title?.replace(/<[^>]*>/g, '') || ''}`}
+                  >
+                    <div class="program-card-media">
+                      {image && (
+                        <Image
+                          class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+                          src={image}
+                          alt={title?.replace(/<[^>]*>/g, '') || 'Programa académico'}
+                          widths={[600, 900]}
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          loading={index < 2 ? 'eager' : 'lazy'}
+                          decoding="async"
+                        />
+                      )}
+                      <div class="program-card-media-shade" />
+                      <div class="absolute left-4 right-4 top-4 z-10 flex items-center justify-between gap-2">
+                        <span
+                          class:list={[
+                            'flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-2 text-[0.65rem] font-semibold uppercase tracking-[0.08em] backdrop-blur-sm sm:px-3 sm:text-xs sm:tracking-wider',
+                            {
+                              'border-emerald-400 bg-emerald-500/20 text-emerald-300':
+                                getProgramType(title) === 'Doctorado',
+                              'border-teal-400 bg-teal-500/20 text-teal-300': getProgramType(title) === 'Diplomado',
+                              'border-sky-400 bg-sky-500/20 text-sky-300': getProgramType(title) === 'Postdoctorado',
+                              'border-orange-400 bg-orange-500/20 text-yellow-400':
+                                getProgramType(title) === 'Maestría',
+                            },
+                          ]}
+                        >
+                          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-75" />
+                            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-current" />
+                          </span>
+                          <span>{getProgramType(title)}</span>
+                        </span>
+                        <span class="flex h-9 min-w-0 max-w-[58%] items-center justify-center gap-2 overflow-hidden rounded-full bg-slate-900/85 px-2 text-[0.65rem] font-semibold normal-case tracking-normal text-white/95 backdrop-blur-sm sm:px-3 sm:text-xs">
+                          <Icon name="tabler:device-desktop" class="h-4 w-4 shrink-0" />
+                          <span class="truncate">Modalidad online</span>
+                        </span>
+                      </div>
+                      <div class="program-card-media-caption">
+                        <span>{mediaCaption}</span>
+                        <Icon name="tabler:arrow-up-right" class="h-5 w-5" />
+                      </div>
+                    </div>
+                  </a>
+                ) : (
                   <div class="program-card-media">
                     {image && (
                       <Image
-                        class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+                        class="h-full w-full object-cover"
                         src={image}
                         alt={title?.replace(/<[^>]*>/g, '') || 'Programa académico'}
                         widths={[600, 900]}
@@ -66,77 +116,56 @@ const containerClass = typeof classes?.container === 'string' ? classes.containe
                         decoding="async"
                       />
                     )}
-                    <div class="program-card-media-shade" />
-                    <div class="absolute left-4 right-4 top-4 z-10 flex items-center justify-between gap-2">
+                  </div>
+                )}
+
+                <div class="program-card-body">
+                  <div
+                    class:list={[
+                      'mb-5 flex items-center gap-y-2 text-xs font-bold uppercase tracking-[0.12em] text-primary dark:text-accent',
+                      isNew ? 'flex-nowrap justify-between gap-x-2 whitespace-nowrap' : 'flex-wrap gap-x-2',
+                    ]}
+                  >
+                    <div class:list={['flex min-w-0 items-center', isNew ? 'gap-x-1 sm:gap-x-2' : 'gap-x-2']}>
+                      <Icon name="tabler:calendar-event" class="h-4 w-4 shrink-0" />
+                      <span class="shrink-0 text-muted dark:text-slate-300">Inicio:</span>
                       <span
                         class:list={[
-                          'flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-2 text-[0.65rem] font-semibold uppercase tracking-[0.08em] backdrop-blur-sm sm:px-3 sm:text-xs sm:tracking-wider',
-                          {
-                            'border-emerald-400 bg-emerald-500/20 text-emerald-300':
-                              getProgramType(title) === 'Doctorado',
-                            'border-sky-400 bg-sky-500/20 text-sky-300': getProgramType(title) === 'Postdoctorado',
-                            'border-orange-400 bg-orange-500/20 text-yellow-400': getProgramType(title) === 'Maestría',
-                          },
+                          'rounded-full border border-secondary bg-secondary py-1 tracking-[0.04em] text-white shadow-md shadow-secondary/30',
+                          isNew ? 'px-2 text-[0.6rem] sm:px-3 sm:text-[0.7rem]' : 'px-3 text-[0.7rem]',
                         ]}
                       >
+                        {date || 'Fecha por confirmar'}
+                      </span>
+                    </div>
+                    {isNew && (
+                      <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-teal-600 bg-teal-700 px-2 py-1 text-[0.58rem] font-bold tracking-[0.08em] text-white sm:px-2.5 sm:text-[0.65rem] dark:border-teal-200 dark:bg-teal-300 dark:text-teal-950">
                         <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-75" />
+                          <span class="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-current opacity-75" />
                           <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-current" />
                         </span>
-                        <span>{getProgramType(title)}</span>
+                        NUEVO
                       </span>
-                      <span class="flex h-9 min-w-0 max-w-[58%] items-center justify-center gap-2 overflow-hidden rounded-full bg-slate-900/85 px-2 text-[0.65rem] font-semibold normal-case tracking-normal text-white/95 backdrop-blur-sm sm:px-3 sm:text-xs">
-                        <Icon name="tabler:device-desktop" class="h-4 w-4 shrink-0" />
-                        <span class="truncate">Modalidad online</span>
-                      </span>
-                    </div>
-                    <div class="program-card-media-caption">
-                      <span>{mediaCaption}</span>
-                      <Icon name="tabler:arrow-up-right" class="h-5 w-5" />
-                    </div>
+                    )}
                   </div>
-                </a>
-              ) : (
-                <div class="program-card-media">
-                  {image && (
-                    <Image
-                      class="h-full w-full object-cover"
-                      src={image}
-                      alt={title?.replace(/<[^>]*>/g, '') || 'Programa académico'}
-                      widths={[600, 900]}
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      loading={index < 2 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
+                  {title && <h3 class="program-card-title" set:html={title} />}
+                  {description && <p class="program-card-description">{description}</p>}
+                  {button?.href && (
+                    <a
+                      href={button.href}
+                      class="program-card-link"
+                      aria-label={`${button.text || 'Ver programa'}: ${title?.replace(/<[^>]*>/g, '') || ''}`}
+                    >
+                      <span>{button.text || 'Ver programa'}</span>
+                      <span class="program-card-link-icon">
+                        <Icon name="tabler:arrow-right" class="h-5 w-5" />
+                      </span>
+                    </a>
                   )}
                 </div>
-              )}
-
-              <div class="program-card-body">
-                <div class="mb-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs font-bold uppercase tracking-[0.12em] text-primary dark:text-accent">
-                  <Icon name="tabler:calendar-event" class="h-4 w-4 shrink-0" />
-                  <span class="text-muted dark:text-slate-300">Inicio:</span>
-                  <span class="rounded-full border border-secondary bg-secondary px-3 py-1 text-[0.7rem] tracking-[0.04em] text-white shadow-md shadow-secondary/30">
-                    {date || 'Fecha por confirmar'}
-                  </span>
-                </div>
-                {title && <h3 class="program-card-title" set:html={title} />}
-                {description && <p class="program-card-description">{description}</p>}
-                {button?.href && (
-                  <a
-                    href={button.href}
-                    class="program-card-link"
-                    aria-label={`${button.text || 'Ver programa'}: ${title?.replace(/<[^>]*>/g, '') || ''}`}
-                  >
-                    <span>{button.text || 'Ver programa'}</span>
-                    <span class="program-card-link-icon">
-                      <Icon name="tabler:arrow-right" class="h-5 w-5" />
-                    </span>
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
+              </article>
+            )
+          )}
         </div>
       )
     }
@@ -188,6 +217,14 @@ const containerClass = typeof classes?.container === 'string' ? classes.containe
     border-color: rgb(4 145 103 / 0.48);
     box-shadow: 0 2rem 4.5rem rgb(20 39 52 / 0.14);
     transform: translateY(-0.35rem);
+  }
+
+  .program-card-new {
+    border-color: rgb(20 184 166 / 0.4);
+  }
+
+  .program-card-new:hover {
+    border-color: rgb(20 184 166 / 0.58);
   }
 
   .program-card-media {
@@ -299,7 +336,20 @@ const containerClass = typeof classes?.container === 'string' ? classes.containe
     color: rgb(203 213 225);
   }
 
+  :global(.dark) .program-card-new {
+    border-color: rgb(45 212 191 / 0.38);
+  }
+
+  :global(.dark) .program-card-new:hover {
+    border-color: rgb(45 212 191 / 0.56);
+  }
+
   @media (max-width: 640px) {
+    .program-card-new .program-card-body {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
     .program-card-description {
       margin-top: 0.625rem;
       font-size: 0.9rem;

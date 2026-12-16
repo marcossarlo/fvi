@@ -1,0 +1,98 @@
+---
+import ProgramShowcase from '~/components/widgets/ProgramShowcase.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Features3 from '~/components/widgets/Features3.astro';
+import { diplomaCommonData, diplomaShowcasePrograms } from '~/data/diplomado';
+
+const metadata = {
+  title: 'Diplomados de Formación Profesional Ocupacional',
+  description:
+    'Diplomados modulares online de Fondo Verde para profundizar en temas ambientales y aplicar conocimientos especializados en el ámbito profesional.',
+  keywords:
+    'diplomados, formación profesional ocupacional, medio ambiente, sostenibilidad, formación online, Fondo Verde',
+};
+
+const programs = diplomaShowcasePrograms.map(({ program, slug, isNew }) => ({
+  image: program.hero.image.src,
+  title: program.hero.title,
+  date: diplomaCommonData.catalogStartDate,
+  isNew,
+  mediaCaption: 'Formación profesional',
+  description: program.metadata.description,
+  button: {
+    text: 'Ver diplomado',
+    href: `/diplomado/${slug}`,
+    variant: 'primary' as const,
+  },
+}));
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Presentación"
+    image={{
+      src: '~/assets/images/fvi_diplomados_list.jpg',
+      alt: 'Diplomados de Fondo Verde Institute',
+    }}
+  >
+    <Fragment slot="title">
+      Centro de Formación Profesional Ocupacional (
+      <span class="text-primary dark:text-accent"> CEFPRO</span>)
+    </Fragment>
+    <Fragment slot="subtitle">
+      A través de sus Estudios Propios, el <span class="font-semibold text-primary dark:text-accent">CEFPRO</span> de <a
+        href="https://www.fondoverde.org"
+        target="_blank"
+        class="text-primary dark:text-accent underline">Fondo Verde</a
+      > responde a una necesidad clara de nuestra sociedad: el aprendizaje continuo, específico y actualizado. Esta formación laboral atiende, sin ningún tipo de discriminación, a trabajadores ocupados y desempleados para mejorar su cualificación, recualificación y adaptación, facilitando tanto la libre elección de profesión u oficio como la promoción profesional. Con una oferta variada, flexible, innovadora y de calidad, está dirigida a personas, empresas e instituciones interesadas en sostenibilidad y medio ambiente, ámbitos en los que la institución es referente.
+    </Fragment>
+  </Hero>
+
+  <WidgetWrapper containerClass="max-w-5xl mx-auto py-0 md:py-0">
+    <Alert variant="info" icon="tabler:certificate" title="Registro de Entidades Colaboradoras en materia de Formación Profesional Ocupacional">
+      FONDO VERDE ONGD, con CIF/NIF G85788438 e inscrito en el <strong>Registro de Entidades Colaboradoras en materia de Formación Profesional Ocupacional</strong> de la Comunidad Autónoma de Castilla y León, con N° de Registro: 47/304/544 – 11001, del 26 de julio del 2011, con los efectos y obligaciones establecidos en el Decreto 156/1996, de 13 de junio y en la Orden de 26 de julio de 1996.
+    </Alert>
+  </WidgetWrapper>
+
+  <Features3
+    tagline="Conectando empleadores y talento calificado"
+    title="¿Por qué Fondo Verde?"
+    subtitle="Somos expertos en medio ambiente y llevamos más de veinte años liderando la reorientación de la relación entre la empresa, la sociedad y el entorno natural. Examinamos temas como la ecología y la conservación, el desarrollo sostenible, la gestión de recursos naturales, energía y residuos, y el control de la contaminación, tanto en países en desarrollo como desarrollados.Combinamos teoría, investigación de vanguardia y experiencia práctica para encontrar soluciones viables a los problemas ambientales actuales y futuros."    
+  />
+
+  <Features2
+    id="caracteristicas"
+    tagline="Estudios Propios de Fondo Verde"
+    title="Formación especializada y flexible"
+    columns={3}
+    classes={{
+      container: 'max-w-7xl',
+      items: {
+        panel: 'max-w-none w-full',
+      },
+    }}
+    items={[
+      {
+        title: 'Carácter modular',
+        description: 'Una estructura modular para profundizar en áreas específicas de interés profesional.',
+        icon: 'tabler:books',
+      },
+      {
+        title: 'Duración de tres meses',
+        description: 'Programas diseñados para completarse en tres meses.',
+        icon: 'tabler:calendar',
+      },
+      {
+        title: 'Formato online',
+        description: 'Formación online compatible con el desarrollo de la actividad profesional.',
+        icon: 'tabler:device-laptop',
+      },
+    ]}
+  />
+
+  <ProgramShowcase id="programas-listado" tagline="Diplomados" items={programs} />
+</Layout>

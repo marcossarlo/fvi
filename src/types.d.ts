@@ -160,6 +160,7 @@ export interface ItemFeaturedProgram {
   image?: string | ImageMetadata;
   title?: string;
   date?: string;
+  isNew?: boolean;
   mediaCaption?: string;
   description?: string;
   button?: CallToAction;
