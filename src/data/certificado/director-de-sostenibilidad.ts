@@ -124,8 +124,13 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
       icon: 'tabler:briefcase-2',
     },
     {
-      title: 'Directores y ejecutivos',
-      description: 'Responsables de establecer y ejecutar la agenda y estrategia de sostenibilidad de sus empresas.',
+      title: 'Directores',
+      description: 'Responsables de establecer la agenda y estrategia de sostenibilidad de sus empresas.',
+      icon: 'tabler:user-star',
+    },
+    {
+      title: 'Ejecutivos',
+      description: 'Responsables de ejecutar la agenda y estrategia de sostenibilidad de sus empresas.',
       icon: 'tabler:users',
     },
     {
