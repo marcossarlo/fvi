@@ -157,10 +157,25 @@ const examItems = [
         id="categorias-certificacion"
         tagline="Categorías de certificación"
         title="Categorías de certificación"
-        subtitle={`Para determinar el cumplimiento de los requisitos de competencia como ${program.name}, existen estas categorías:`}
+        subtitle={program.categoriesIntro ??
+          `Para determinar el cumplimiento de los requisitos de competencia como <strong>${program.name}</strong>, existen estas categorías:`}
         columns={categoryColumns}
         items={program.categories}
       />
+
+      {
+        program.categoryNotes.length > 0 && (
+          <WidgetWrapper containerClass="max-w-6xl mx-auto pt-0 md:pt-0">
+            <Alert variant="info" title="Importante">
+              <ul class="ml-1 list-disc space-y-2">
+                {program.categoryNotes.map((note) => (
+                  <li set:html={note} />
+                ))}
+              </ul>
+            </Alert>
+          </WidgetWrapper>
+        )
+      }
 
       <Features2
         id="requisitos-minimos"
@@ -189,10 +204,6 @@ const examItems = [
         columns={categoryRequirementColumns}
         items={categoryRequirementItems}
       />
-
-      <WidgetWrapper containerClass="max-w-5xl mx-auto pt-0 md:pt-0">
-        {program.categoryNotes.map((note) => <Alert variant="warning">{note}</Alert>)}
-      </WidgetWrapper>
 
       <Steps
         id="procedimiento-verificacion"

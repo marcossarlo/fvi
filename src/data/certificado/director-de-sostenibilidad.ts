@@ -151,6 +151,8 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
       icon: 'tabler:certificate',
     },
   ],
+  categoriesIntro:
+    'Para determinar el cumplimiento de los requisitos de competencia como <strong>PMA™ Director de Sostenibilidad Certificado</strong>, se han desarrollado dos (02) certificaciones:',
   categories: [
     {
       title: 'PMA™ Director de Sostenibilidad Certificado',
@@ -161,7 +163,7 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
     {
       title: 'PMA™ Adjunto a Dirección de Sostenibilidad',
       description:
-        'Licencia para solicitantes que aún no reúnen los requisitos de experiencia de la certificación como Director de Sostenibilidad.',
+        '<p>Los solicitantes que no cumplen los requisitos de experiencia pueden ser elegibles para una licencia PMA™ Adjunto a Dirección de Sostenibilidad. Para ello deberán reunir los siguientes requisitos:</p><ul class="ml-5 mt-2 list-disc space-y-1"><li>Demostrar que la formación académica coincide con la categoría en la que solicita la inscripción.</li><li>Haber recibido un curso de capacitación académica en gestión sostenible/ESG, que implique desarrollar nuevos enfoques y estrategias de sostenibilidad y orientarse al cumplimiento de las regulaciones, adquirido a través de 100 horas de formación dentro de un período de tres años previo a la fecha de su solicitud de certificación.</li></ul>',
       icon: 'tabler:certificate',
     },
   ],
@@ -183,8 +185,8 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
     },
   ],
   categoryNotes: [
-    'El certificado PMA™ Director de Sostenibilidad Certificado definitivo se expide cuando la persona con estatus de Adjunto/Asociado reúne la experiencia en gestión Sostenible/ESG y las competencias necesarias para solicitar el upgrade. Dispone de seis años para ello.',
-    'La licencia PMA™ Adjunto a Dirección de Sostenibilidad solo puede renovarse una vez, al término del tercer año de vigencia.',
+    'El certificado <strong>PMA™ Director de Sostenibilidad Certificado</strong> definitivo se expide cuando la persona con estatus de Adjunto/Asociado reúne la experiencia en gestión Sostenible/ESG y las competencias necesarias para solicitar el upgrade. Dispone de seis años para ello.',
+    'La licencia <strong>PMA™ Adjunto a Dirección de Sostenibilidad</strong> solo puede renovarse una vez, al término del tercer año de vigencia.',
     'Para solicitar un upgrade, el candidato debe completar el formulario correspondiente, adjuntar la información adicional requerida y pagar el arancel por cambio de grado.',
     'Quienes no tengan titulación universitaria pueden remitir constancia de egresado o de último año; para solicitar la certificación definitiva deberán contar con esa titulación.',
   ],

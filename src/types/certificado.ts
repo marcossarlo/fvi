@@ -41,6 +41,7 @@ export interface CertificateProgramData {
   };
   whyCertification: CertificateFeature[];
   audience: CertificateFeature[];
+  categoriesIntro?: string;
   categories: Array<{
     title: string;
     description: string;
