@@ -53,11 +53,20 @@ export interface CertificateProgramData {
   examBoardDescription: string;
   knowledgeScheme: {
     description: string;
-    units: string[];
+    courses: Array<{
+      title: string;
+      description?: string;
+      units: string[];
+    }>;
   };
 }
 
 export interface CertificateCommonData {
+  stats: {
+    duration: string;
+    modality: string;
+    examPeriod: string;
+  };
   minimumRequirements: {
     introduction: string;
     items: Array<{
@@ -103,10 +112,16 @@ export interface CertificateCommonData {
     title: string;
     amount: string;
     theme: 'normal' | 'scholarship' | 'alumni';
+    badge?: string;
   }>;
   payment: {
     introduction: string;
     paypalNote: string;
+    methods: Array<{
+      title: string;
+      description: string;
+      icon: string;
+    }>;
     options: Array<{
       title: string;
       amount: string;

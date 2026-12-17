@@ -3,6 +3,7 @@ import Alert from '~/components/ui/Alert.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import PayPalHostedButtons from '~/components/common/PayPalHostedButtons.astro';
+import { Icon } from 'astro-icon/components';
 import type { CertificateCommonData } from '~/types/certificado';
 
 export interface Props {
@@ -14,26 +15,38 @@ const { payment } = Astro.props;
 
 <Features2
   id="medios-pago"
-  tagline="Inscripción"
+  tagline="Medios de Pago"
   title="Medios de Pago"
-  subtitle={payment.introduction}
-  columns={2}
-  items={payment.options.map((option) => ({
-    title: option.title,
-    description: `<p class="text-2xl font-bold text-primary">${option.amount}</p><ul class="mt-3 list-disc pl-5">${option.installments.map((installment) => `<li>${installment}</li>`).join('')}</ul>`,
-    icon: 'tabler:brand-paypal',
-  }))}
+  subtitle="Elige la opción que prefieras para realizar el pago de tu inscripción."
+  columns={3}
+  items={payment.methods}
 />
 
-<WidgetWrapper containerClass="max-w-7xl mx-auto pt-0 md:pt-0">
-  <Alert variant="warning" title="Atención">
-    {payment.paypalNote}
-  </Alert>
-  <PayPalHostedButtons
-    columns={2}
-    buttons={payment.options.map((option) => ({
-      title: option.title,
-      hostedButtonId: option.hostedButtonId,
-    }))}
-  />
+<WidgetWrapper>
+  <div
+    class="relative flex flex-col rounded-lg border border-[#ffffff29] bg-white p-6 shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur dark:bg-pageDark dark:shadow-[0_4px_30px_rgba(0,0,0,0.1)]"
+  >
+    <div class="flex items-center gap-3 text-xl font-bold">
+      <Icon name="tabler:brand-paypal" class="h-10 w-10 text-primary" />
+      Vía PayPal
+    </div>
+    <div class="mt-2 text-muted">
+      <div class="space-y-6 text-left">
+        <p class="mb-6 text-base">{payment.introduction}</p>
+
+        <Alert variant="warning" title="Atención" classes={{ container: 'md:p-5' }}>
+          {payment.paypalNote}
+        </Alert>
+
+        <PayPalHostedButtons
+          columns={2}
+          buttons={payment.options.map((option) => ({
+            title: option.title,
+            hostedButtonId: option.hostedButtonId,
+            details: [option.amount, ...option.installments],
+          }))}
+        />
+      </div>
+    </div>
+  </div>
 </WidgetWrapper>

@@ -11,6 +11,7 @@ import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import Layout from '~/layouts/PageLayout.astro';
+import Image from '~/components/common/Image.astro';
 import { faculty } from '~/data/faculty';
 import { certificateCommonData } from '~/data/certificado';
 import PaymentMethods from '~/components/certificado/PaymentMethods.astro';
@@ -18,6 +19,7 @@ import RegistrationFees from '~/components/certificado/RegistrationFees.astro';
 import Requests from '~/components/certificado/Requests.astro';
 import Scholarships from '~/components/certificado/Scholarships.astro';
 import ImagePlaceholder from '~/components/certificado/ImagePlaceholder.astro';
+import KnowledgeScheme from '~/components/certificado/KnowledgeScheme.astro';
 import type { CertificateCommonData, CertificateProgramData } from '~/types/certificado';
 
 export interface Props {
@@ -27,6 +29,10 @@ export interface Props {
 const { program } = Astro.props;
 const common: CertificateCommonData = certificateCommonData;
 const facultyList = program.facultyIds.map((id) => faculty[id]);
+const categoryColumns = program.categories.length >= 3 ? 3 : 2;
+const categoryRequirementColumns = program.categoryRequirements.length >= 3 ? 3 : 2;
+const verificationImage = common.verification.image;
+const certificationProcessImage = common.certificationProcess.image;
 
 const minimumRequirementItems = common.minimumRequirements.items.map((item) => ({
   title: item.title,
@@ -71,12 +77,6 @@ const examItems = [
     icon: 'tabler:clipboard-check',
   },
 ];
-
-const knowledgeItems = program.knowledgeScheme.units.map((unit, index) => ({
-  title: `Unidad ${index + 1}`,
-  description: unit,
-  icon: 'tabler:book-2',
-}));
 ---
 
 <Layout metadata={program.metadata} showSecondaryNav={false}>
@@ -92,9 +92,9 @@ const knowledgeItems = program.knowledgeScheme.units.map((unit, index) => ({
     compact
     classes={{ container: 'p-4 md:p-5' }}
     stats={[
-      { amount: '4 semanas', title: 'Duración', icon: 'tabler:calendar' },
-      { amount: '100%', title: 'Online', icon: 'tabler:device-laptop' },
-      { amount: '20 ene – 21 feb 2027', title: 'Periodo de examen', icon: 'tabler:calendar-event' },
+      { amount: common.stats.duration, title: 'Duración', icon: 'tabler:calendar' },
+      { amount: common.stats.modality, title: 'Online', icon: 'tabler:device-laptop' },
+      { amount: common.stats.examPeriod, title: 'Periodo de examen', icon: 'tabler:calendar-event' },
     ]}
   >
     <Fragment slot="bg">
@@ -158,7 +158,7 @@ const knowledgeItems = program.knowledgeScheme.units.map((unit, index) => ({
         tagline="Categorías de certificación"
         title="Categorías de certificación"
         subtitle={`Para determinar el cumplimiento de los requisitos de competencia como ${program.name}, existen estas categorías:`}
-        columns={2}
+        columns={categoryColumns}
         items={program.categories}
       />
 
@@ -186,7 +186,7 @@ const knowledgeItems = program.knowledgeScheme.units.map((unit, index) => ({
         tagline="Requisitos por categoría"
         title="Requisitos específicos por categoría"
         subtitle="Además de los requisitos mínimos, cada categoría requiere cumplir criterios de competencia propios."
-        columns={2}
+        columns={categoryRequirementColumns}
         items={categoryRequirementItems}
       />
 
@@ -202,7 +202,22 @@ const knowledgeItems = program.knowledgeScheme.units.map((unit, index) => ({
         items={verificationSteps}
       >
         <Fragment slot="image">
-          <ImagePlaceholder label="Imagen del Procedimiento de Verificación" />
+          {
+            verificationImage ? (
+              <Image
+                class="inset-0 object-cover object-top w-full rounded-md shadow-lg md:absolute md:h-full bg-gray-400 dark:bg-slate-700"
+                widths={[400, 768]}
+                sizes="(max-width: 768px) 100vw, 432px"
+                width={432}
+                height={768}
+                layout="cover"
+                src={verificationImage.src}
+                alt={verificationImage.alt}
+              />
+            ) : (
+              <ImagePlaceholder label="Imagen del Procedimiento de Verificación" />
+            )
+          }
         </Fragment>
         <Fragment slot="bg">
           <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
@@ -217,7 +232,22 @@ const knowledgeItems = program.knowledgeScheme.units.map((unit, index) => ({
         items={certificationSteps}
       >
         <Fragment slot="image">
-          <ImagePlaceholder label="Imagen del Proceso de Certificación" />
+          {
+            certificationProcessImage ? (
+              <Image
+                class="inset-0 object-cover object-top w-full rounded-md shadow-lg md:absolute md:h-full bg-gray-400 dark:bg-slate-700"
+                widths={[400, 768]}
+                sizes="(max-width: 768px) 100vw, 432px"
+                width={432}
+                height={768}
+                layout="cover"
+                src={certificationProcessImage.src}
+                alt={certificationProcessImage.alt}
+              />
+            ) : (
+              <ImagePlaceholder label="Imagen del Proceso de Certificación" />
+            )
+          }
         </Fragment>
       </Steps>
 
@@ -240,17 +270,7 @@ const knowledgeItems = program.knowledgeScheme.units.map((unit, index) => ({
         </Alert>
       </WidgetWrapper>
 
-      <HeroSection
-        id="esquema-conocimientos"
-        tagline="Contenido del examen"
-        title="Esquema de Conocimientos"
-        subtitle={program.knowledgeScheme.description}
-      >
-        <Fragment slot="bg">
-          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
-        </Fragment>
-      </HeroSection>
-      <Features2 columns={3} items={knowledgeItems} />
+      <KnowledgeScheme scheme={program.knowledgeScheme} />
 
       <HeroSection
         id="junta-examenes"

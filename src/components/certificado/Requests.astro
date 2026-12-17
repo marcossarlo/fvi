@@ -1,5 +1,6 @@
 ---
 import AcademicRequestForm from '~/components/common/AcademicRequestForm.astro';
+import CorporateSolutions from '~/components/common/CorporateSolutions.astro';
 import { certificatePrograms } from '~/data/certificado';
 
 export interface Props {
@@ -15,3 +16,4 @@ const { program } = Astro.props;
   programLabel="Certificación"
   formPrefix="certificate"
 />
+<CorporateSolutions />

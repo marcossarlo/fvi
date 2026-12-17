@@ -1,6 +1,11 @@
 import type { CertificateCommonData } from '~/types/certificado';
 
 export const certificateCommonData: CertificateCommonData = {
+  stats: {
+    duration: '4 semanas',
+    modality: '100%',
+    examPeriod: '20 ene – 21 feb 2027',
+  },
   minimumRequirements: {
     introduction:
       'Para acceder a la certificación, se deben reunir criterios académicos y profesionales y realizar labores en materia de medio ambiente con altos estándares de profesionalismo y conducta ética.',
@@ -134,31 +139,53 @@ export const certificateCommonData: CertificateCommonData = {
   },
   discounts: [
     {
-      title: 'Acuerdos corporativos',
-      description: 'Acuerdos corporativos con empresas: hasta un 20% de descuento.',
+      title: 'Empresas y equipos',
+      description:
+        '<ul class="ml-5 list-disc space-y-2"><li>Acuerdos corporativos con empresas: hasta el <strong>20%</strong> de descuento.</li><li>Descuentos por inscripciones múltiples, tanto a nivel individual como para equipos, que pueden llegar al <strong>25%</strong> si cuatro personas se inscriben juntas a un mismo programa.</li><li>Si cursas más de un certificado, irás acumulando beneficios que pueden ir desde el <strong>5% hasta el 15%</strong> de descuento.</li></ul>',
       icon: 'tabler:building-community',
     },
     {
-      title: 'Inscripciones múltiples',
+      title: 'Ex alumnos de Fondo Verde',
       description:
-        'Descuentos para inscripciones individuales o de equipos, hasta un 25% si cuatro personas se inscriben juntas a un mismo programa.',
+        'Precio especial con un <strong>15% de descuento</strong>. Además, puedes recomendar a dos participantes y ayudarles a obtener un <strong>15% de descuento</strong> a cada uno.',
       icon: 'tabler:users-group',
     },
     {
-      title: 'Más de un certificado',
-      description: 'Al cursar más de un certificado, los beneficios acumulados pueden ir del 5% al 15%.',
-      icon: 'tabler:certificate',
+      title: 'Becas parciales',
+      description:
+        'Becas del <strong>50%</strong>, que cubren la mitad del coste del certificado. Están disponibles para alumnos de cualquier nacionalidad desde el momento en que son admitidos en alguno de los programas formativos.',
+      icon: 'tabler:award',
     },
   ],
   registrationFees: [
     { title: 'Tarifa general', amount: '598', theme: 'normal' },
-    { title: 'Beca del 50%', amount: '299', theme: 'scholarship' },
+    { title: 'Beca del 50%', amount: '299', theme: 'scholarship', badge: 'Beca 50%' },
     { title: 'Tarifa exalumnos', amount: '508', theme: 'alumni' },
   ],
   payment: {
     introduction:
       'Elige el monto de inscripción y haz clic en «Pagar con PayPal» para finalizar el pago en el sitio de PayPal.',
-    paypalNote: 'Los montos fraccionados indicados incluyen las comisiones de pago de PayPal.',
+    paypalNote: 'Los montos incluyen las comisiones de pago con las que se queda PayPal.',
+    methods: [
+      {
+        title: 'Tarjeta de crédito o débito',
+        description:
+          'Se generará un <span class="font-semibold text-primary">link de pago vía OpenPay</span> para realizar el cargo a tu tarjeta de crédito o débito.',
+        icon: 'tabler:credit-card',
+      },
+      {
+        title: 'Giro postal',
+        description:
+          'Realiza el envío por medio de <span class="font-semibold text-primary">WESTERN UNION</span> o <span class="font-semibold text-primary">MONEY GRAM</span>. Para consultar esta opción y recibir los datos necesarios para efectuar el pago, escribe a <span class="font-semibold text-primary">cefpro@fondoverde.org</span>.',
+        icon: 'tabler:mail-forward',
+      },
+      {
+        title: 'Transferencia bancaria',
+        description:
+          '<dl class="space-y-2 text-sm"><div><dt class="font-semibold">Titular de la cuenta</dt><dd><span class="font-semibold text-primary">Fondo Verde</span></dd></div><div><dt class="font-semibold">Nombre del banco</dt><dd><span class="font-semibold text-primary">Interbank</span></dd></div><div><dt class="font-semibold">Localidad</dt><dd><span class="font-semibold text-primary">La Merced, Chanchamayo, Junín (Perú)</span></dd></div><div><dt class="font-semibold"><span class="font-semibold">N.º de cuenta corriente US$</span></dt><dd><span class="font-semibold text-primary">546-3001611473</span></dd></div><div><dt class="font-semibold">Código SWIFT</dt><dd><span class="font-semibold text-primary">BINPPEPL</span></dd></div><div><dt class="font-semibold">CCI (Código Cuenta Interbancaria)</dt><dd><span class="font-semibold text-primary">003-546-003001611473-95</span></dd></div></dl>',
+        icon: 'tabler:building-bank',
+      },
+    ],
     options: [
       {
         title: 'Tarifa general',

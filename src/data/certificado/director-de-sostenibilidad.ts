@@ -17,7 +17,7 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
     subtitle:
       'Exámenes independientes y neutrales que aumentan el valor de tu experiencia ambiental y generan confianza en la industria.',
     image: {
-      src: '~/assets/images/fvi_hero.webp',
+      src: '~/assets/images/certificados/fvi_director-sostenibilidad_hero.webp',
       alt: 'Bosque tropical cubierto por la niebla',
     },
     actions: [
@@ -186,11 +186,55 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
     'La Junta de Exámenes de la Academia PMA™ establece las directrices y estándares de los exámenes, verifica su cumplimiento, coordina con expertos, salvaguarda el nivel de dificultad y complejidad de las pruebas y promueve la transparencia y seguridad de los procesos de examen.',
   knowledgeScheme: {
     description:
-      'El examen cumple los requisitos del Programa de Certificación Profesional en Medio Ambiente (PMA™). El esquema aborda el desarrollo sustentable, sus dimensiones y su crítica a través del concepto de sustentabilidad, así como los retos de la Agenda Global 2030, sus 17 Objetivos de Desarrollo Sostenible y sus 169 metas.',
-    units: [
-      'Desarrollo sustentable y/o sustentabilidad.',
-      'La sustentabilidad presenta diversas dimensiones dada su complejidad.',
-      'Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS).',
+      'El examen cumple plenamente los requisitos del Programa de Certificación Profesional en Medio Ambiente (PMA™). El examen abarca los siguientes ámbitos de competencia:',
+    courses: [
+      {
+        title: 'Marco teórico de la sustentabilidad ambiental, Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)',
+        description:
+          'Aborda en detalle el concepto de desarrollo sustentable, sus dimensiones y su crítica a través del concepto de sustentabilidad, así como los retos de la Agenda Global 2030 con los 17 Objetivos de Desarrollo Sostenible (ODS) y sus 169 metas en el escenario internacional.',
+        units: [
+          'Desarrollo sustentable y/o sustentabilidad',
+          'La sustentabilidad presenta diversas dimensiones dada su complejidad',
+          'Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)',
+        ],
+      },
+      {
+        title: 'Mercados y emprendimientos Socio-Ambientales para la Agenda 2030',
+        description:
+          'Da a conocer los conceptos básicos de los emprendimientos sociales y ambientales en el marco de la Agenda 2030 y los Objetivos de Desarrollo Sostenible (ODS).',
+        units: [
+          'Emprendimientos y oportunidades sostenibles, Agenda 2030, ODS, nuevas economías y negocios inclusivos',
+          'Caracterización del emprendimiento social',
+          'Emprendimientos Ambientales o Eco-emprendimiento',
+          'Estrategias, herramientas e inversiones del impacto del emprendimiento socio-ambiental',
+        ],
+      },
+      {
+        title: 'Finanzas Ambientales y Sostenibles para alcanzar los ODS',
+        description:
+          'Examina las nuevas oportunidades y productos financieros que han surgido a partir de la venta de bienes y servicios ambientales bajo la perspectiva de sostenibilidad.',
+        units: [
+          'Finanzas Ambientales o Verdes',
+          'Finanzas Sostenibles',
+          'Introducción a las finanzas del carbono',
+          'Teoría y práctica del comercio de emisiones',
+          'Adaptabilidad a climas extremos y severos',
+          'Actores claves en un mercado del carbono',
+          'Nuevos horizontes',
+        ],
+      },
+      {
+        title: 'Herramientas para la gestión de la Responsabilidad Social. ODS y Empresas B',
+        description:
+          'Da a conocer las principales herramientas para que pequeñas y medianas organizaciones desarrollen su responsabilidad social y participen, según su medida y escala, en la construcción de un desarrollo más sostenible.',
+        units: [
+          'Códigos Éticos',
+          'Pacto Mundial de las Naciones Unidas y los ODS',
+          'Gestión de la RS en pequeñas y medianas organizaciones',
+          'Reportes de Sostenibilidad',
+          'Sostenibilidad global y el rol de las pymes en Europa',
+        ],
+      },
     ],
   },
 };
