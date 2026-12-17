@@ -1,4 +1,4 @@
-import { certificadoDirectorDeSostenibilidad } from './certificado-director-de-sostenibilidad';
+import { certificadoDirectorDeSostenibilidad } from './director-de-sostenibilidad';
 
 export { certificadoDirectorDeSostenibilidad };
 export { certificateCommonData } from './common';

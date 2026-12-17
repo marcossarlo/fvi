@@ -104,7 +104,7 @@ import { nombreExportado } from '~/data/diplomado';
 
 ## Creación de certificados con plantilla compartida
 
-Las certificaciones también usan una plantilla compartida, separada de la de los diplomados. Cada página debe seguir esta estructura:
+Las certificaciones también usan una plantilla compartida, separada de la de los diplomados. Cada página debe seguir esta estructura y usar en rutas y archivos el slug breve del programa, sin anteponer `certificado-` (por ejemplo, `director-de-sostenibilidad`):
 
 - `src/types/certificado.ts`: define los contratos tipados de cada certificado y sus datos comunes.
 - `src/data/certificado/<slug>.ts`: contiene el contenido particular verificado en la fuente oficial.
