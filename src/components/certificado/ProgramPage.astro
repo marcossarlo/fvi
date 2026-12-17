@@ -1,0 +1,476 @@
+---
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import PayPalHostedButtons from '~/components/common/PayPalHostedButtons.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features from '~/components/widgets/Features.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import HeroPrograms from '~/components/widgets/HeroPrograms.astro';
+import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import { certificateCommonData } from '~/data/certificado';
+import Requests from '~/components/certificado/Requests.astro';
+import type { CertificateCommonData, CertificateProgramData } from '~/types/certificado';
+
+export interface Props {
+  program: CertificateProgramData;
+}
+
+const { program } = Astro.props;
+const common: CertificateCommonData = certificateCommonData;
+const background = '<div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>';
+---
+
+<Layout metadata={program.metadata} showSecondaryNav={false}>
+  <HeroPrograms
+    tagline={program.hero.tagline}
+    title={program.hero.title}
+    subtitle={program.hero.subtitle}
+    actions={program.hero.actions}
+    image={program.hero.image}
+  />
+
+  <Stats
+    compact
+    classes={{ container: 'p-4 md:p-5' }}
+    stats={[
+      { amount: '4 semanas', title: 'Duración', icon: 'tabler:calendar' },
+      { amount: '100%', title: 'Online', icon: 'tabler:device-laptop' },
+      { amount: '20 ene – 21 feb 2027', title: 'Periodo de examen', icon: 'tabler:calendar-event' },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div
+        class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem] dark:bg-slate-900 dark:bg-[linear-gradient(to_right,#1e3535_1px,transparent_1px),linear-gradient(to_bottom,#1e3535_1px,transparent_1px)]"
+      >
+        <div
+          class="absolute inset-0 bg-[radial-gradient(circle_500px_at_50%_200px,#c6e8e6,transparent)] dark:bg-[radial-gradient(circle_500px_at_50%_50%,#0b3a35,transparent)]"
+        >
+        </div>
+      </div>
+    </Fragment>
+  </Stats>
+
+  <div class="relative max-w-[100vw] overflow-x-hidden">
+    <ProgramTOC tabs={program.tabs} />
+    <div data-program-content class="pb-24 transition-[margin-left] duration-500 ease-in-out lg:pb-0">
+      <Content
+        id="presentacion"
+        tagline="Presentación"
+        title={program.presentation.heading}
+        subtitle={program.metadata.description}
+        classes={{ container: 'max-w-4xl' }}
+      >
+        <Fragment slot="content">
+          <div class="space-y-4 text-muted dark:text-slate-400">
+            {program.presentation.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </Fragment>
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </Content>
+
+      <Features2
+        id="por-que-certificarse"
+        tagline="Beneficios"
+        title="¿Por qué certificarse?"
+        columns={2}
+        items={program.whyCertification}
+      />
+
+      <Features
+        id="a-quien-va-dirigido"
+        tagline="Perfil profesional"
+        title="¿A quién va dirigido?"
+        subtitle="Esta certificación está dirigida a:"
+        columns={2}
+        items={program.audience}
+      >
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </Features>
+
+      <WidgetWrapper id="categorias-certificacion" containerClass="max-w-7xl mx-auto">
+        <Headline
+          tagline="Categorías de certificación"
+          title="Elige la categoría que corresponda a tu perfil"
+          subtitle={`Para determinar el cumplimiento de los requisitos de competencia como ${program.name}, se ofrecen las siguientes categorías.`}
+        />
+        <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
+          {
+            program.categories.map((category) => (
+              <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-pageDark">
+                <Icon name={category.icon} class="mb-4 h-10 w-10 text-primary" aria-hidden="true" />
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">{category.title}</h3>
+                <p class="mt-3 text-muted dark:text-slate-400">{category.description}</p>
+              </article>
+            ))
+          }
+        </div>
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </WidgetWrapper>
+      <Requests program={program.name} />
+
+      <WidgetWrapper id="requisitos-minimos" containerClass="max-w-7xl mx-auto">
+        <Headline
+          tagline="Requisitos comunes"
+          title="Requisitos mínimos de certificación"
+          subtitle={common.minimumRequirements.introduction}
+        />
+        <div class="mx-auto max-w-5xl">
+          <ol class="space-y-3">
+            {
+              common.minimumRequirements.items.map((item) => (
+                <li class="flex gap-3 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-pageDark">
+                  <Icon name="tabler:check" class="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                  <span class="text-muted dark:text-slate-300">
+                    {item.text}{' '}
+                    {item.link && (
+                      <a
+                        href={item.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-semibold text-primary underline underline-offset-2"
+                      >
+                        {item.link.label}
+                      </a>
+                    )}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+          <div
+            class="mt-8 rounded-xl border border-amber-200 bg-amber-50 p-5 dark:border-amber-900 dark:bg-amber-950/30"
+          >
+            <h3 class="mb-4 text-lg font-bold text-slate-900 dark:text-white">Notas</h3>
+            <ol class="space-y-3 text-muted dark:text-slate-300">
+              {
+                common.minimumRequirements.notes.map((note) => (
+                  <li>
+                    <strong class="mr-2 text-primary">{note.number}.</strong>
+                    {note.text}
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </WidgetWrapper>
+
+      <WidgetWrapper id="requisitos-especificos" containerClass="max-w-7xl mx-auto">
+        <Headline
+          tagline="Requisitos por categoría"
+          title="Requisitos específicos por categoría"
+          subtitle="Además de los requisitos mínimos, cada categoría requiere cumplir criterios de competencia propios."
+        />
+        <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
+          {
+            program.categoryRequirements.map((category) => (
+              <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-pageDark">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">{category.category}</h3>
+                <ul class="mt-4 space-y-3">
+                  {category.requirements.map((requirement) => (
+                    <li class="flex gap-3 text-muted dark:text-slate-300">
+                      <Icon name="tabler:check" class="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{requirement}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+        <div
+          class="mx-auto mt-8 max-w-6xl rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-pageDark"
+        >
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Información adicional sobre las categorías</h3>
+          <ul class="mt-4 list-disc space-y-3 pl-5 text-muted dark:text-slate-300">
+            {program.categoryNotes.map((note) => <li>{note}</li>)}
+          </ul>
+        </div>
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </WidgetWrapper>
+
+      <WidgetWrapper id="procedimiento-verificacion" containerClass="max-w-7xl mx-auto">
+        <Headline
+          tagline="Evaluación"
+          title="Procedimiento de Verificación"
+          subtitle={common.verification.introduction}
+        />
+        <div class="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2">
+          <ol class="space-y-4">
+            {
+              common.verification.steps.map((step, index) => (
+                <li class="flex gap-4 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-pageDark">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white">
+                    {index + 1}
+                  </span>
+                  <span class="pt-1 text-muted dark:text-slate-300">{step}</span>
+                </li>
+              ))
+            }
+          </ol>
+          <div>
+            {
+              common.verification.image ? (
+                <Image
+                  src={common.verification.image.src}
+                  alt={common.verification.image.alt}
+                  width={720}
+                  height={480}
+                  class="w-full rounded-xl object-cover"
+                />
+              ) : (
+                <div
+                  role="img"
+                  aria-label="Imagen del Procedimiento de Verificación pendiente de cargar"
+                  class="flex min-h-64 flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-100 px-6 text-center dark:border-slate-600 dark:bg-slate-800"
+                >
+                  <Icon name="tabler:photo" class="h-12 w-12 text-primary" aria-hidden="true" />
+                  <span class="font-semibold text-slate-700 dark:text-slate-200">
+                    Imagen del Procedimiento de Verificación
+                  </span>
+                  <span class="text-sm text-muted dark:text-slate-400">Imagen pendiente de cargar</span>
+                </div>
+              )
+            }
+          </div>
+        </div>
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </WidgetWrapper>
+
+      <WidgetWrapper id="proceso-certificacion" containerClass="max-w-7xl mx-auto">
+        <Headline
+          tagline="Pasos"
+          title="Proceso de Certificación"
+          subtitle={common.certificationProcess.introduction}
+        />
+        <div class="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2">
+          <ol class="space-y-4">
+            {
+              common.certificationProcess.steps.map((step, index) => (
+                <li class="flex gap-4 rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-pageDark">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white">
+                    {index + 1}
+                  </span>
+                  <span class="pt-1 text-muted dark:text-slate-300">{step}</span>
+                </li>
+              ))
+            }
+          </ol>
+          <div>
+            {
+              common.certificationProcess.image ? (
+                <Image
+                  src={common.certificationProcess.image.src}
+                  alt={common.certificationProcess.image.alt}
+                  width={720}
+                  height={480}
+                  class="w-full rounded-xl object-cover"
+                />
+              ) : (
+                <div
+                  role="img"
+                  aria-label="Imagen del Proceso de Certificación pendiente de cargar"
+                  class="flex min-h-64 flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-100 px-6 text-center dark:border-slate-600 dark:bg-slate-800"
+                >
+                  <Icon name="tabler:photo" class="h-12 w-12 text-primary" aria-hidden="true" />
+                  <span class="font-semibold text-slate-700 dark:text-slate-200">
+                    Imagen del Proceso de Certificación
+                  </span>
+                  <span class="text-sm text-muted dark:text-slate-400">Imagen pendiente de cargar</span>
+                </div>
+              )
+            }
+          </div>
+        </div>
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </WidgetWrapper>
+
+      <WidgetWrapper id="examen" containerClass="max-w-7xl mx-auto">
+        <Headline tagline="Evaluación" title="Examen" subtitle={common.exam.introduction} />
+        <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
+          <article class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-pageDark">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Examen online</h3>
+            <ul class="mt-4 space-y-3 text-muted dark:text-slate-300">
+              {common.exam.onlineExam.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+          <article class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-pageDark">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Cuadernillo de Evaluación Técnica</h3>
+            <ul class="mt-4 space-y-3 text-muted dark:text-slate-300">
+              {common.exam.technicalAssessment.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        </div>
+        <p class="mx-auto mt-6 max-w-6xl text-muted dark:text-slate-300">{common.exam.purpose}</p>
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </WidgetWrapper>
+
+      <WidgetWrapper id="esquema-conocimientos" containerClass="max-w-7xl mx-auto">
+        <Headline
+          tagline="Contenido del examen"
+          title="Esquema de Conocimientos"
+          subtitle={program.knowledgeScheme.description}
+        />
+        <div class="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
+          {
+            program.knowledgeScheme.units.map((unit, index) => (
+              <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-pageDark">
+                <span class="text-sm font-bold uppercase tracking-wide text-primary">Unidad {index + 1}</span>
+                <h3 class="mt-3 text-lg font-semibold text-slate-900 dark:text-white">{unit}</h3>
+              </article>
+            ))
+          }
+        </div>
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </WidgetWrapper>
+
+      <WidgetWrapper id="junta-examenes" containerClass="max-w-7xl mx-auto">
+        <Headline tagline="Evaluación" title="Junta de Exámenes" />
+        <p class="mx-auto mb-8 max-w-5xl text-center text-muted dark:text-slate-400">
+          La Junta de Exámenes de la Academia PMA™ establece las directrices y estándares, verifica su cumplimiento,
+          coordina con expertos, salvaguarda el nivel de dificultad y complejidad de las pruebas y promueve la
+          transparencia y seguridad de los exámenes PMA™.
+        </p>
+        <article
+          class="mx-auto grid max-w-5xl items-center gap-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-pageDark md:grid-cols-[minmax(180px,0.7fr)_minmax(0,1.3fr)]"
+        >
+          <Image
+            src={program.examBoard.image.src}
+            alt={program.examBoard.image.alt}
+            width={400}
+            height={400}
+            class="mx-auto w-full max-w-xs rounded-xl object-cover"
+          />
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wide text-primary">{program.examBoard.role}</p>
+            <h3 class="mt-2 text-2xl font-bold text-slate-900 dark:text-white">{program.examBoard.name}</h3>
+            <div class="mt-4 space-y-3 text-muted dark:text-slate-300">
+              {program.examBoard.biography.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </div>
+        </article>
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </WidgetWrapper>
+
+      <WidgetWrapper id="reconocimiento-garantia" containerClass="max-w-7xl mx-auto">
+        <Headline
+          tagline="Validez"
+          title="Reconocimiento y garantía del certificado"
+          subtitle={common.recognition.introduction}
+        />
+        <p class="mx-auto mb-8 max-w-5xl text-center text-muted dark:text-slate-300">{common.recognition.issuer}</p>
+        <Features2 columns={3} items={common.recognition.benefits} />
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </WidgetWrapper>
+
+      <Features2
+        id="descuentos-becas"
+        tagline="Beneficios"
+        title="Descuentos y becas"
+        subtitle="Contacta al equipo de Ventas y Admisión para conocer las condiciones de los descuentos y becas."
+        columns={3}
+        items={common.discounts}
+      >
+        <Fragment slot="bg"><Fragment set:html={background} /></Fragment>
+      </Features2>
+
+      <WidgetWrapper id="derechos-inscripcion" containerClass="max-w-7xl mx-auto">
+        <Headline tagline="Tarifas" title="Derechos de inscripción" />
+        <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+          {
+            common.registrationFees.map((fee) => (
+              <article
+                class:list={[
+                  'rounded-xl border bg-white p-6 text-center shadow-sm dark:bg-pageDark',
+                  fee.theme === 'normal' && 'border-slate-300 dark:border-slate-700',
+                  fee.theme === 'scholarship' && 'border-secondary',
+                  fee.theme === 'alumni' && 'border-primary',
+                ]}
+              >
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">{fee.title}</h3>
+                <p class="mt-5 text-4xl font-bold text-primary">USD ${fee.amount}</p>
+              </article>
+            ))
+          }
+        </div>
+        <Fragment slot="bg">{background}</Fragment>
+      </WidgetWrapper>
+
+      <WidgetWrapper id="medios-pago" containerClass="max-w-7xl mx-auto">
+        <Headline tagline="Inscripción" title="Medios de Pago" subtitle={common.payment.introduction} />
+        <div
+          class="mx-auto max-w-5xl rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-pageDark"
+        >
+          <div class="flex items-center gap-3 text-xl font-bold text-slate-900 dark:text-white">
+            <Icon name="tabler:brand-paypal" class="h-9 w-9 text-primary" aria-hidden="true" />
+            Pago con PayPal
+          </div>
+          <p class="mt-3 text-muted dark:text-slate-300">{common.payment.paypalNote}</p>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+            {
+              common.payment.options.map((option) => (
+                <article class="rounded-lg border border-slate-200 p-5 dark:border-slate-700">
+                  <h3 class="font-bold text-slate-900 dark:text-white">{option.title}</h3>
+                  <p class="mt-2 text-2xl font-bold text-primary">{option.amount}</p>
+                  <ul class="mt-3 space-y-1 text-sm text-muted dark:text-slate-300">
+                    {option.installments.map((installment) => (
+                      <li>{installment}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))
+            }
+          </div>
+          <PayPalHostedButtons
+            columns={2}
+            buttons={common.payment.options.map((option) => ({
+              title: option.title,
+              hostedButtonId: option.hostedButtonId,
+            }))}
+          />
+        </div>
+        <Fragment slot="bg">{background}</Fragment>
+      </WidgetWrapper>
+
+      <WidgetWrapper id="informes" containerClass="max-w-7xl mx-auto">
+        <Headline
+          tagline="Informes"
+          title="Contacta con Ventas y Admisión"
+          subtitle="Consulta los requisitos, tarifas, becas y opciones de pago de la certificación."
+        />
+        <article
+          class="mx-auto grid max-w-5xl items-center gap-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-pageDark md:grid-cols-[minmax(160px,0.55fr)_minmax(0,1.45fr)]"
+        >
+          <Image
+            src={common.contact.image.src}
+            alt={common.contact.image.alt}
+            width={320}
+            height={320}
+            class="mx-auto w-full max-w-xs rounded-xl object-cover"
+          />
+          <div>
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">{common.contact.name}</h3>
+            <p class="mt-1 font-semibold text-primary">{common.contact.role}</p>
+            <p class="mt-3 text-muted dark:text-slate-300">{common.contact.department}</p>
+            <p class="text-muted dark:text-slate-300">{common.contact.organization}</p>
+            <a
+              href={`https://wa.me/${common.contact.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-white transition hover:bg-secondary"
+            >
+              <Icon name="tabler:brand-whatsapp" class="h-5 w-5" aria-hidden="true" />
+              {common.contact.phone}
+            </a>
+          </div>
+        </article>
+        <Fragment slot="bg">{background}</Fragment>
+      </WidgetWrapper>
+    </div>
+  </div>
+</Layout>

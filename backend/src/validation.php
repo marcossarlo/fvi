@@ -10,6 +10,7 @@ const RECIPIENTS = [
     'phd' => 'marcos.sarmiento@fondoverde.org',
     'postdoc' => 'marcos.sarmiento@fondoverde.org',
     'diploma' => 'marcos.sarmiento@fondoverde.org',
+    'certificate' => 'marcos.sarmiento@fondoverde.org',
 ];
 
 const FORM_LABELS = [
@@ -18,6 +19,7 @@ const FORM_LABELS = [
     'phd' => 'Solicitud de doctorado',
     'postdoc' => 'Solicitud de posdoctorado',
     'diploma' => 'Solicitud de diplomado',
+    'certificate' => 'Solicitud de certificación',
 ];
 
 const CONTACT_AREAS = [
@@ -107,6 +109,9 @@ const ACADEMIC_PROGRAMS = [
         'Diplomado en Aprendizaje situado en el ambiente y el desarrollo local',
         'Diplomado en Gestión Integral del Riesgo de Desastres',
         'Diplomado en Cadenas de Suministro Regenerativas',
+    ],
+    'certificate' => [
+        'Certificado PMA™ Director de Sostenibilidad Certificado',
     ],
 ];
 

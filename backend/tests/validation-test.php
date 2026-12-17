@@ -136,6 +136,17 @@ expect(
     $diploma['recipient'] === 'marcos.sarmiento@fondoverde.org',
     'Diploma submissions must be sent to the test mailbox.'
 );
+$certificate = validateSubmission(array_merge($base, [
+    'form_type' => 'certificate',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Certificado PMA™ Director de Sostenibilidad Certificado',
+    'objective' => 'requisitos',
+]));
+expect(
+    $certificate['form_label'] === 'Solicitud de certificación',
+    'Certificate submissions must be identified as certification requests.'
+);
 $gestionProyectosAmbientalesDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
@@ -335,6 +346,10 @@ expect(
 expect(
     buildEmailContent($diploma)['subject'] === 'Nueva solicitud de información sobre diplomado',
     'Diploma email subject must identify the program type.'
+);
+expect(
+    buildEmailContent($certificate)['subject'] === 'Nueva solicitud de información sobre certificación',
+    'Certificate email subject must identify the program type.'
 );
 
 expectInvalid(array_merge($base, ['form_type' => 'custom', 'recipient' => 'attacker@example.com']), 'unknown form type');

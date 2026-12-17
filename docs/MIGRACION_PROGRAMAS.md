@@ -101,3 +101,18 @@ import { nombreExportado } from '~/data/diplomado';
 - Los derechos de inscripción están centralizados en `common.ts` mientras sean iguales para todos. Si un diplomado tiene una excepción aprobada, modelarla de forma explícita y opcional en el tipo de datos, con un valor predeterminado común en la plantilla. No duplicar todo el bloque de precios.
 - Si una sección común necesita mostrar un valor particular del programa, pasar ese valor tipado desde la ficha a la sección común, como se hace con los datos de `studyPlan`.
 - No eliminar ni debilitar tipos para acomodar contenido incierto. Verificar el dato original o dejar fuera el campo/sección que no pueda confirmarse.
+
+## Creación de certificados con plantilla compartida
+
+Las certificaciones también usan una plantilla compartida, separada de la de los diplomados. Cada página debe seguir esta estructura:
+
+- `src/types/certificado.ts`: define los contratos tipados de cada certificado y sus datos comunes.
+- `src/data/certificado/<slug>.ts`: contiene el contenido particular verificado en la fuente oficial.
+- `src/data/certificado/common.ts`: centraliza los requisitos, proceso, examen, reconocimiento, descuentos, tarifas, pagos e informes que comparten los certificados.
+- `src/data/certificado/index.ts`: registra y exporta las fichas.
+- `src/components/certificado/ProgramPage.astro`: presenta las secciones y los datos comunes sin duplicar la página.
+- `src/pages/certificado/<slug>.astro`: conecta la ruta con la ficha mediante la plantilla compartida.
+
+Antes de crear una ficha, consultar la fuente oficial y desplegar acordeones o slides para extraer sus contenidos. Mantener las categorías y requisitos específicos en la ficha del certificado; no inferir requisitos o condiciones ausentes. Si una imagen común aún no está disponible, conservar un placeholder explícito y reemplazable hasta recibir el recurso real. Validar las rutas de navegación, enlaces de pago y datos comunes en la fuente, y ejecutar `npm run check:astro`, `npm run build` y `git diff --check`.
+
+Las solicitudes deben usar el prefijo `certificate` del formulario académico compartido. Añadir el nombre exacto de cada certificado a `ACADEMIC_PROGRAMS['certificate']` en `backend/src/validation.php` y mantener su etiqueta y asunto en `backend/src/email-template.php`; verificarlo con `php backend/tests/validation-test.php`.
