@@ -114,5 +114,3 @@ Las certificaciones también usan una plantilla compartida, separada de la de lo
 - `src/pages/certificado/<slug>.astro`: conecta la ruta con la ficha mediante la plantilla compartida.
 
 Antes de crear una ficha, consultar la fuente oficial y desplegar acordeones o slides para extraer sus contenidos. Mantener las categorías y requisitos específicos en la ficha del certificado; no inferir requisitos o condiciones ausentes. Si una imagen común aún no está disponible, conservar un placeholder explícito y reemplazable hasta recibir el recurso real. Validar las rutas de navegación, enlaces de pago y datos comunes en la fuente, y ejecutar `npm run check:astro`, `npm run build` y `git diff --check`.
-
-Las solicitudes deben usar el prefijo `certificate` del formulario académico compartido. Añadir el nombre exacto de cada certificado a `ACADEMIC_PROGRAMS['certificate']` en `backend/src/validation.php` y mantener su etiqueta y asunto en `backend/src/email-template.php`; verificarlo con `php backend/tests/validation-test.php`.
