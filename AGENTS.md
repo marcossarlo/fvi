@@ -5,19 +5,20 @@ Sitio estático de **Fondo Verde Institute** (Astro 5 + Tailwind CSS, derivado d
 ## Comandos
 
 ```bash
-npm run dev             # servidor local en localhost:4321
-npm run build           # genera ./dist (validación obligatoria al migrar páginas)
-npm run preview
-npm run check           # check:astro -> check:eslint -> check:prettier
-npm run check:astro     # astro check (typecheck de .astro/TS)
-npm run check:eslint
-npm run check:prettier
-npm run fix             # fix:eslint -> fix:prettier
+pnpm dev                # servidor local en localhost:4321
+pnpm build              # genera ./dist (validación obligatoria al migrar páginas)
+pnpm preview
+pnpm check              # check:astro -> check:eslint -> check:prettier
+pnpm check:astro        # astro check (typecheck de .astro/TS)
+pnpm check:eslint
+pnpm check:prettier
+pnpm fix                # fix:eslint -> fix:prettier
 php backend/tests/validation-test.php   # test del endpoint PHP de formularios
 ```
 
-- No hay tests unitarios del frontend; `npm run build` y `npm run check:astro` son la verificación real.
-- Las instrucciones usan `npm` (coincide con CI), aunque el lockfile versionado es `pnpm-lock.yaml` y CI ejecuta `npm ci`. No cambiar de gestor sin revisar ambos.
+- No hay tests unitarios del frontend; `pnpm build` y `pnpm check:astro` son la verificación real.
+- El gestor del repo es **pnpm** (`pnpm-lock.yaml`, `.npmrc`, `pnpm-workspace.yaml`); no mezclar con `npm install` ni cambiar de gestor sin revisar también el CI (que aún usa `npm ci`).
+- Los scripts compuestos `check` y `fix` de `package.json` llaman internamente a `npm run ...`; usan los subcomandos individuales si el entorno no tiene `npm`.
 - Tras cambios en formularios/programas: actualizar `backend/src/validation.php`, ejecutar el test PHP y `git diff --check`.
 
 ## Estructura y patrones que importan
