@@ -1,0 +1,21 @@
+---
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import type { CertificateFeature } from '~/types/certificado';
+
+export interface Props {
+  items: CertificateFeature[];
+}
+
+const { items } = Astro.props;
+---
+
+<Features2 id="descuentos-becas" tagline="Beneficios" title="Descuentos y becas" columns={3} items={items} />
+
+<WidgetWrapper containerClass="max-w-7xl mx-auto pt-0 md:pt-0">
+  <Alert variant="info" classes={{ container: 'mb-0' }}>
+    <a href="#solicitudes" class="font-semibold underline underline-offset-2">Contacta aquí</a>
+    con el equipo de Ventas y Admisión para conocer las condiciones de los descuentos y becas.
+  </Alert>
+</WidgetWrapper>

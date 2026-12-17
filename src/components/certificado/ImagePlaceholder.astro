@@ -1,0 +1,19 @@
+---
+import { Icon } from 'astro-icon/components';
+
+export interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div
+  role="img"
+  aria-label={`${label}, pendiente de cargar`}
+  class="flex min-h-64 flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-100 px-6 text-center dark:border-slate-600 dark:bg-slate-800"
+>
+  <Icon name="tabler:photo" class="h-12 w-12 text-primary" aria-hidden="true" />
+  <span class="font-semibold text-slate-700 dark:text-slate-200">{label}</span>
+  <span class="text-sm text-muted dark:text-slate-400">Imagen pendiente de cargar</span>
+</div>

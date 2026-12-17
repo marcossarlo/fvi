@@ -30,8 +30,12 @@ export interface CertificateProgramData {
     }>;
   };
   tabs: Array<{ id: string; label: string }>;
+  facultyIds: Array<keyof typeof import('~/data/faculty').faculty>;
   presentation: {
+    facultyId: keyof typeof import('~/data/faculty').faculty;
+    role: string;
     heading: string;
+    highlight: string;
     paragraphs: string[];
   };
   whyCertification: CertificateFeature[];
@@ -46,15 +50,10 @@ export interface CertificateProgramData {
     requirements: string[];
   }>;
   categoryNotes: string[];
+  examBoardDescription: string;
   knowledgeScheme: {
     description: string;
     units: string[];
-  };
-  examBoard: {
-    name: string;
-    role: string;
-    image: CertificateImage;
-    biography: string[];
   };
 }
 
@@ -62,6 +61,7 @@ export interface CertificateCommonData {
   minimumRequirements: {
     introduction: string;
     items: Array<{
+      title: string;
       text: string;
       link?: {
         href: string;
@@ -113,14 +113,5 @@ export interface CertificateCommonData {
       installments: string[];
       hostedButtonId: string;
     }>;
-  };
-  contact: {
-    name: string;
-    role: string;
-    department: string;
-    organization: string;
-    phone: string;
-    whatsapp: string;
-    image: CertificateImage;
   };
 }

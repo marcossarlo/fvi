@@ -1,0 +1,39 @@
+---
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import PayPalHostedButtons from '~/components/common/PayPalHostedButtons.astro';
+import type { CertificateCommonData } from '~/types/certificado';
+
+export interface Props {
+  payment: CertificateCommonData['payment'];
+}
+
+const { payment } = Astro.props;
+---
+
+<Features2
+  id="medios-pago"
+  tagline="Inscripción"
+  title="Medios de Pago"
+  subtitle={payment.introduction}
+  columns={2}
+  items={payment.options.map((option) => ({
+    title: option.title,
+    description: `<p class="text-2xl font-bold text-primary">${option.amount}</p><ul class="mt-3 list-disc pl-5">${option.installments.map((installment) => `<li>${installment}</li>`).join('')}</ul>`,
+    icon: 'tabler:brand-paypal',
+  }))}
+/>
+
+<WidgetWrapper containerClass="max-w-7xl mx-auto pt-0 md:pt-0">
+  <Alert variant="warning" title="Atención">
+    {payment.paypalNote}
+  </Alert>
+  <PayPalHostedButtons
+    columns={2}
+    buttons={payment.options.map((option) => ({
+      title: option.title,
+      hostedButtonId: option.hostedButtonId,
+    }))}
+  />
+</WidgetWrapper>

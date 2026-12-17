@@ -24,7 +24,7 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
       {
         variant: 'primary',
         text: 'Consultar la certificación',
-        href: '#informes',
+        href: '#solicitudes',
         icon: 'tabler:mail-forward',
         class:
           '!bg-primary !border-primary !text-white hover:!bg-secondary hover:!border-secondary transition-colors duration-300',
@@ -55,10 +55,13 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
     { id: 'descuentos-becas', label: '13. Descuentos y becas' },
     { id: 'derechos-inscripcion', label: '14. Derechos de inscripción' },
     { id: 'medios-pago', label: '15. Medios de pago' },
-    { id: 'informes', label: '16. Informes' },
   ],
+  facultyIds: ['loraine-giraud'],
   presentation: {
-    heading: 'Fondo Verde: calidad, seguridad y neutralidad',
+    facultyId: 'loraine-giraud',
+    role: 'Examinadora principal',
+    heading: 'Exámenes independientes y neutrales que aumentan el valor de tu experiencia ambiental',
+    highlight: 'y generan confianza en la industria',
     paragraphs: [
       'Fondo Verde es un proveedor de servicios de certificación profesional reconocido a nivel internacional. Sus certificados son una prueba de especialización altamente respetada.',
       'La adecuación de los procesos de certificación profesional a la normativa ISO 17024 constituye un currículo de prestigio nacional e internacional que se mantiene en permanente perspectiva de crecimiento.',
@@ -179,6 +182,8 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
     'Para solicitar un upgrade, el candidato debe completar el formulario correspondiente, adjuntar la información adicional requerida y pagar el arancel por cambio de grado.',
     'Quienes no tengan titulación universitaria pueden remitir constancia de egresado o de último año; para solicitar la certificación definitiva deberán contar con esa titulación.',
   ],
+  examBoardDescription:
+    'La Junta de Exámenes de la Academia PMA™ establece las directrices y estándares de los exámenes, verifica su cumplimiento, coordina con expertos, salvaguarda el nivel de dificultad y complejidad de las pruebas y promueve la transparencia y seguridad de los procesos de examen.',
   knowledgeScheme: {
     description:
       'El examen cumple los requisitos del Programa de Certificación Profesional en Medio Ambiente (PMA™). El esquema aborda el desarrollo sustentable, sus dimensiones y su crítica a través del concepto de sustentabilidad, así como los retos de la Agenda Global 2030, sus 17 Objetivos de Desarrollo Sostenible y sus 169 metas.',
@@ -186,18 +191,6 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
       'Desarrollo sustentable y/o sustentabilidad.',
       'La sustentabilidad presenta diversas dimensiones dada su complejidad.',
       'Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS).',
-    ],
-  },
-  examBoard: {
-    name: 'Dra. Loraine Giraud',
-    role: 'Examinadora principal',
-    image: {
-      src: '~/assets/images/users/fvi-loraine-giraud.webp',
-      alt: 'Dra. Loraine Giraud',
-    },
-    biography: [
-      'Realizó estudios de Postdoctorado en la Facultad de Ciencias Sociales de la Universidad de Buenos Aires (UBA), Argentina (2019-2020). Es Doctora en Desarrollo Sostenible por la Universidad Simón Bolívar (USB, 2015), Magister Scientiarum en Gerencia Ambiental por el Instituto Universitario Politécnico de las Fuerzas Armadas Nacionales (IUPFAN, 1998) y Urbanista egresada de la USB (1992), Venezuela.',
-      'Integra experiencia académica y profesional en sostenibilidad, innovación, ambiente, empresa y ciudad, en los sectores público y privado. Es miembro de la Comisión Técnica de Ambiente de la Academia Nacional de Ingeniería y Hábitat de Venezuela y coautora de más de 25 publicaciones y artículos. Ha dirigido tesis de pregrado, maestría y doctorado y cuenta con más de 25 años de experiencia en gestión de proyectos de cooperación internacional, ambiente, innovación, ciencia y tecnología, programas sociales y ambientales, emprendimientos y consultoría ambiental.',
     ],
   },
 };

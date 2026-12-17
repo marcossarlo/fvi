@@ -6,32 +6,39 @@ export const certificateCommonData: CertificateCommonData = {
       'Para acceder a la certificación, se deben reunir criterios académicos y profesionales y realizar labores en materia de medio ambiente con altos estándares de profesionalismo y conducta ética.',
     items: [
       {
-        text: 'Solicitud de certificación, incluida la adhesión al Código Ético.',
+        title: 'Solicitud de certificación',
+        text: 'Incluye la adhesión al Código Ético.',
         link: {
           href: 'https://www.profesionalenmedioambiente.com/docs/Formulario-de-Solicitud-de-certificacion-PMA.docx',
           label: 'Descargar solicitud',
         },
       },
       {
+        title: 'Formación académica',
         text: 'Grado académico o equivalente en un campo relacionado con el medio ambiente y/o los recursos naturales, con evidencia documental.',
       },
       {
+        title: 'Profesionales de otras disciplinas',
         text: 'Los profesionales de otras disciplinas deben revisar la nota 2.',
       },
       {
+        title: 'Personas sin grado académico',
         text: 'Las personas sin grado académico deben revisar la nota 3.',
       },
       {
+        title: 'Currículum vitae',
         text: 'Currículum vitae detallado que reúna la trayectoria académica y demuestre competencia y actividad profesional.',
       },
       {
-        text: 'Tres cartas de referencia de profesionales del medio ambiente y/o recursos naturales que puedan validar la experiencia.',
+        title: 'Cartas de referencia',
+        text: 'Tres cartas de profesionales del medio ambiente y/o recursos naturales que puedan validar la experiencia.',
         link: {
           href: 'https://www.profesionalenmedioambiente.com/docs/Cartas-de-Referencia.docx',
           label: 'Descargar cartas de referencia',
         },
       },
       {
+        title: 'Declaración jurada',
         text: 'Declaración jurada sobre la exactitud de la información y documentación proporcionada a la Junta de Certificación.',
         link: {
           href: 'https://www.profesionalenmedioambiente.com/docs/Declaracion-Jurada.docx',
@@ -39,9 +46,11 @@ export const certificateCommonData: CertificateCommonData = {
         },
       },
       {
+        title: 'Documento de identidad',
         text: 'Copia de las dos primeras páginas del pasaporte o documento nacional de identidad, en el caso de personas extranjeras.',
       },
       {
+        title: 'Tasas de certificación',
         text: 'Pago de las tasas correspondientes.',
         link: {
           href: 'https://www.profesionalenmedioambiente.com/certificacion-pma/tarifas-de-certificacion',
@@ -118,7 +127,7 @@ export const certificateCommonData: CertificateCommonData = {
       {
         title: 'Registro verificable',
         description:
-          'Los datos se validan y registran en el Registro de Profesionales en Medio Ambiente. Las personas con certificación PMA™ vigente pueden compartir su número de registro para que terceros validen digitalmente la credencial y un extracto del expediente.',
+          'Los datos se validan y registran en el <a href="https://www.registropma.net/" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary underline underline-offset-2">Registro de Profesionales en Medio Ambiente</a>. Las personas con certificación PMA™ vigente pueden compartir su número de registro para que terceros validen digitalmente la credencial y un extracto del expediente.',
         icon: 'tabler:database-search',
       },
     ],
@@ -164,17 +173,5 @@ export const certificateCommonData: CertificateCommonData = {
         hostedButtonId: 'HYC3ZBA5CG964',
       },
     ],
-  },
-  contact: {
-    name: 'Yessenia Quispe',
-    role: 'Ejecutiva de Ventas y Admisión para Latinoamérica y El Caribe',
-    department: 'Departamento de Admisión',
-    organization: 'Centro de Formación Profesional Ocupacional (CEFPRO) de Fondo Verde',
-    phone: '+51 935 544 232',
-    whatsapp: '51935544232',
-    image: {
-      src: '~/assets/images/users/fvi-yessenia-quispe.webp',
-      alt: 'Yessenia Quispe, Ejecutiva de Ventas y Admisión para Latinoamérica y El Caribe',
-    },
   },
 };
