@@ -12,13 +12,13 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
       'director de sostenibilidad, certificación, liderazgo verde, transformación sostenible, gestión ambiental, sostenibilidad empresarial, prácticas ecológicas, sustentabilidad',
   },
   hero: {
-    tagline: 'Certificado PMA™',
+    tagline: 'Convocatoria 2027',
     title: 'Director de Sostenibilidad <span class="text-secondary">Certificado</span>',
     subtitle:
       'Exámenes independientes y neutrales que aumentan el valor de tu experiencia ambiental y generan confianza en la industria.',
     image: {
       src: '~/assets/images/certificados/fvi_director-sostenibilidad_hero.webp',
-      alt: 'Bosque tropical cubierto por la niebla',
+      alt: 'Certificado Director de Sostenibilidad Certificado',
     },
     actions: [
       {
@@ -32,7 +32,7 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
       {
         variant: 'secondary',
         text: 'Inscríbete',
-        href: 'https://www.fondoverde.org/diplomados/formulario-inscripcion',
+        href: '/diplomado/formulario-inscripcion',
         icon: 'tabler:list-details',
         class:
           '!bg-transparent !text-white !border-[1px] !border-solid !border-white/50 hover:!bg-white/10 hover:!text-white hover:!border-white transition-all duration-300',
@@ -59,6 +59,7 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
   facultyIds: ['loraine-giraud'],
   presentation: {
     facultyId: 'loraine-giraud',
+    name: 'Loraine Giraud Dra.',
     role: 'Examinadora principal',
     heading: 'Exámenes independientes y neutrales que aumentan el valor de tu experiencia ambiental',
     highlight: 'y generan confianza en la industria',

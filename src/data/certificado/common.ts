@@ -4,7 +4,7 @@ export const certificateCommonData: CertificateCommonData = {
   stats: {
     duration: '4 semanas',
     modality: '100%',
-    examPeriod: '20 ene – 21 feb 2027',
+    examPeriod: '20 ene al 21 feb 2027',
   },
   minimumRequirements: {
     introduction:

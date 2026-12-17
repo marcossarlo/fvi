@@ -33,6 +33,7 @@ export interface CertificateProgramData {
   facultyIds: Array<keyof typeof import('~/data/faculty').faculty>;
   presentation: {
     facultyId: keyof typeof import('~/data/faculty').faculty;
+    name?: string;
     role: string;
     heading: string;
     highlight: string;

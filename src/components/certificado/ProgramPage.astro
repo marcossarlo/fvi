@@ -116,7 +116,7 @@ const examItems = [
       <Content
         id="presentacion"
         tagline="Presentación"
-        title={faculty[program.presentation.facultyId].name}
+        title={program.presentation.name ?? faculty[program.presentation.facultyId].name}
         subtitle={program.presentation.role}
         image={faculty[program.presentation.facultyId].image}
       >
