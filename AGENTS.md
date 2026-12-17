@@ -24,9 +24,9 @@ php backend/tests/validation-test.php   # test del endpoint PHP de formularios
 
 - `alias ~` apunta a `src/` (`astro.config.ts` y `tsconfig.json`). Config del sitio en `src/config.yaml`; menús en `src/navigation.ts`; redirects en `astro.config.ts`.
 - `output: 'static'`. `dist/` y `.astro/` son generados (ignorados por git); no editarlos a mano.
-- **Diplomados y certificados usan plantilla compartida; no clonar páginas entre programas:**
-  - Diplomado: contrato en `src/types/diplomado.ts`, datos en `src/data/diplomado/<slug>.ts`, comunes en `src/data/diplomado/common.ts`, registro en `src/data/diplomado/index.ts`, plantilla en `src/components/diplomado/ProgramPage.astro` y página delgada en `src/pages/diplomado/<slug>.astro`. Registrar el `name` oficial exacto en `diplomaPrograms` y en `ACADEMIC_PROGRAMS['diploma']` de `backend/src/validation.php`.
-  - Certificado: mismo patrón en `src/types/certificado.ts`, `src/data/certificado/`, `src/components/certificado/ProgramPage.astro` y `src/pages/certificado/<slug>.astro`. El slug no lleva prefijo `certificado-`.
+- **Diplomados y certificados tienen plantillas compartidas separadas por categoría; no clonar páginas entre programas ni mezclar las plantillas de ambas categorías:**
+  - Diplomado: contrato en `src/types/diplomado.ts`, datos en `src/data/diplomado/<slug>.ts`, comunes en `src/data/diplomado/common.ts`, registro en `src/data/diplomado/index.ts`, plantilla propia en `src/components/diplomado/ProgramPage.astro` y página delgada en `src/pages/diplomado/<slug>.astro`. Registrar el `name` oficial exacto en `diplomaPrograms` y en `ACADEMIC_PROGRAMS['diploma']` de `backend/src/validation.php`.
+  - Certificado: plantilla separada de la de diplomados, con su propio contrato en `src/types/certificado.ts`, datos en `src/data/certificado/`, componente en `src/components/certificado/ProgramPage.astro`, registro en `src/data/certificado/index.ts` y página delgada en `src/pages/certificado/<slug>.astro`. El slug no lleva prefijo `certificado-`.
 - Maestrías, doctorados y postdoctorados siguen páginas `.astro` individuales con datos TS por nivel en `src/data/{maestria,phd}/` (y afuera para postdoctorado). El profesorado se referencia por IDs de `src/data/faculty.ts`; no duplicar biografías.
 - `docs/MIGRACION_PROGRAMAS.md` tiene el flujo detallado y reglas editoriales (extraer de la web original, no inventar datos, adaptar a widgets, borrar scripts temporales). `docs/formularios-cpanel.md` documenta despliegue y configuración de formularios.
 
