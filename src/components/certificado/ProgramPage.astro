@@ -183,7 +183,11 @@ const examItems = [
         title="Requisitos mínimos de certificación"
         subtitle={common.minimumRequirements.introduction}
         items={minimumRequirementItems}
-      />      
+      >
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </Steps>
 
       <WidgetWrapper containerClass="max-w-8xl mx-auto pt-0 md:pt-0">
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -195,13 +199,16 @@ const examItems = [
             ))
           }
         </div>
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
       </WidgetWrapper>
 
       <Features2
         id="requisitos-especificos"
         tagline="Requisitos por categoría"
         title="Requisitos específicos por categoría"
-        subtitle="Además de los requisitos mínimos, cada categoría requiere cumplir criterios de competencia propios."
+        subtitle="Además de los requisitos mínimos solicitados, es muy importante que quienes trabajen en acciones orientadas a lograr el progreso de este triple impacto dentro de un entorno laboral (equilibrio económico, ambiental y social), se encuentren perfectamente cualificados para tal fin, en relación con la educación y formación recibida, la experiencia que se posee y las habilidades adquiridas. Según el certificado solicitado se especifican los requisitos que deberán cumplir."
         columns={categoryRequirementColumns}
         items={categoryRequirementItems}
       />

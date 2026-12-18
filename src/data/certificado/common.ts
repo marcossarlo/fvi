@@ -15,7 +15,7 @@ export const certificateCommonData: CertificateCommonData = {
         text: 'Incluye la adhesión al Código Ético.',
         icon: 'tabler:file-text',
         link: {
-          href: 'https://www.profesionalenmedioambiente.com/docs/Formulario-de-Solicitud-de-certificacion-PMA.docx',
+          href: '/docs/Certificado-Formulario-de-Solicitud-de-certificacion-PMA.docx',
           label: 'Descargar solicitud',
         },
       },
@@ -44,7 +44,7 @@ export const certificateCommonData: CertificateCommonData = {
         text: 'Tres cartas de profesionales del medio ambiente y/o recursos naturales que puedan validar la experiencia.',
         icon: 'tabler:mail',
         link: {
-          href: 'https://www.profesionalenmedioambiente.com/docs/Cartas-de-Referencia.docx',
+          href: '/docs/Certificado-Cartas-de-Referencia.docx',
           label: 'Descargar cartas de referencia',
         },
       },
@@ -53,7 +53,7 @@ export const certificateCommonData: CertificateCommonData = {
         text: 'Declaración jurada sobre la exactitud de la información y documentación proporcionada a la Junta de Certificación.',
         icon: 'tabler:file-check',
         link: {
-          href: 'https://www.profesionalenmedioambiente.com/docs/Declaracion-Jurada.docx',
+          href: '/docs/Certificado-Declaracion-Jurada.docx',
           label: 'Descargar declaración jurada',
         },
       },
