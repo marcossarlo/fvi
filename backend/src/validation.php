@@ -112,6 +112,7 @@ const ACADEMIC_PROGRAMS = [
     ],
     'certificate' => [
         'Certificado PMA™ Director de Sostenibilidad Certificado',
+        'Certificado PMA™ Educador Ambiental Certificado',
     ],
 ];
 
