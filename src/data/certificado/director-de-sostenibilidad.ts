@@ -169,19 +169,57 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
   ],
   categoryRequirements: [
     {
-      category: 'PMA™ Director de Sostenibilidad Certificado',
+      number: '01',
+      title: 'Experiencia profesional',
+      intro:
+        'Los candidatos deberán cumplir con estrictos requisitos de competencia para la gestión de la sostenibilidad desde una perspectiva de responsabilidad social y medioambiental aplicada a los procesos de gestión empresarial.',
       requirements: [
-        'Tener orientación empresarial y de procesos para gestionar la sostenibilidad desde la responsabilidad social y medioambiental.',
-        'Haber completado al menos dos años de experiencia relevante gestionando objetivos de sostenibilidad.',
+        'Tener una orientación empresarial y de procesos, especialmente en el rol de ejecutivo de ESG.',
+        'Haber completado al menos dos (02) años de experiencia relevante gestionando objetivos de sostenibilidad.',
       ],
+      icon: 'tabler:briefcase-2',
     },
     {
-      category: 'PMA™ Adjunto a Dirección de Sostenibilidad',
+      number: '02',
+      title: 'Experiencia como profesional de la sostenibilidad',
+      intro: 'La experiencia como profesional de la sostenibilidad comprende los siguientes aspectos:',
       requirements: [
-        'Demostrar que la formación académica coincide con la categoría para la que se solicita la inscripción.',
-        'Haber recibido formación académica en gestión Sostenible/ESG, desarrollando enfoques y estrategias de sostenibilidad y orientándose al cumplimiento de regulaciones.',
-        'Acreditar 100 horas de formación dentro de los tres años previos a la solicitud de certificación.',
+        'Disponer de práctica en la gestión del impacto de una empresa u organización desde el punto de vista social, medioambiental y económico, o haber garantizado la aplicación práctica de los principios de sostenibilidad en ella.',
+        'Tener experiencia en desarrollar, supervisar e informar sobre las políticas, el desempeño y los informes ambientales, de las partes interesadas y de gobernanza de las empresas u organizaciones.',
+        'Haber formado parte de equipos, proyectos o departamentos que hayan implementado acciones para mejorar la sostenibilidad medioambiental y social y el cumplimiento de la normativa, cooperando con otros órganos internos.',
+        'Contar con experiencia profesional en sostenibilidad y responsabilidad corporativa, o haber facilitado y acelerado la innovación sostenible dentro de una empresa, proyecto u organización.',
       ],
+      note: 'Los solicitantes que no cumplen los requisitos de experiencia pueden ser elegibles para una licencia <strong>PMA™ Adjunto a Dirección de Sostenibilidad</strong>.',
+      icon: 'tabler:leaf',
+    },
+    {
+      number: '03',
+      title: 'Entrenamiento en Gestión de la Sostenibilidad',
+      intro:
+        'Haber aprobado un curso en Gestión de la Sostenibilidad/ESG, o en Negocios Sostenibles, Finanzas Sostenibles, Responsabilidad Social Corporativa o Liderazgo Sostenible, o que entre sus temas se hayan tratado cuestiones relacionadas con la sostenibilidad, la crisis climática, la pérdida de biodiversidad, los aspectos ESG y los instrumentos, referencias y tendencias para ejecutar, monitorizar y comunicar el impacto sostenible, adquiridos a través de 100 horas de formación y dentro de un período de tres años previos a la fecha de su solicitud de certificación.',
+      requirements: [
+        'El curso de Gestión de la Sostenibilidad/ESG deberá haber contribuido preferentemente a desarrollar los conocimientos y competencias definidos en el ítem “Elementos de capacitación y experiencia relevantes en gestión de la sostenibilidad”.',
+        'Todas las calificaciones presentadas deben estar acompañadas por evidencias documentadas y/o pruebas objetivas de haber recibido la capacitación.',
+      ],
+      icon: 'tabler:school',
+    },
+    {
+      number: '04',
+      title: 'Elementos de capacitación y experiencia relevantes en gestión de la sostenibilidad',
+      intro: 'La experiencia y la capacitación pertinentes comprenden aspectos como:',
+      requirements: [
+        'Disponer de una base sólida en ciencias medioambientales e ingeniería medioambiental y conocimientos de los Objetivos de Desarrollo Sostenible (ODS), con capacidad para infundir conciencia ambiental, conciencia social y gobernanza ética en la organización.',
+        'Comprender qué es la sostenibilidad, cuáles son sus fundamentos, métodos, sistemas, conceptos y herramientas para la gestión de la sostenibilidad y cómo se puede medir a través de diferentes técnicas.',
+        'Capacidad para demostrar liderazgo intelectual en temas como el cambio climático, la sostenibilidad, las ciudades habitables, etc.',
+        'Conocimiento y experiencia en los requisitos para informes de sostenibilidad, por ejemplo, ESG y el Pacto Mundial de las Naciones Unidas.',
+        'Entender y definir el liderazgo, la competitividad y la gestión sostenible/ESG (estímulos y contexto), y conocer los instrumentos, referencias y tendencias para ejecutar, monitorizar y comunicar el impacto sostenible.',
+        'Capacidad para desarrollar nuevos enfoques y estrategias de sostenibilidad, y apuntar al cumplimiento de las regulaciones.',
+        'Amplia experiencia profesional en sostenibilidad y responsabilidad corporativa.',
+        'Conocimientos de gestión de partes interesadas, sistemas operativos empresariales y presentación de informes de sostenibilidad corporativa.',
+        'Sólida experiencia como dirigente senior y líder de departamentos de medio ambiente en industrias productivas y empresas de servicios, consultoras medioambientales, empresas vinculadas con la gestión de recursos ambientales, empresas de gestión de la energía, investigación y desarrollo, educación ambiental o departamentos públicos encargados de la gestión del territorio y del impacto ambiental.',
+        'Conocimientos, competencias y valores necesarios para liderar proyectos de desarrollo sostenible, diseñar estrategias de sostenibilidad en empresas privadas, organismos internacionales y ONG, integrando aspectos sociales y ambientales en su core business, identificar indicadores clave para evaluar estrategias de sostenibilidad y desarrollar estrategias de relacionamiento para comunicarse efectivamente con los diferentes grupos de interés.',
+      ],
+      icon: 'tabler:list-check',
     },
   ],
   categoryNotes: [

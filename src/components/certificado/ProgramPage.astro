@@ -30,7 +30,6 @@ const { program } = Astro.props;
 const common: CertificateCommonData = certificateCommonData;
 const facultyList = program.facultyIds.map((id) => faculty[id]);
 const categoryColumns = program.categories.length >= 3 ? 3 : 2;
-const categoryRequirementColumns = program.categoryRequirements.length >= 3 ? 3 : 2;
 const verificationImage = common.verification.image;
 const certificationProcessImage = common.certificationProcess.image;
 
@@ -48,9 +47,19 @@ const minimumRequirementItems = common.minimumRequirements.items.map((item) => (
 }));
 
 const categoryRequirementItems = program.categoryRequirements.map((category) => ({
-  title: category.category,
-  description: category.requirements.join(' '),
-  icon: 'tabler:certificate',
+  title: `${category.number} ${category.title}`,
+  description: [
+    category.intro ? `<p>${category.intro}</p>` : '',
+    category.requirements.length
+      ? `<ul class="ml-5 mt-3 list-disc space-y-2">${category.requirements.map((requirement) => `<li>${requirement}</li>`).join('')}</ul>`
+      : '',
+    category.note
+      ? `<div class="mt-4 rounded-lg border-l-4 border-blue-400 bg-blue-50 p-3 text-sm text-blue-800 dark:border-blue-700 dark:bg-blue-900/30 dark:text-blue-300"><strong>Nota:</strong> ${category.note}</div>`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(''),
+  icon: category.icon,
 }));
 
 const verificationSteps = common.verification.steps.map((title) => ({
@@ -209,7 +218,7 @@ const examItems = [
         tagline="Requisitos por categoría"
         title="Requisitos específicos por categoría"
         subtitle="Además de los requisitos mínimos solicitados, es muy importante que quienes trabajen en acciones orientadas a lograr el progreso de este triple impacto dentro de un entorno laboral (equilibrio económico, ambiental y social), se encuentren perfectamente cualificados para tal fin, en relación con la educación y formación recibida, la experiencia que se posee y las habilidades adquiridas. Según el certificado solicitado se especifican los requisitos que deberán cumplir."
-        columns={categoryRequirementColumns}
+        columns={2}
         items={categoryRequirementItems}
       />
 

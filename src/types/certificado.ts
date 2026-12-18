@@ -48,8 +48,12 @@ export interface CertificateProgramData {
     icon: string;
   }>;
   categoryRequirements: Array<{
-    category: string;
+    number: string;
+    title: string;
+    intro?: string;
     requirements: string[];
+    note?: string;
+    icon: string;
   }>;
   categoryNotes: string[];
   examBoardDescription: string;
