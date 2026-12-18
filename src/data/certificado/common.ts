@@ -134,6 +134,10 @@ export const certificateCommonData: CertificateCommonData = {
         icon: 'tabler:credit-card',
       },
     ],
+    image: {
+      src: '~/assets/images/certificados/fv_pma_proceso-certificacion.png',
+      alt: 'Diagrama del proceso de certificación PMA™',
+    },
   },
   exam: {
     introduction:

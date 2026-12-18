@@ -5,6 +5,7 @@ import Content from '~/components/widgets/Content.astro';
 import FacultyMember from '~/components/widgets/FacultyMember.astro';
 import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import Features3 from '~/components/widgets/Features3.astro';
 import HeroPrograms from '~/components/widgets/HeroPrograms.astro';
 import HeroSection from '~/components/widgets/HeroSection.astro';
 import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
@@ -258,32 +259,28 @@ const examItems = [
         </Fragment>
       </Steps>
 
-      <Steps
+      <Features3
         id="proceso-certificacion"
         tagline="Certificación PMA™"
         title="Proceso de Certificación"
         subtitle={common.certificationProcess.introduction}
+        image={certificationProcessImage
+          ? {
+              src: certificationProcessImage.src,
+              alt: certificationProcessImage.alt,
+              width: 2212,
+              height: 722,
+              widths: [600, 900, 1200, 1600, 2212],
+              sizes: '(max-width: 1280px) 100vw, 1216px',
+              layout: 'constrained',
+              style: 'object-fit: contain;',
+            }
+          : undefined}
+        imageClass="mx-auto h-auto w-full rounded-xl bg-transparent object-contain shadow-none"
+        imageWrapperClass="w-full mx-auto"
+        columns={2}
         items={certificationSteps}
-      >
-        <Fragment slot="image">
-          {
-            certificationProcessImage ? (
-              <Image
-                class="inset-0 object-cover object-top w-full rounded-md shadow-lg md:absolute md:h-full bg-gray-400 dark:bg-slate-700"
-                widths={[400, 768]}
-                sizes="(max-width: 768px) 100vw, 432px"
-                width={432}
-                height={768}
-                layout="cover"
-                src={certificationProcessImage.src}
-                alt={certificationProcessImage.alt}
-              />
-            ) : (
-              <ImagePlaceholder label="Imagen del Proceso de Certificación" />
-            )
-          }
-        </Fragment>
-      </Steps>
+      />
 
       <Features
         id="examen"

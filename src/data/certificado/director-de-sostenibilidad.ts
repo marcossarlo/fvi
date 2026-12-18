@@ -47,7 +47,7 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
     { id: 'requisitos-minimos', label: '5. Requisitos mínimos' },
     { id: 'requisitos-especificos', label: '6. Requisitos por categoría' },
     { id: 'procedimiento-verificacion', label: '7. Verificación' },
-    { id: 'proceso-certificacion', label: '8. Proceso' },
+    { id: 'proceso-certificacion', label: '8. Certificación PMA™' },
     { id: 'examen', label: '9. Examen' },
     { id: 'esquema-conocimientos', label: '10. Conocimientos' },
     { id: 'junta-examenes', label: '11. Junta de Exámenes' },
