@@ -74,6 +74,7 @@ export interface CertificateCommonData {
     items: Array<{
       title: string;
       text: string;
+      icon: string;
       link?: {
         href: string;
         label: string;
@@ -82,6 +83,7 @@ export interface CertificateCommonData {
     notes: Array<{
       number: string;
       text: string;
+      variant: 'info' | 'warning' | 'success';
     }>;
   };
   verification: {

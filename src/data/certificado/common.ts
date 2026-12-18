@@ -13,6 +13,7 @@ export const certificateCommonData: CertificateCommonData = {
       {
         title: 'Solicitud de certificación',
         text: 'Incluye la adhesión al Código Ético.',
+        icon: 'tabler:file-text',
         link: {
           href: 'https://www.profesionalenmedioambiente.com/docs/Formulario-de-Solicitud-de-certificacion-PMA.docx',
           label: 'Descargar solicitud',
@@ -21,22 +22,27 @@ export const certificateCommonData: CertificateCommonData = {
       {
         title: 'Formación académica',
         text: 'Grado académico o equivalente en un campo relacionado con el medio ambiente y/o los recursos naturales, con evidencia documental.',
+        icon: 'tabler:school',
       },
       {
         title: 'Profesionales de otras disciplinas',
-        text: 'Los profesionales de otras disciplinas deben revisar la nota 2.',
+        text: 'Los profesionales de otras disciplinas deben revisar la <strong>nota 2</strong>.',
+        icon: 'tabler:users-group',
       },
       {
         title: 'Personas sin grado académico',
-        text: 'Las personas sin grado académico deben revisar la nota 3.',
+        text: 'Las personas sin grado académico deben revisar la <strong>nota 3</strong>.',
+        icon: 'tabler:user-question',
       },
       {
         title: 'Currículum vitae',
         text: 'Currículum vitae detallado que reúna la trayectoria académica y demuestre competencia y actividad profesional.',
+        icon: 'tabler:file-cv',
       },
       {
         title: 'Cartas de referencia',
         text: 'Tres cartas de profesionales del medio ambiente y/o recursos naturales que puedan validar la experiencia.',
+        icon: 'tabler:mail',
         link: {
           href: 'https://www.profesionalenmedioambiente.com/docs/Cartas-de-Referencia.docx',
           label: 'Descargar cartas de referencia',
@@ -45,6 +51,7 @@ export const certificateCommonData: CertificateCommonData = {
       {
         title: 'Declaración jurada',
         text: 'Declaración jurada sobre la exactitud de la información y documentación proporcionada a la Junta de Certificación.',
+        icon: 'tabler:file-check',
         link: {
           href: 'https://www.profesionalenmedioambiente.com/docs/Declaracion-Jurada.docx',
           label: 'Descargar declaración jurada',
@@ -53,10 +60,12 @@ export const certificateCommonData: CertificateCommonData = {
       {
         title: 'Documento de identidad',
         text: 'Copia de las dos primeras páginas del pasaporte o documento nacional de identidad, en el caso de personas extranjeras.',
+        icon: 'tabler:id',
       },
       {
         title: 'Tasas de certificación',
         text: 'Pago de las tasas correspondientes.',
+        icon: 'tabler:credit-card',
         link: {
           href: 'https://www.profesionalenmedioambiente.com/certificacion-pma/tarifas-de-certificacion',
           label: 'Consultar tasas',
@@ -67,14 +76,17 @@ export const certificateCommonData: CertificateCommonData = {
       {
         number: '1',
         text: 'Estos criterios orientan a los posibles candidatos a evaluar su elegibilidad y completar los requisitos de solicitud. Algunas categorías profesionales pueden requerir años de experiencia ambiental u otros criterios de especialización.',
+        variant: 'warning',
       },
       {
         number: '2',
-        text: 'Profesionales de otras disciplinas pueden solicitar una certificación PMA™. Sin experiencia, las referencias profesionales se sustituyen por referencias académicas. Con experiencia, dos años de empleo ambiental se contabilizan como uno para determinar la categoría cuyos requisitos más se aproximen.',
+        text: 'Profesionales de otras disciplinas pueden solicitar una certificación PMA™. <br><strong>Sin experiencia</strong>, las referencias profesionales se sustituyen por referencias académicas.<br> <strong>Con experiencia</strong>, dos años de empleo ambiental se contabilizan como uno para determinar la categoría cuyos requisitos más se aproximen.',
+        variant: 'info',
       },
       {
         number: '3',
         text: 'Quienes no tengan grado académico o título universitario deben contar al menos con título de secundaria. La Junta de Certificación puede ofrecer una ruta basada en experiencia profesional (ExP): dos años de ExP sustituyen un año de licenciatura; para solicitar el primer nivel, se deben acreditar diez años de empleo ambiental.',
+        variant: 'success',
       },
     ],
   },

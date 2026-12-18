@@ -44,7 +44,7 @@ const minimumRequirementItems = common.minimumRequirements.items.map((item) => (
   ]
     .filter(Boolean)
     .join(' '),
-  icon: 'tabler:check',
+  icon: item.icon,
 }));
 
 const categoryRequirementItems = program.categoryRequirements.map((category) => ({
@@ -177,23 +177,24 @@ const examItems = [
         )
       }
 
-      <Features2
+      <Steps
         id="requisitos-minimos"
-        tagline="Requisitos comunes"
+        tagline="Requisitos mínimos"
         title="Requisitos mínimos de certificación"
         subtitle={common.minimumRequirements.introduction}
-        columns={2}
         items={minimumRequirementItems}
-      />
+      />      
 
-      <WidgetWrapper containerClass="max-w-5xl mx-auto pt-0 md:pt-0">
-        {
-          common.minimumRequirements.notes.map((note) => (
-            <Alert variant="info" title={`Nota ${note.number}`}>
-              {note.text}
-            </Alert>
-          ))
-        }
+      <WidgetWrapper containerClass="max-w-8xl mx-auto pt-0 md:pt-0">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {
+            common.minimumRequirements.notes.map((note) => (
+              <Alert variant={note.variant} title={`Nota ${note.number}`} classes={{ container: 'mb-0 h-full' }}>
+                <Fragment set:html={note.text} />
+              </Alert>
+            ))
+          }
+        </div>
       </WidgetWrapper>
 
       <Features2
