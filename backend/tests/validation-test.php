@@ -174,6 +174,19 @@ expect(
     $educadorAmbientalCertificate['program'] === 'Certificado PMA™ Educador Ambiental Certificado',
     'Certificate submissions must accept the official environmental educator certificate name.'
 );
+$auditorSgsstIso45001Certificate = validateSubmission(array_merge($base, [
+    'form_type' => 'certificate',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' =>
+        'Certificado PMA™ Auditor en Sistema de Gestión de Seguridad y Salud en el Trabajo (SGSST) ISO 45001',
+    'objective' => 'requisitos',
+]));
+expect(
+    $auditorSgsstIso45001Certificate['program'] ===
+        'Certificado PMA™ Auditor en Sistema de Gestión de Seguridad y Salud en el Trabajo (SGSST) ISO 45001',
+    'Certificate submissions must accept the official occupational health and safety auditor certificate name.'
+);
 $gestionProyectosAmbientalesDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',

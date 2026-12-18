@@ -1,5 +1,6 @@
 import type { CertificateProgramData } from '~/types/certificado';
 
+import { certificadoAuditorSGSSTISO45001 } from './auditor-sistema-gestion-seguridad-salud-trabajo-iso-45001';
 import { certificadoDirectorDeSostenibilidad } from './director-de-sostenibilidad';
 import { certificadoEducadorAmbiental } from './educador-ambiental';
 
@@ -17,6 +18,10 @@ export const certificateProgramEntries: CertificateProgramEntry[] = [
     slug: 'educador-ambiental',
     program: certificadoEducadorAmbiental,
   },
+  {
+    slug: 'auditor-sistema-gestion-seguridad-salud-trabajo-iso-45001',
+    program: certificadoAuditorSGSSTISO45001,
+  },
 ];
 
 const uniqueSlugs = new Set(certificateProgramEntries.map(({ slug }) => slug));
@@ -30,6 +35,7 @@ if (uniqueNames.size !== certificateProgramEntries.length) {
   throw new Error('Los nombres de certificados registrados deben ser únicos.');
 }
 
+export { certificadoAuditorSGSSTISO45001 };
 export { certificadoDirectorDeSostenibilidad };
 export { certificadoEducadorAmbiental };
 export { certificateCommonData } from './common';
