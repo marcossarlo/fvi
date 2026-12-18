@@ -164,7 +164,7 @@ const examItems = [
 
       <Features2
         id="categorias-certificacion"
-        tagline="Categorías de certificación"
+        tagline="Categorías"
         title="Categorías de certificación"
         subtitle={program.categoriesIntro ??
           `Para determinar el cumplimiento de los requisitos de competencia como <strong>${program.name}</strong>, existen estas categorías:`}
@@ -175,7 +175,7 @@ const examItems = [
       {
         program.categoryNotes.length > 0 && (
           <WidgetWrapper containerClass="max-w-6xl mx-auto pt-0 md:pt-0">
-            <Alert variant="info" title="Importante">
+            <Alert variant="info" title="Importante" contentClass="md:text-sm">
               <ul class="ml-1 list-disc space-y-2">
                 {program.categoryNotes.map((note) => (
                   <li set:html={note} />
@@ -202,7 +202,12 @@ const examItems = [
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {
             common.minimumRequirements.notes.map((note) => (
-              <Alert variant={note.variant} title={`Nota ${note.number}`} classes={{ container: 'mb-0 h-full' }}>
+              <Alert
+                variant={note.variant}
+                title={`Nota ${note.number}`}
+                classes={{ container: 'mb-0 h-full' }}
+                contentClass="md:text-sm"
+              >
                 <Fragment set:html={note.text} />
               </Alert>
             ))
