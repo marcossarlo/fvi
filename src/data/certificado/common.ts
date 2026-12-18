@@ -251,7 +251,7 @@ export const certificateCommonData: CertificateCommonData = {
     introduction:
       'Tras completar la revisión de la documentación y superar los exámenes establecidos por la Junta de Certificación, las personas seleccionadas reciben un certificado válido por un período definido. Esto acredita que mantienen actualizados sus conocimientos y habilidades y que continúan capacitadas para ejercer la actividad correspondiente.',
     issuer:
-      'El certificado es expedido por el Centro de Formación Profesional Ocupacional (CEFPRO) de Fondo Verde España, inscrito en el Registro de Entidades Colaboradoras de la Junta de Castilla y León (España), con el número 11001.',
+      'El certificado es expedido por el <strong>Centro de Formación Profesional Ocupacional</strong> (<strong>CEFPRO</strong>) de <strong>Fondo Verde España</strong>, inscrito en el Registro de Entidades Colaboradoras de la Junta de Castilla y León (España), con el número <strong>11001</strong>.',
     benefits: [
       {
         title: 'Reconocimiento internacional',

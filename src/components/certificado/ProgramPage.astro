@@ -382,7 +382,7 @@ const examItems = [
       {/* 12. Reconocimiento · Expedición del certificado */}
       <WidgetWrapper containerClass="max-w-5xl mx-auto pt-0 md:pt-0">
         <Alert variant="success" title="Expedición del certificado">
-          {common.recognition.issuer}
+          <Fragment set:html={common.recognition.issuer} />
         </Alert>
       </WidgetWrapper>
 
