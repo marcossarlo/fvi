@@ -1,6 +1,7 @@
 import type { CertificateProgramData } from '~/types/certificado';
 
 import { certificadoDirectorDeSostenibilidad } from './director-de-sostenibilidad';
+import { certificadoEducadorAmbiental } from './educador-ambiental';
 
 export interface CertificateProgramEntry {
   slug: string;
@@ -11,6 +12,10 @@ export const certificateProgramEntries: CertificateProgramEntry[] = [
   {
     slug: 'director-de-sostenibilidad',
     program: certificadoDirectorDeSostenibilidad,
+  },
+  {
+    slug: 'educador-ambiental',
+    program: certificadoEducadorAmbiental,
   },
 ];
 
@@ -26,6 +31,7 @@ if (uniqueNames.size !== certificateProgramEntries.length) {
 }
 
 export { certificadoDirectorDeSostenibilidad };
+export { certificadoEducadorAmbiental };
 export { certificateCommonData } from './common';
 
 /** Nombres oficiales que alimentan el selector del formulario de certificación. */

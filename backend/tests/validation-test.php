@@ -163,6 +163,17 @@ expect(
     $certificate['form_label'] === 'Solicitud de certificación',
     'Certificate submissions must be identified as certification requests.'
 );
+$educadorAmbientalCertificate = validateSubmission(array_merge($base, [
+    'form_type' => 'certificate',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Certificado PMA™ Educador Ambiental Certificado',
+    'objective' => 'requisitos',
+]));
+expect(
+    $educadorAmbientalCertificate['program'] === 'Certificado PMA™ Educador Ambiental Certificado',
+    'Certificate submissions must accept the official environmental educator certificate name.'
+);
 $gestionProyectosAmbientalesDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
