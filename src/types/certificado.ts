@@ -141,8 +141,6 @@ export interface CertificateCommonData {
     }>;
     options: Array<{
       title: string;
-      amount: string;
-      installments: string[];
       hostedButtonId: string;
     }>;
   };

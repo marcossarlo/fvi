@@ -38,14 +38,7 @@ const { payment } = Astro.props;
           {payment.paypalNote}
         </Alert>
 
-        <PayPalHostedButtons
-          columns={2}
-          buttons={payment.options.map((option) => ({
-            title: option.title,
-            hostedButtonId: option.hostedButtonId,
-            details: [option.amount, ...option.installments],
-          }))}
-        />
+        <PayPalHostedButtons columns={3} buttons={payment.options} />
       </div>
     </div>
   </div>

@@ -325,15 +325,15 @@ export const certificateCommonData: CertificateCommonData = {
     options: [
       {
         title: 'Tarifa general',
-        amount: 'USD 598',
-        installments: ['Primer pago: USD 316', 'Segundo pago: USD 314'],
         hostedButtonId: 'YH4F36RKZDDJG',
       },
       {
         title: 'Tarifa con beca del 50%',
-        amount: 'USD 299',
-        installments: ['Primer pago: USD 158', 'Segundo pago: USD 157'],
         hostedButtonId: 'HYC3ZBA5CG964',
+      },
+      {
+        title: 'Tarifa exalumnos',
+        hostedButtonId: 'WU42U9W2WSBC2',
       },
     ],
   },

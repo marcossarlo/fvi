@@ -12,7 +12,7 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
       'director de sostenibilidad, certificación, liderazgo verde, transformación sostenible, gestión ambiental, sostenibilidad empresarial, prácticas ecológicas, sustentabilidad',
   },
   hero: {
-    tagline: 'Convocatoria 2027',
+    tagline: 'Certificado PMA™',
     title: 'Director de Sostenibilidad <span class="text-secondary">Certificado</span>',
     subtitle:
       'Exámenes independientes y neutrales que aumentan el valor de tu experiencia ambiental y generan confianza en la industria.',
