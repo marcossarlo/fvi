@@ -110,6 +110,7 @@ const examItems = [
 ---
 
 <Layout metadata={program.metadata} showSecondaryNav={false}>
+  {/* Hero del programa */}
   <HeroPrograms
     tagline={program.hero.tagline}
     title={program.hero.title}
@@ -118,6 +119,7 @@ const examItems = [
     image={program.hero.image}
   />
 
+  {/* Resumen rápido del programa */}
   <Stats
     compact
     classes={{ container: 'p-4 md:p-5' }}
@@ -140,9 +142,11 @@ const examItems = [
   </Stats>
 
   <div class="relative max-w-[100vw] overflow-x-hidden">
+    {/* Navegación lateral del programa */}
     <ProgramTOC tabs={program.tabs} />
 
     <div data-program-content class="pb-24 transition-[margin-left] duration-500 ease-in-out lg:pb-0">
+      {/* 01. Presentación */}
       <Content
         id="presentacion"
         tagline="Presentación"
@@ -162,6 +166,7 @@ const examItems = [
         </Fragment>
       </Content>
 
+      {/* 02. ¿Por qué certificarse? */}
       <Features2
         id="por-que-certificarse"
         tagline="La certificación"
@@ -170,6 +175,7 @@ const examItems = [
         items={program.whyCertification}
       />
 
+      {/* 03. ¿A quién va dirigido? */}
       <Features
         id="a-quien-va-dirigido"
         tagline="Perfil profesional"
@@ -183,6 +189,7 @@ const examItems = [
         </Fragment>
       </Features>
 
+      {/* 04. Categorías de certificación */}
       <Features2
         id="categorias-certificacion"
         tagline="Categorías"
@@ -193,6 +200,7 @@ const examItems = [
         items={program.categories}
       />
 
+      {/* 04. Categorías · Notas importantes */}
       {
         program.categoryNotes.length > 0 && (
           <WidgetWrapper containerClass="max-w-6xl mx-auto pt-0 md:pt-0">
@@ -207,6 +215,7 @@ const examItems = [
         )
       }
 
+      {/* 05. Requisitos mínimos de certificación */}
       <Steps
         id="requisitos-minimos"
         tagline="Requisitos mínimos"
@@ -219,6 +228,7 @@ const examItems = [
         </Fragment>
       </Steps>
 
+      {/* 05. Requisitos mínimos · Notas */}
       <WidgetWrapper containerClass="max-w-8xl mx-auto pt-0 md:pt-0">
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {
@@ -239,6 +249,7 @@ const examItems = [
         </Fragment>
       </WidgetWrapper>
 
+      {/* 06. Requisitos específicos por categoría */}
       <Features2
         id="requisitos-especificos"
         tagline="Requisitos por categoría"
@@ -248,6 +259,7 @@ const examItems = [
         items={categoryRequirementItems}
       />
 
+      {/* 07. Procedimiento de verificación */}
       <Steps
         id="procedimiento-verificacion"
         tagline="Evaluación"
@@ -279,6 +291,7 @@ const examItems = [
         </Fragment>
       </Steps>
 
+      {/* 08. Proceso de certificación */}
       <Features3
         id="proceso-certificacion"
         tagline="Certificación PMA™"
@@ -308,6 +321,7 @@ const examItems = [
         }}
       />
 
+      {/* 09. Examen */}
       <Features
         id="examen"
         tagline="Evaluación"
@@ -321,6 +335,7 @@ const examItems = [
         </Fragment>
       </Features>
 
+      {/* 09. Examen · Objetivo de la evaluación */}
       <WidgetWrapper containerClass="max-w-5xl mx-auto pt-0 md:pt-0">
         <Alert variant="success" title="Objetivo de la evaluación" contentClass="md:text-sm">
           {common.exam.purpose}
@@ -330,8 +345,10 @@ const examItems = [
         </Fragment>
       </WidgetWrapper>
 
+      {/* 10. Esquema de conocimientos */}
       <KnowledgeScheme scheme={program.knowledgeScheme} />
 
+      {/* 11. Junta de exámenes */}
       <HeroSection
         id="junta-examenes"
         tagline="Evaluación"
@@ -342,6 +359,7 @@ const examItems = [
           <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
         </Fragment>
       </HeroSection>
+      {/* 11. Junta de exámenes · Miembros */}
       {
         facultyList.map((member) => (
           <FacultyMember {...member}>
@@ -352,6 +370,7 @@ const examItems = [
         ))
       }
 
+      {/* 12. Reconocimiento y garantía del certificado */}
       <Features2
         id="reconocimiento-garantia"
         tagline="Validez"
@@ -360,18 +379,23 @@ const examItems = [
         columns={3}
         items={common.recognition.benefits}
       />
+      {/* 12. Reconocimiento · Expedición del certificado */}
       <WidgetWrapper containerClass="max-w-5xl mx-auto pt-0 md:pt-0">
         <Alert variant="success" title="Expedición del certificado">
           {common.recognition.issuer}
         </Alert>
       </WidgetWrapper>
 
+      {/* 13. Descuentos y becas */}
       <Scholarships items={common.discounts} />
 
+      {/* 14. Derechos de inscripción */}
       <RegistrationFees fees={common.registrationFees} />
 
+      {/* 15. Medios de pago */}
       <PaymentMethods payment={common.payment} />
 
+      {/* 16. Solicitudes */}
       <Requests program={program.name} />
     </div>
   </div>
