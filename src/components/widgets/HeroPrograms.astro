@@ -30,8 +30,10 @@ const {
                     <Image
                     class="absolute inset-0 w-full h-full object-cover object-center"
                     sizes="100vw"
+                    widths={[640, 768, 1024, 1280, 1600, 1920, 2560]}
                     layout="fullWidth"
                     loading="eager"
+                    fetchpriority="high"
                     style="height: 100%;"
                     {...image}
                     />

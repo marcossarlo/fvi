@@ -15,6 +15,7 @@ export interface CertificateProgramData {
     title: string;
     description: string;
     keywords: string;
+    ogImage?: CertificateImage;
   };
   hero: {
     tagline: string;

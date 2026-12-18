@@ -131,5 +131,39 @@ const columnClasses = {
     }
   };
 
-  document.addEventListener('astro:page-load', renderHostedButtons);
+  let observer: IntersectionObserver | undefined;
+  const observedContainers = new WeakSet<HTMLElement>();
+
+  const scheduleHostedButtons = () => {
+    const containers = Array.from(document.querySelectorAll<HTMLElement>('[data-paypal-hosted-button]')).filter(
+      (container) => container.dataset.paypalStatus !== 'rendered' && container.dataset.paypalStatus !== 'loading'
+    );
+
+    if (containers.length === 0) return;
+
+    if (!('IntersectionObserver' in window)) {
+      void renderHostedButtons();
+      return;
+    }
+
+    if (!observer) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer?.disconnect();
+          observer = undefined;
+          void renderHostedButtons();
+        },
+        { rootMargin: '250px 0px' }
+      );
+    }
+
+    containers.forEach((container) => {
+      if (observedContainers.has(container)) return;
+      observedContainers.add(container);
+      observer?.observe(container);
+    });
+  };
+
+  document.addEventListener('astro:page-load', scheduleHostedButtons);
 </script>

@@ -5,7 +5,17 @@ import type { AstroConfig, AstroIntegration } from 'astro';
 import configBuilder, { type Config } from './utils/configBuilder';
 import loadConfig from './utils/loadConfig';
 
-export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegration => {
+interface IntegrationOptions {
+  config?: string;
+  siteUrl?: string;
+  siteNoindex?: boolean;
+}
+
+export default ({
+  config: _themeConfig = 'src/config.yaml',
+  siteUrl,
+  siteNoindex = false,
+}: IntegrationOptions = {}): AstroIntegration => {
   let cfg: AstroConfig;
   return {
     name: 'astrowind-integration',
@@ -26,6 +36,15 @@ export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegra
         const resolvedVirtualModuleId = '\0' + virtualModuleId;
 
         const rawJsonConfig = (await loadConfig(_themeConfig)) as Config;
+        if (siteUrl && rawJsonConfig.site) {
+          rawJsonConfig.site.site = siteUrl.replace(/\/+$/, '');
+        }
+        if (siteNoindex) {
+          rawJsonConfig.metadata = {
+            ...(rawJsonConfig.metadata ?? {}),
+            robots: { index: false, follow: false },
+          };
+        }
         const { SITE, I18N, METADATA, APP_BLOG, UI, ANALYTICS } = configBuilder(rawJsonConfig);
 
         updateConfig({
@@ -71,7 +90,6 @@ export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegra
       'astro:config:done': async ({ config }) => {
         cfg = config;
       },
-
       'astro:build:done': async ({ logger }) => {
         const buildLogger = logger.fork('astrowind');
         buildLogger.info('Updating `robots.txt` with `sitemap-index.xml` ...');

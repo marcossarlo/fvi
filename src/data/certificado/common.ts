@@ -116,7 +116,7 @@ export const certificateCommonData: CertificateCommonData = {
       },
     ],
     image: {
-      src: '~/assets/images/certificados/fvi_pma_procedimiento-verificacion.png',
+      src: '~/assets/images/certificados/fvi_pma_procedimiento-verificacion.webp',
       alt: 'Diagrama del procedimiento de verificación PMA™',
     },
   },

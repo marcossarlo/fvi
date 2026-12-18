@@ -5,11 +5,15 @@ const name = 'Certificado PMA™ Director de Sostenibilidad Certificado';
 export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
   name,
   metadata: {
-    title: 'Director de Sostenibilidad Certificado',
+    title: 'Certificado PMA™ Director de Sostenibilidad',
     description:
       'Conviértete en Director de Sostenibilidad. Lidera la transformación empresarial hacia prácticas sostenibles y logra un impacto ecológico positivo.',
     keywords:
-      'director de sostenibilidad, certificación, liderazgo verde, transformación sostenible, gestión ambiental, sostenibilidad empresarial, prácticas ecológicas, sustentabilidad',
+      'certificado PMA, director de sostenibilidad, certificación profesional, liderazgo verde, transformación sostenible, gestión ambiental, sostenibilidad empresarial, ESG, sustentabilidad',
+    ogImage: {
+      src: '~/assets/images/certificados/fvi_director-sostenibilidad_hero.webp',
+      alt: 'Certificado PMA™ Director de Sostenibilidad — Fondo Verde Institute',
+    },
   },
   hero: {
     tagline: 'Certificado PMA™',
@@ -18,7 +22,7 @@ export const certificadoDirectorDeSostenibilidad: CertificateProgramData = {
       'Exámenes independientes y neutrales que aumentan el valor de tu experiencia ambiental y generan confianza en la industria.',
     image: {
       src: '~/assets/images/certificados/fvi_director-sostenibilidad_hero.webp',
-      alt: 'Certificado Director de Sostenibilidad Certificado',
+      alt: 'Certificado PMA™ Director de Sostenibilidad — Fondo Verde Institute',
     },
     actions: [
       {

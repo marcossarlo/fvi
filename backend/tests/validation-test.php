@@ -38,6 +38,22 @@ expect(
     ),
     'Turnstile must reject tokens for a different form action.'
 );
+expect(
+    isTurnstileResponseValid(
+        ['success' => true, 'hostname' => 'www.fondoverde.org', 'action' => 'certificate'],
+        ['fondoverde.org', 'www.fondoverde.org'],
+        'certificate'
+    ),
+    'Turnstile must accept any hostname explicitly allowed in the configuration.'
+);
+expect(
+    !isTurnstileResponseValid(
+        ['success' => true, 'hostname' => 'other.fondoverde.org', 'action' => 'certificate'],
+        ['fondoverde.org', 'www.fondoverde.org'],
+        'certificate'
+    ),
+    'Turnstile must reject hostnames that are not in the allowed list.'
+);
 
 function expect(bool $condition, string $message): void
 {

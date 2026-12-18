@@ -1,6 +1,32 @@
+import type { CertificateProgramData } from '~/types/certificado';
+
 import { certificadoDirectorDeSostenibilidad } from './director-de-sostenibilidad';
+
+export interface CertificateProgramEntry {
+  slug: string;
+  program: CertificateProgramData;
+}
+
+export const certificateProgramEntries: CertificateProgramEntry[] = [
+  {
+    slug: 'director-de-sostenibilidad',
+    program: certificadoDirectorDeSostenibilidad,
+  },
+];
+
+const uniqueSlugs = new Set(certificateProgramEntries.map(({ slug }) => slug));
+const uniqueNames = new Set(certificateProgramEntries.map(({ program }) => program.name));
+
+if (uniqueSlugs.size !== certificateProgramEntries.length) {
+  throw new Error('Los slugs de certificados registrados deben ser únicos.');
+}
+
+if (uniqueNames.size !== certificateProgramEntries.length) {
+  throw new Error('Los nombres de certificados registrados deben ser únicos.');
+}
 
 export { certificadoDirectorDeSostenibilidad };
 export { certificateCommonData } from './common';
 
-export const certificatePrograms = [certificadoDirectorDeSostenibilidad.name];
+/** Nombres oficiales que alimentan el selector del formulario de certificación. */
+export const certificatePrograms = certificateProgramEntries.map(({ program }) => program.name);

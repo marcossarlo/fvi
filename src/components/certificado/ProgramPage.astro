@@ -21,7 +21,10 @@ import Scholarships from '~/components/certificado/Scholarships.astro';
 import CertificationProcess from '~/components/certificado/CertificationProcess.astro';
 import ImagePlaceholder from '~/components/certificado/ImagePlaceholder.astro';
 import KnowledgeScheme from '~/components/certificado/KnowledgeScheme.astro';
+import { SITE } from 'astrowind:config';
+import { getCanonical } from '~/utils/permalinks';
 import type { CertificateCommonData, CertificateProgramData } from '~/types/certificado';
+import type { MetaData } from '~/types';
 
 export interface Props {
   program: CertificateProgramData;
@@ -106,9 +109,87 @@ const examItems = [
     icon: 'tabler:clipboard-check',
   },
 ];
+
+const pageMetadata: MetaData = {
+  title: program.metadata.title,
+  description: program.metadata.description,
+  keywords: program.metadata.keywords,
+  ...(program.metadata.ogImage
+    ? {
+        openGraph: {
+          images: [{ url: program.metadata.ogImage.src, alt: program.metadata.ogImage.alt }],
+        },
+        twitter: { cardType: 'summary_large_image' },
+      }
+    : {}),
+};
+
+const canonicalUrl = String(getCanonical(Astro.url.pathname));
+const homeUrl = new URL('/', canonicalUrl).href;
+const organizationId = `${homeUrl}#organization`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: SITE.name,
+      url: homeUrl,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
+      url: homeUrl,
+      name: SITE.name,
+      inLanguage: 'es',
+      publisher: { '@id': organizationId },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: program.metadata.title,
+      description: program.metadata.description,
+      inLanguage: 'es',
+      isPartOf: { '@id': `${homeUrl}#website` },
+      about: { '@id': `${canonicalUrl}#credential` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Inicio',
+          item: homeUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: program.name,
+          item: canonicalUrl,
+        },
+      ],
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      '@id': `${canonicalUrl}#credential`,
+      name: program.name,
+      description: program.metadata.description,
+      url: canonicalUrl,
+      credentialCategory: 'Certificación profesional',
+      inLanguage: 'es',
+      recognizedBy: { '@id': organizationId },
+    },
+  ],
+};
+const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
 
-<Layout metadata={program.metadata} showSecondaryNav={false}>
+<Layout metadata={pageMetadata} showSecondaryNav={false}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
   {/* Hero del programa */}
   <HeroPrograms
     tagline={program.hero.tagline}
@@ -199,7 +280,7 @@ const examItems = [
         items={program.categories}
       />
 
-      {/* 04. Categorías · Notas importantes */}
+      {/* Categorías · Notas importantes */}
       {
         program.categoryNotes.length > 0 && (
           <WidgetWrapper containerClass="max-w-6xl mx-auto pt-0 md:pt-0">
@@ -227,7 +308,7 @@ const examItems = [
         </Fragment>
       </Steps>
 
-      {/* 05. Requisitos mínimos · Notas */}
+      {/* Requisitos mínimos · Notas */}
       <WidgetWrapper containerClass="max-w-8xl mx-auto pt-0 md:pt-0">
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {
@@ -307,7 +388,7 @@ const examItems = [
         </Fragment>
       </Features>
 
-      {/* 09. Examen · Objetivo de la evaluación */}
+      {/* Examen · Objetivo de la evaluación */}
       <WidgetWrapper containerClass="max-w-5xl mx-auto pt-0 md:pt-0">
         <Alert variant="success" title="Objetivo de la evaluación" contentClass="md:text-sm">
           {common.exam.purpose}
@@ -331,7 +412,7 @@ const examItems = [
           <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
         </Fragment>
       </HeroSection>
-      {/* 11. Junta de exámenes · Miembros */}
+      {/* Junta de exámenes · Miembros */}
       {
         facultyList.map((member) => (
           <FacultyMember {...member}>
@@ -351,7 +432,7 @@ const examItems = [
         columns={3}
         items={common.recognition.benefits}
       />
-      {/* 12. Reconocimiento · Expedición del certificado */}
+      {/* Reconocimiento · Expedición del certificado */}
       <WidgetWrapper containerClass="max-w-5xl mx-auto pt-0 md:pt-0">
         <Alert variant="success" title="Expedición del certificado">
           <Fragment set:html={common.recognition.issuer} />
