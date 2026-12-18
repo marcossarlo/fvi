@@ -126,6 +126,7 @@ export const certificateCommonData: CertificateCommonData = {
       {
         number: '01',
         title: 'Registro y solicitud',
+        caption: 'Solicitud vía web',
         icon: 'tabler:file-text',
         blocks: [
           {
@@ -141,6 +142,7 @@ export const certificateCommonData: CertificateCommonData = {
       {
         number: '02',
         title: 'Revisión de educación y experiencia',
+        caption: 'Acreditaciones y referencias',
         icon: 'tabler:file-search',
         blocks: [
           {
@@ -160,6 +162,8 @@ export const certificateCommonData: CertificateCommonData = {
       {
         number: '03',
         title: 'Examen',
+        diagramTitle: 'Examen modular',
+        caption: 'Se evaluarán los conocimientos',
         icon: 'tabler:clipboard-text',
         blocks: [
           {
@@ -183,6 +187,7 @@ export const certificateCommonData: CertificateCommonData = {
       {
         number: '04',
         title: 'Entrevista online',
+        caption: 'Vía Skype o Hangouts',
         icon: 'tabler:video',
         blocks: [
           {
@@ -206,6 +211,7 @@ export const certificateCommonData: CertificateCommonData = {
       {
         number: '05',
         title: 'Certificación',
+        caption: 'Candidatos aptos',
         icon: 'tabler:certificate',
         blocks: [
           {
@@ -227,10 +233,6 @@ export const certificateCommonData: CertificateCommonData = {
         ],
       },
     ],
-    image: {
-      src: '~/assets/images/certificados/fv_pma_proceso-certificacion.png',
-      alt: 'Diagrama del proceso de certificación PMA™',
-    },
   },
   exam: {
     introduction:

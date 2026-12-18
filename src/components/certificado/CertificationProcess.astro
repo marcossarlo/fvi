@@ -1,0 +1,229 @@
+---
+import Headline from '~/components/ui/Headline.astro';
+import ItemGrid from '~/components/ui/ItemGrid.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Image from '~/components/common/Image.astro';
+import type { Item } from '~/types';
+import type { CertificateCommonData } from '~/types/certificado';
+import process01 from '~/assets/images/certificados/proceso/Process-01.webp';
+import process02 from '~/assets/images/certificados/proceso/Process-02.webp';
+import process03 from '~/assets/images/certificados/proceso/Process-03.webp';
+import process04 from '~/assets/images/certificados/proceso/Process-04.webp';
+import process05 from '~/assets/images/certificados/proceso/Process-05.webp';
+import selloPma from '~/assets/images/certificados/proceso/Sello-PMA.webp';
+
+export interface Props {
+  process: CertificateCommonData['certificationProcess'];
+  items?: Item[];
+  id?: string;
+}
+
+const { process, items = [], id = 'proceso-certificacion' } = Astro.props;
+
+const processImages = [process01, process02, process03, process04, process05];
+const steps = process.steps.map((step, index) => ({
+  ...step,
+  diagramTitle: step.diagramTitle ?? step.title,
+  image: processImages[index],
+}));
+---
+
+<WidgetWrapper id={id} containerClass="max-w-7xl mx-auto">
+  <Headline tagline="Certificación PMA™" title="Proceso de Certificación" subtitle={process.introduction} />
+
+  <figure class="mx-auto mt-10 max-w-6xl lg:mt-12">
+    <figcaption class="sr-only">Resumen visual de las cinco etapas del proceso de certificación PMA™.</figcaption>
+
+    {/* Vista móvil y tablet: línea de tiempo vertical */}
+    <div class="mx-auto max-w-2xl lg:hidden">
+      <div class="mb-4 flex justify-end">
+        <Image
+          src={selloPma}
+          alt=""
+          width={56}
+          height={77}
+          layout="fixed"
+          class="object-contain"
+          style="object-fit: contain;"
+          loading="lazy"
+        />
+      </div>
+
+      <ol>
+        {
+          steps.map((step, index) => {
+            const isLast = index === steps.length - 1;
+            return (
+              <li class="flex gap-4 sm:gap-5">
+                <div class="flex shrink-0 flex-col items-center">
+                  <span
+                    class="process-teal-fill flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-base font-extrabold text-white shadow-sm"
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+                  {!isLast && (
+                    <span
+                      class="mt-1.5 w-0 flex-1 border-l-2 border-dashed border-slate-300 dark:border-slate-600"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+
+                <div class:list={['flex min-w-0 flex-1 items-start justify-between gap-3 sm:gap-4', !isLast && 'pb-8']}>
+                  <div class="min-w-0 pt-1.5">
+                    <p class="text-balance text-base font-extrabold uppercase leading-snug tracking-wide text-slate-800 dark:text-slate-100">
+                      {step.diagramTitle}
+                    </p>
+                    <p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{step.caption}</p>
+                  </div>
+                  {step.image && (
+                    <Image
+                      src={step.image}
+                      alt=""
+                      width={64}
+                      height={64}
+                      layout="fixed"
+                      class="shrink-0 object-contain"
+                      style="object-fit: contain;"
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+
+    {/* Vista de escritorio: diagrama horizontal */}
+    <div class="relative hidden lg:block lg:pr-24 xl:pr-28">
+      <Image
+        src={selloPma}
+        alt=""
+        width={84}
+        height={116}
+        layout="fixed"
+        class="pointer-events-none absolute right-0 top-2 z-10 object-contain"
+        style="object-fit: contain;"
+        loading="lazy"
+      />
+
+      <ol class="grid grid-cols-5">
+        {
+          steps.map((step, index) => {
+            const labelAbove = index % 2 === 0;
+            const label = (
+              <>
+                <p class="text-balance px-1 text-[13px] font-extrabold uppercase leading-snug tracking-wide text-slate-800 dark:text-slate-100 xl:text-sm">
+                  {step.diagramTitle}
+                </p>
+                <p class="mt-1 text-balance px-1 text-xs font-medium leading-snug text-slate-500 dark:text-slate-400">
+                  {step.caption}
+                </p>
+              </>
+            );
+            const connector = (
+              <div
+                class:list={[
+                  'relative w-px flex-1 border-l-2 border-dashed border-slate-400 dark:border-slate-500',
+                  labelAbove ? 'mt-3' : 'mb-3',
+                ]}
+                aria-hidden="true"
+              >
+                <span
+                  class:list={[
+                    'absolute -left-[5px] h-2.5 w-2.5 rounded-full bg-slate-500 dark:bg-slate-400',
+                    labelAbove ? 'top-0 -translate-y-1/2' : 'bottom-0 translate-y-1/2',
+                  ]}
+                />
+              </div>
+            );
+            const illustration = (
+              <div class="flex flex-1 items-center justify-center">
+                {step.image && (
+                  <Image
+                    src={step.image}
+                    alt=""
+                    width={64}
+                    height={64}
+                    layout="fixed"
+                    class="object-contain"
+                    style="object-fit: contain;"
+                    loading="lazy"
+                  />
+                )}
+              </div>
+            );
+
+            return (
+              <li class="grid grid-rows-[10rem_4.5rem_10rem]">
+                <div class="flex flex-col items-center px-1 text-center">
+                  {labelAbove ? (
+                    <>
+                      <div class="pt-1">{label}</div>
+                      {connector}
+                    </>
+                  ) : (
+                    illustration
+                  )}
+                </div>
+
+                <div class="relative flex items-center justify-center">
+                  <span
+                    class="process-chevron-bg absolute inset-0 bg-gradient-to-b from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-700"
+                    aria-hidden="true"
+                  />
+                  <span
+                    class="process-teal-fill process-chevron-tile relative flex h-14 w-[86%] items-center justify-center text-2xl font-extrabold leading-none text-white"
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+                </div>
+
+                <div class="flex flex-col items-center px-1 text-center">
+                  {labelAbove ? (
+                    illustration
+                  ) : (
+                    <>
+                      {connector}
+                      <div class="pb-1">{label}</div>
+                    </>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </figure>
+
+  <ItemGrid
+    items={items}
+    columns={2}
+    classes={{
+      container: 'mt-12',
+      panel: 'max-w-full',
+      title: 'text-lg font-semibold',
+      description: 'mt-2 space-y-3 text-base leading-relaxed',
+      icon: 'flex-shrink-0 mt-1 text-primary w-6 h-6',
+    }}
+  />
+</WidgetWrapper>
+
+<style>
+  .process-teal-fill {
+    background: linear-gradient(180deg, rgb(14 176 182) 0%, rgb(3 151 158) 100%);
+  }
+
+  .process-chevron-bg {
+    clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 0 100%, 1.1rem 50%);
+  }
+
+  .process-chevron-tile {
+    clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%, 1rem 50%);
+  }
+</style>

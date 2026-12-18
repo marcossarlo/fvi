@@ -103,11 +103,12 @@ export interface CertificateCommonData {
     steps: Array<{
       number: string;
       title: string;
+      diagramTitle?: string;
+      caption: string;
       icon: string;
       blocks: Array<{ type: 'paragraph'; text: string } | { type: 'list'; ordered?: boolean; items: string[] }>;
       notes?: string[];
     }>;
-    image?: CertificateImage;
   };
   exam: {
     introduction: string;

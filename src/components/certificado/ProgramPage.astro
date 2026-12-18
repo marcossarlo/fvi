@@ -5,7 +5,6 @@ import Content from '~/components/widgets/Content.astro';
 import FacultyMember from '~/components/widgets/FacultyMember.astro';
 import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
-import Features3 from '~/components/widgets/Features3.astro';
 import HeroPrograms from '~/components/widgets/HeroPrograms.astro';
 import HeroSection from '~/components/widgets/HeroSection.astro';
 import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
@@ -19,6 +18,7 @@ import PaymentMethods from '~/components/certificado/PaymentMethods.astro';
 import RegistrationFees from '~/components/certificado/RegistrationFees.astro';
 import Requests from '~/components/certificado/Requests.astro';
 import Scholarships from '~/components/certificado/Scholarships.astro';
+import CertificationProcess from '~/components/certificado/CertificationProcess.astro';
 import ImagePlaceholder from '~/components/certificado/ImagePlaceholder.astro';
 import KnowledgeScheme from '~/components/certificado/KnowledgeScheme.astro';
 import type { CertificateCommonData, CertificateProgramData } from '~/types/certificado';
@@ -32,7 +32,6 @@ const common: CertificateCommonData = certificateCommonData;
 const facultyList = program.facultyIds.map((id) => faculty[id]);
 const categoryColumns = program.categories.length >= 3 ? 3 : 2;
 const verificationImage = common.verification.image;
-const certificationProcessImage = common.certificationProcess.image;
 
 const minimumRequirementItems = common.minimumRequirements.items.map((item) => ({
   title: item.title,
@@ -292,34 +291,7 @@ const examItems = [
       </Steps>
 
       {/* 08. Proceso de certificación */}
-      <Features3
-        id="proceso-certificacion"
-        tagline="Certificación PMA™"
-        title="Proceso de Certificación"
-        subtitle={common.certificationProcess.introduction}
-        image={certificationProcessImage
-          ? {
-              src: certificationProcessImage.src,
-              alt: certificationProcessImage.alt,
-              width: 2212,
-              height: 722,
-              widths: [600, 900, 1200, 1600, 2212],
-              sizes: '(max-width: 1280px) 100vw, 1216px',
-              layout: 'constrained',
-              style: 'object-fit: contain;',
-            }
-          : undefined}
-        imageClass="mx-auto h-auto w-full rounded-xl bg-transparent object-contain shadow-none"
-        imageWrapperClass="w-full mx-auto"
-        columns={2}
-        items={certificationSteps}
-        classes={{
-          items: {
-            panel: 'max-w-full',
-            description: 'mt-2 space-y-3 text-base leading-relaxed',
-          },
-        }}
-      />
+      <CertificationProcess process={common.certificationProcess} items={certificationSteps} />
 
       {/* 09. Examen */}
       <Features
