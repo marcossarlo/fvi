@@ -124,14 +124,107 @@ export const certificateCommonData: CertificateCommonData = {
     introduction: 'Para obtener la certificación, se debe completar el proceso que se describe a continuación.',
     steps: [
       {
-        title:
-          'Presentar una solicitud formal con la información necesaria para identificar al profesional y la opción de certificación solicitada, incluida la adhesión al Código Ético.',
+        number: '01',
+        title: 'Registro y solicitud',
         icon: 'tabler:file-text',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'El proceso de certificación PMA™ se inicia con una solicitud formal que contiene la información necesaria para la correcta identificación del profesional y de su opción de certificación, incluyendo la adhesión al Código Ético.',
+          },
+          {
+            type: 'paragraph',
+            text: 'A efectos de verificar y validar administrativamente la solicitud de certificación junto a los recaudos solicitados, el candidato deberá abonar la tasa de aplicación correspondiente a tal fin (ver tasas).',
+          },
+        ],
       },
       {
-        title:
-          'Abonar la tasa de aplicación para que se verifique y valide administrativamente la solicitud y la documentación requerida.',
-        icon: 'tabler:credit-card',
+        number: '02',
+        title: 'Revisión de educación y experiencia',
+        icon: 'tabler:file-search',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Una vez aceptada la solicitud de certificación, se inicia la revisión de la información y documentación proporcionada por el candidato en lo referente a: educación (documentos acreditativos de estudios en un campo relacionado con el medio ambiente) y experiencia (que demuestre que es competente y activo de la profesión).',
+          },
+          {
+            type: 'paragraph',
+            text: 'Se procede a validar la experiencia a partir de las tres (03) cartas de referencia de profesionales del medio ambiente, las cuales son objeto de verificación y comprobación mediante una evaluación confidencial por parte de la Junta de Certificación PMA™.',
+          },
+          {
+            type: 'paragraph',
+            text: 'De surgir alguna incongruencia informativa o documental o de requerir mayor información, la Junta de Certificación se pondrá en contacto con el candidato, a través de comunicación telefónica o comunicación electrónica.',
+          },
+        ],
+      },
+      {
+        number: '03',
+        title: 'Examen',
+        icon: 'tabler:clipboard-text',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Esta etapa es la más importante para el profesional, pues determina el nivel de competencia. Se evaluarán los conocimientos a través de un examen sobre el esquema de conocimientos, consistente en dos (02) partes:',
+          },
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              '<strong>Evaluación online</strong> con distintos tipos de preguntas: opción múltiple, respuestas para completar, verdadero/falso.',
+              '<strong>Cuadernillo de Evaluación Técnica</strong> que contiene preguntas, ejercicios y/o casos prácticos.',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'La Academia PMA™ ha desarrollado una plataforma en línea (<a href="https://www.academiapma.net/" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary underline underline-offset-2 hover:text-secondary">AcademiaPMA.net</a>) que permite al profesional aportar las pruebas necesarias para alcanzar su certificación, acceder a los contenidos de la Guía Oficial de Estudios, consultar las masterclass, facilitar el desarrollo de las evaluaciones, personalizar el proceso y establecer contacto permanente con el equipo PMA™ para la resolución de dudas.',
+          },
+        ],
+      },
+      {
+        number: '04',
+        title: 'Entrevista online',
+        icon: 'tabler:video',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'El Director del Esquema de Certificación o un experto especialmente asignado realizará una entrevista online. Esta entrevista tiene una duración aproximada de una hora y consta de tres (03) partes:',
+          },
+          {
+            type: 'list',
+            items: [
+              '<strong>Entrevista genérica</strong> (30 minutos aprox.): se realizará un repaso del currículum vitae del candidato, verificando que la descripción de su background académico y profesional se ajusta a la declaración realizada sobre la información y documentación proporcionada.',
+              '<strong>Entrevista de competencias</strong> (10 minutos aproximadamente): se comprobará que el candidato cuenta con el nivel apropiado de las competencias que desea certificar.',
+              '<strong>Entrevista de méritos</strong> (20 minutos aprox.): se aplicará únicamente a los candidatos que concursen a la certificación Sénior, donde se realizará una revisión de los méritos aportados.',
+            ],
+          },
+        ],
+        notes: [
+          'La entrevista se realiza a un 5% de candidatos a la categoría Júnior o Asistente, un 20% de candidatos a Semi-Sénior, Gestor y Educador, y el 100% de los candidatos a un certificado Sénior, Eminencia, Director y Auditor.',
+          'La Junta de Certificación se pondrá en contacto con el/la candidato/a para notificarle la fecha y hora de entrevista. Las entrevistas serán realizadas mediante Zoom o Google Meet, en un plazo máximo de 2 semanas desde la aprobación del examen.',
+        ],
+      },
+      {
+        number: '05',
+        title: 'Certificación',
+        icon: 'tabler:certificate',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Concluido el proceso de evaluación, la Junta de Certificación decidirá, basándose en la evidencia mostrada, quiénes son los candidatos aptos para ser declarados competentes en la categoría de certificación en que fueron evaluados.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Una vez recibida la comunicación de ¡Aprobado!, el individuo deberá abonar la tasa de membresía inicial (ver tasas).',
+          },
+          {
+            type: 'paragraph',
+            text: 'El certificado contendrá un Código Único de Registro y otros detalles relacionados con el programa PMA™. Los datos de la persona certificada se publicarán en el <a href="https://www.profesionalenmedioambiente.com/credencial-pma/registro-pma" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary underline underline-offset-2 hover:text-secondary">Registro Nacional de Profesionales en Medio Ambiente™</a>. El periodo de vigencia del certificado vendrá definido en la credencial PMA™.',
+          },
+          {
+            type: 'paragraph',
+            text: 'La persona certificada no puede, en ningún caso, transferir o ceder el uso de dicha licencia a terceros.',
+          },
+        ],
       },
     ],
     image: {
@@ -141,7 +234,7 @@ export const certificateCommonData: CertificateCommonData = {
   },
   exam: {
     introduction:
-      'Los contenidos y criterios de evaluación de los exámenes PMA™ fueron desarrollados por expertos y profesionales del sector a partir de una base común para esquemas de certificación, orientaciones curriculares, exámenes, manuales y materiales de enseñanza, bajo la dirección y coordinación de la Junta de Exámenes de la Academia PMA™.',
+      'Los contenidos y criterios de evaluación de los exámenes PMA™ fueron desarrollados por expertos y profesionales del sector a partir de una base común para esquemas de certificación, orientaciones curriculares, exámenes, manuales y materiales de enseñanza, bajo la dirección y coordinación de la Junta de Exámenes de la Academia PMA™. El examen se compone de dos partes: <strong>examen online</strong> y <strong>cuadernillo de evaluación técnica</strong>.',
     onlineExam: [
       'El examen online consta de 80 preguntas distribuidas en cuatro cuestionarios de evaluación generados a partir de un banco de preguntas.',
       'Cada respuesta correcta otorga un punto. Cada cuestionario tiene un máximo de 20 puntos; la calificación de apto se establece en el 60% (12 de 20 puntos).',

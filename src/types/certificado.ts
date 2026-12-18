@@ -101,8 +101,11 @@ export interface CertificateCommonData {
   certificationProcess: {
     introduction: string;
     steps: Array<{
+      number: string;
       title: string;
       icon: string;
+      blocks: Array<{ type: 'paragraph'; text: string } | { type: 'list'; ordered?: boolean; items: string[] }>;
+      notes?: string[];
     }>;
     image?: CertificateImage;
   };
