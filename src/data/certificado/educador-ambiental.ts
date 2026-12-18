@@ -65,11 +65,11 @@ export const certificadoEducadorAmbiental: CertificateProgramData = {
     facultyId: 'yordanis-puerta',
     name: 'Dr. (c) Yordanis Puerta de Armas',
     role: 'Examinador principal',
-    heading: 'Exámenes independientes y neutrales que aumentan el valor de tu experiencia ambiental',
-    highlight: 'y generan confianza en la industria',
+    heading: 'Como Examinador principal, valoro la experiencia práctica y la formación en educación ambiental',
+    highlight: 'para certificar competencias en contextos formales y no formales',
     paragraphs: [
-      'Fondo Verde es un proveedor de servicios de certificación profesional reconocido a nivel internacional. Sus certificados son una prueba de especialización altamente respetada.',
-      'La adecuación de nuestros procesos de certificación profesional a la normativa ISO 17024 constituye un currículo de prestigio nacional e internacional que se mantiene en permanente perspectiva de crecimiento.',
+      'Esta certificación reconoce a las personas con compromiso ético hacia la sostenibilidad y experiencia práctica ambiental, tanto en contextos educativos formales como no formales.',
+      'El examen abarca la educación ambiental en el sistema educativo, la ecoauditoría escolar y la Agenda XXI, los recursos y equipamientos, y los proyectos y programas de educación ambiental.',
     ],
   },
   whyCertification: [
@@ -80,15 +80,21 @@ export const certificadoEducadorAmbiental: CertificateProgramData = {
       icon: 'tabler:presentation',
     },
     {
-      title: 'Desarrollar actividad en cualquier organización',
+      title: 'Trabajar en organizaciones públicas o privadas',
       description:
-        'Trabaja en administraciones públicas, entidades con o sin ánimo de lucro o como profesional independiente, desarrollando programas de educación ambiental.',
+        'Desarrolla programas de educación ambiental en administraciones públicas, entidades con o sin ánimo de lucro o como profesional independiente.',
       icon: 'tabler:building-community',
     },
     {
-      title: 'Actuar en centros, equipamientos y espacios',
+      title: 'Desempeñarte en centros especializados',
       description:
-        'Desempeña tus funciones en centros de información, interpretación y formación ambiental, jardines botánicos, parques ecológicos, aulas de naturaleza, granjas-escuela y entornos naturales, rurales, urbanos e industriales.',
+        'Trabaja en centros de investigación, información y documentación ambiental, centros de interpretación del entorno socio-natural, centros de formación ambiental, centros de visitantes, jardines botánicos y parques ecológicos.',
+      icon: 'tabler:building',
+    },
+    {
+      title: 'Actuar en equipamientos y entornos',
+      description:
+        'Desarrolla tu actividad en aulas de naturaleza, granjas-escuela, pueblos-escuela, campos de trabajo y entornos naturales, rurales, urbanos e industriales.',
       icon: 'tabler:map-2',
     },
   ],
@@ -118,10 +124,16 @@ export const certificadoEducadorAmbiental: CertificateProgramData = {
       icon: 'tabler:books',
     },
     {
-      title: 'ONG y funcionarios públicos',
+      title: 'Personas vinculadas a ONG',
       description:
-        'Personas vinculadas con organizaciones no gubernamentales y funcionarios públicos relacionados con la gestión ambiental, la educación ambiental y la solidaridad a nivel nacional, departamental o municipal.',
-      icon: 'tabler:users-group',
+        'Personas vinculadas con organizaciones no gubernamentales relacionadas con la gestión ambiental, la educación ambiental y la solidaridad a nivel nacional, departamental o municipal.',
+      icon: 'tabler:heart-handshake',
+    },
+    {
+      title: 'Funcionarios públicos',
+      description:
+        'Funcionarios públicos relacionados con la gestión ambiental, la educación ambiental y la solidaridad a nivel nacional, departamental o municipal.',
+      icon: 'tabler:building-bank',
     },
     {
       title: 'Líderes en educación ambiental',
@@ -133,7 +145,7 @@ export const certificadoEducadorAmbiental: CertificateProgramData = {
       title: 'Docentes y profesionales',
       description:
         'Todos aquellos docentes y profesionales interesados en la educación ambiental con una perspectiva solidaria.',
-      icon: 'tabler:heart-handshake',
+      icon: 'tabler:users',
     },
   ],
   categoriesIntro:
