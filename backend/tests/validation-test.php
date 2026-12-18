@@ -38,6 +38,22 @@ expect(
     ),
     'Turnstile must reject tokens for a different form action.'
 );
+expect(
+    isTurnstileResponseValid(
+        ['success' => true, 'hostname' => 'www.fondoverde.org', 'action' => 'certificate'],
+        ['fondoverde.org', 'www.fondoverde.org'],
+        'certificate'
+    ),
+    'Turnstile must accept any hostname explicitly allowed in the configuration.'
+);
+expect(
+    !isTurnstileResponseValid(
+        ['success' => true, 'hostname' => 'other.fondoverde.org', 'action' => 'certificate'],
+        ['fondoverde.org', 'www.fondoverde.org'],
+        'certificate'
+    ),
+    'Turnstile must reject hostnames that are not in the allowed list.'
+);
 
 function expect(bool $condition, string $message): void
 {
@@ -135,6 +151,17 @@ $diploma = validateSubmission(array_merge($base, [
 expect(
     $diploma['recipient'] === 'marcos.sarmiento@fondoverde.org',
     'Diploma submissions must be sent to the test mailbox.'
+);
+$certificate = validateSubmission(array_merge($base, [
+    'form_type' => 'certificate',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Certificado PMA™ Director de Sostenibilidad Certificado',
+    'objective' => 'requisitos',
+]));
+expect(
+    $certificate['form_label'] === 'Solicitud de certificación',
+    'Certificate submissions must be identified as certification requests.'
 );
 $gestionProyectosAmbientalesDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
@@ -335,6 +362,10 @@ expect(
 expect(
     buildEmailContent($diploma)['subject'] === 'Nueva solicitud de información sobre diplomado',
     'Diploma email subject must identify the program type.'
+);
+expect(
+    buildEmailContent($certificate)['subject'] === 'Nueva solicitud de información sobre certificación',
+    'Certificate email subject must identify the program type.'
 );
 
 expectInvalid(array_merge($base, ['form_type' => 'custom', 'recipient' => 'attacker@example.com']), 'unknown form type');

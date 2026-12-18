@@ -81,19 +81,33 @@ foreach ($requiredConfig as $key) {
     }
 }
 
+$smtpPort = filter_var($config['smtp_port'], FILTER_VALIDATE_INT);
+$turnstileHostnameConfig = $config['turnstile_hostname'];
+$turnstileHostnames = is_string($turnstileHostnameConfig) ? [$turnstileHostnameConfig] : $turnstileHostnameConfig;
+
 if (
     !is_string($config['smtp_host']) ||
-    !is_numeric($config['smtp_port']) ||
-    (int) $config['smtp_port'] !== 465 ||
+    trim($config['smtp_host']) === '' ||
+    $smtpPort === false ||
+    !in_array($smtpPort, [465, 587], true) ||
     !is_string($config['smtp_username']) ||
+    filter_var($config['smtp_username'], FILTER_VALIDATE_EMAIL) === false ||
     !is_string($config['smtp_password']) ||
     !is_string($config['turnstile_secret_key']) ||
-    !is_string($config['turnstile_hostname']) ||
-    strtolower($config['smtp_username']) !== 'webmaster@fondoverde.org'
+    !is_array($turnstileHostnames) ||
+    $turnstileHostnames === []
 ) {
     error_log('FVI forms: SMTP configuration values are invalid.');
     respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
 }
+
+foreach ($turnstileHostnames as $hostname) {
+    if (!is_string($hostname) || trim($hostname) === '' || preg_match('/\s/', $hostname) === 1) {
+        error_log('FVI forms: Turnstile hostname configuration is invalid.');
+        respond(503, ['ok' => false, 'message' => 'El servicio de formularios no está configurado.']);
+    }
+}
+$turnstileHostnames = array_values(array_unique(array_map('strtolower', $turnstileHostnames)));
 
 $turnstileToken = $_POST['cf-turnstile-response'] ?? '';
 if (!is_string($turnstileToken) || $turnstileToken === '') {
@@ -104,7 +118,7 @@ try {
     $turnstileVerified = Forms\verifyTurnstile(
         $turnstileToken,
         $config['turnstile_secret_key'],
-        $config['turnstile_hostname'],
+        $turnstileHostnames,
         $submission['form_type']
     );
 } catch (\Throwable $exception) {
@@ -125,8 +139,8 @@ try {
     $mail->SMTPAuth = true;
     $mail->Username = $config['smtp_username'];
     $mail->Password = $config['smtp_password'];
-    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-    $mail->Port = (int) $config['smtp_port'];
+    $mail->SMTPSecure = $smtpPort === 465 ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Port = $smtpPort;
     $mail->Timeout = 15;
     $mail->CharSet = PHPMailer::CHARSET_UTF8;
     $mail->setFrom($config['smtp_username'], 'Fondo Verde Institute');
@@ -149,6 +163,7 @@ $successMessages = [
     'phd' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
     'postdoc' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
     'diploma' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
+    'certificate' => '¡Solicitud enviada! El equipo de admisiones de Fondo Verde Institute recibió tu mensaje y te responderá a la brevedad en el correo que indicaste. Revisa también la carpeta de correo no deseado.',
 ];
 
 respond(200, ['ok' => true, 'message' => $successMessages[$submission['form_type']]]);

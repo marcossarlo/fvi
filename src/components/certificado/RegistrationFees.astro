@@ -1,0 +1,95 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import type { CertificateCommonData } from '~/types/certificado';
+
+export interface Props {
+  fees: CertificateCommonData['registrationFees'];
+}
+
+const { fees } = Astro.props;
+---
+
+<Features2
+  id="derechos-inscripcion"
+  tagline="Tarifa"
+  title="Derechos de Certificación"
+  classes={{
+    container: 'pb-6',
+    headline: { container: 'mb-4 md:mb-4' },
+  }}
+>
+  <Fragment slot="bg">
+    <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+  </Fragment>
+</Features2>
+<WidgetWrapper containerClass="max-w-6xl mx-auto pt-2 pb-14">
+  <div class="mt-0 grid grid-cols-1 gap-6 md:grid-cols-3">
+    {
+      fees.map((fee) => (
+        <div
+          class:list={[
+            'relative flex flex-col overflow-hidden rounded-lg border bg-white shadow-lg transition-transform duration-300 hover:-translate-y-1 dark:bg-slate-900',
+            fee.theme === 'normal' && 'border-slate-400 dark:border-slate-700',
+            fee.theme === 'scholarship' && 'relative z-10 border-secondary shadow-xl md:scale-105',
+            fee.theme === 'alumni' && 'relative border-primary',
+          ]}
+        >
+          {fee.badge && (
+            <div
+              class:list={[
+                'absolute right-0 top-0 z-20 rounded-bl-lg px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm',
+                fee.theme === 'scholarship' && 'bg-secondary',
+                fee.theme === 'alumni' && 'bg-primary',
+              ]}
+            >
+              {fee.badge}
+            </div>
+          )}
+          <div
+            class:list={[
+              'border-b p-4 text-center',
+              fee.theme === 'normal' && 'border-slate-300 bg-gray-100 dark:border-slate-700 dark:bg-slate-800',
+              fee.theme === 'scholarship' &&
+                'border-orange-300 bg-orange-100/80 dark:border-slate-700 dark:bg-slate-800',
+              fee.theme === 'alumni' && 'border-green-400 bg-green-50 dark:border-slate-700 dark:bg-slate-800',
+            ]}
+          >
+            <h3
+              class:list={[
+                'text-xl font-bold uppercase',
+                fee.theme === 'normal' && 'text-slate-800 dark:text-white',
+                fee.theme === 'scholarship' && 'text-secondary',
+                fee.theme === 'alumni' && 'text-primary',
+              ]}
+            >
+              {fee.title}
+            </h3>
+          </div>
+          <div class="flex flex-grow flex-col justify-center p-6">
+            <div class="text-center">
+              <span class="text-sm font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
+                Tarifa de certificación
+              </span>
+              <div class="mt-2">
+                <span
+                  class:list={[
+                    'text-3xl font-bold',
+                    fee.theme === 'normal' && 'text-slate-800 dark:text-slate-200',
+                    fee.theme === 'scholarship' && 'text-secondary',
+                    fee.theme === 'alumni' && 'text-primary',
+                  ]}
+                >
+                  USD ${fee.amount}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <Fragment slot="bg">
+    <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+  </Fragment>
+</WidgetWrapper>

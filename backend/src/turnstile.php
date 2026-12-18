@@ -4,15 +4,28 @@ declare(strict_types=1);
 
 namespace FondoVerde\Forms;
 
-function isTurnstileResponseValid(array $result, string $expectedHostname, string $expectedAction): bool
+function isTurnstileResponseValid(array $result, string|array $expectedHostnames, string $expectedAction): bool
 {
+    $hostnames = is_array($expectedHostnames) ? $expectedHostnames : [$expectedHostnames];
+    $actualHostname = $result['hostname'] ?? null;
+    if (!is_string($actualHostname) || $actualHostname === '') {
+        return false;
+    }
+
+    $hostnameMatches = false;
+    foreach ($hostnames as $hostname) {
+        if (is_string($hostname) && strtolower($hostname) === strtolower($actualHostname)) {
+            $hostnameMatches = true;
+            break;
+        }
+    }
+
     return ($result['success'] ?? false) === true
-        && is_string($result['hostname'] ?? null)
-        && strtolower($result['hostname']) === strtolower($expectedHostname)
+        && $hostnameMatches
         && ($result['action'] ?? '') === $expectedAction;
 }
 
-function verifyTurnstile(string $token, string $secret, string $expectedHostname, string $expectedAction): bool
+function verifyTurnstile(string $token, string $secret, string|array $expectedHostnames, string $expectedAction): bool
 {
     if ($token === '' || strlen($token) > 2048) {
         return false;
@@ -55,5 +68,5 @@ function verifyTurnstile(string $token, string $secret, string $expectedHostname
         throw new \RuntimeException('The Turnstile verification service returned an invalid response.');
     }
 
-    return isTurnstileResponseValid($result, $expectedHostname, $expectedAction);
+    return isTurnstileResponseValid($result, $expectedHostnames, $expectedAction);
 }

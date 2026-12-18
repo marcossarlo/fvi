@@ -144,9 +144,28 @@ export function enhanceFormSubmission(): void {
       hasValidToken: () => false,
       reset: () => (submitButton.disabled = true),
     };
-    void initializeTurnstile(form, status, submitButton).then((controller) => {
-      turnstile = controller;
-    });
+    let turnstileInitializationStarted = false;
+    const startTurnstile = () => {
+      if (turnstileInitializationStarted) return;
+      turnstileInitializationStarted = true;
+      void initializeTurnstile(form, status, submitButton).then((controller) => {
+        turnstile = controller;
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const turnstileObserver = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          turnstileObserver.disconnect();
+          startTurnstile();
+        },
+        { rootMargin: '300px 0px' }
+      );
+      turnstileObserver.observe(form);
+    } else {
+      startTurnstile();
+    }
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();

@@ -14,8 +14,8 @@ export interface Props {
 }
 
 const { metadata, showSecondaryNav = true } = Astro.props;
-const isProgramPage = /^\/(?:maestria|phd|postdoctorado|diplomados?)(?:\/|$)/.test(Astro.url.pathname);
-const isProgramSectionPage = /^\/(?:maestria|phd|postdoctorado|diplomados?)\/?$/.test(Astro.url.pathname);
+const isProgramPage = /^\/(?:maestria|phd|postdoctorado|diplomados?|certificados?)(?:\/|$)/.test(Astro.url.pathname);
+const isProgramSectionPage = /^\/(?:maestria|phd|postdoctorado|diplomados?|certificados?)\/?$/.test(Astro.url.pathname);
 ---
 
 <Layout metadata={metadata}>

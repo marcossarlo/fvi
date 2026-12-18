@@ -1,0 +1,20 @@
+---
+import CertificateProgramPage from '~/components/certificado/ProgramPage.astro';
+import { certificateProgramEntries } from '~/data/certificado';
+import type { CertificateProgramData } from '~/types/certificado';
+
+export function getStaticPaths() {
+  return certificateProgramEntries.map(({ slug, program }) => ({
+    params: { slug },
+    props: { program },
+  }));
+}
+
+export interface Props {
+  program: CertificateProgramData;
+}
+
+const { program } = Astro.props;
+---
+
+<CertificateProgramPage program={program} />

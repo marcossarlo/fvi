@@ -5,7 +5,7 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": "^18.17.1 || ^20.3.0 || >= 21.0.0"
+    "node": "^20.3.0 || >= 21.0.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -13,11 +13,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "npm run check:astro && npm run check:eslint && npm run check:prettier",
+    "check": "astro check && eslint . && prettier --check .",
     "check:astro": "astro check",
     "check:eslint": "eslint .",
     "check:prettier": "prettier --check .",
-    "fix": "npm run fix:eslint && npm run fix:prettier",
+    "fix": "eslint --fix . && prettier -w .",
     "fix:eslint": "eslint --fix .",
     "fix:prettier": "prettier -w ."
   },

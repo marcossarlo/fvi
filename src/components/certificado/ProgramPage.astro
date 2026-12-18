@@ -1,0 +1,455 @@
+---
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Content from '~/components/widgets/Content.astro';
+import FacultyMember from '~/components/widgets/FacultyMember.astro';
+import Features from '~/components/widgets/Features.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import HeroPrograms from '~/components/widgets/HeroPrograms.astro';
+import HeroSection from '~/components/widgets/HeroSection.astro';
+import ProgramTOC from '~/components/widgets/ProgramTOC.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import Image from '~/components/common/Image.astro';
+import { faculty } from '~/data/faculty';
+import { certificateCommonData } from '~/data/certificado';
+import PaymentMethods from '~/components/certificado/PaymentMethods.astro';
+import RegistrationFees from '~/components/certificado/RegistrationFees.astro';
+import Requests from '~/components/certificado/Requests.astro';
+import Scholarships from '~/components/certificado/Scholarships.astro';
+import CertificationProcess from '~/components/certificado/CertificationProcess.astro';
+import ImagePlaceholder from '~/components/certificado/ImagePlaceholder.astro';
+import KnowledgeScheme from '~/components/certificado/KnowledgeScheme.astro';
+import { SITE } from 'astrowind:config';
+import { getCanonical } from '~/utils/permalinks';
+import type { CertificateCommonData, CertificateProgramData } from '~/types/certificado';
+import type { MetaData } from '~/types';
+
+export interface Props {
+  program: CertificateProgramData;
+}
+
+const { program } = Astro.props;
+const common: CertificateCommonData = certificateCommonData;
+const facultyList = program.facultyIds.map((id) => faculty[id]);
+const categoryColumns = program.categories.length >= 3 ? 3 : 2;
+const verificationImage = common.verification.image;
+
+const minimumRequirementItems = common.minimumRequirements.items.map((item) => ({
+  title: item.title,
+  description: [
+    item.text,
+    item.link
+      ? `<a href="${item.link.href}" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary underline underline-offset-2">${item.link.label}</a>`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' '),
+  icon: item.icon,
+}));
+
+const categoryRequirementItems = program.categoryRequirements.map((category) => ({
+  title: `${category.number} ${category.title}`,
+  description: [
+    category.intro ? `<p>${category.intro}</p>` : '',
+    category.requirements.length
+      ? `<ul class="ml-5 mt-3 list-disc space-y-2">${category.requirements.map((requirement) => `<li>${requirement}</li>`).join('')}</ul>`
+      : '',
+    category.note
+      ? `<div class="mt-4 rounded-lg border-l-4 border-blue-400 bg-blue-50 p-3 text-sm text-blue-800 dark:border-blue-700 dark:bg-blue-900/30 dark:text-blue-300"><strong>Nota:</strong> ${category.note}</div>`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(''),
+  icon: category.icon,
+}));
+
+const verificationSteps = common.verification.steps.map(({ title, icon }) => ({
+  title,
+  description: '',
+  icon,
+}));
+
+const renderCertificationList = (items: string[], ordered = false) => {
+  const tag = ordered ? 'ol' : 'ul';
+  const listClass = ordered ? 'list-decimal' : 'list-disc';
+  const entries = items.map((item) => `<li>${item}</li>`).join('');
+  return `<${tag} class="ml-5 ${listClass} space-y-1.5">${entries}</${tag}>`;
+};
+
+const renderCertificationNotes = (notes: string[]) => {
+  const noteContent = notes.length > 1 ? renderCertificationList(notes) : `<p>${notes[0]}</p>`;
+  const noteTitle = notes.length > 1 ? 'Notas:' : 'Nota:';
+  return `<div class="mt-4 rounded-lg border-l-4 border-blue-400 bg-blue-50 p-3 text-sm text-blue-800 dark:border-blue-700 dark:bg-blue-900/30 dark:text-blue-300"><p class="mb-1 font-semibold">${noteTitle}</p>${noteContent}</div>`;
+};
+
+const certificationSteps = common.certificationProcess.steps.map(({ number, title, icon, blocks, notes }) => ({
+  title: `${number} ${title}`,
+  description: [
+    ...blocks.map((block) =>
+      block.type === 'paragraph' ? `<p>${block.text}</p>` : renderCertificationList(block.items, block.ordered)
+    ),
+    notes?.length ? renderCertificationNotes(notes) : '',
+  ]
+    .filter(Boolean)
+    .join(''),
+  icon,
+}));
+
+const examItems = [
+  {
+    title: 'Examen online',
+    description: common.exam.onlineExam.join(' '),
+    icon: 'tabler:device-laptop',
+  },
+  {
+    title: 'Cuadernillo de Evaluación Técnica',
+    description: common.exam.technicalAssessment.join(' '),
+    icon: 'tabler:clipboard-check',
+  },
+];
+
+const pageMetadata: MetaData = {
+  title: program.metadata.title,
+  description: program.metadata.description,
+  keywords: program.metadata.keywords,
+  ...(program.metadata.ogImage
+    ? {
+        openGraph: {
+          images: [{ url: program.metadata.ogImage.src, alt: program.metadata.ogImage.alt }],
+        },
+        twitter: { cardType: 'summary_large_image' },
+      }
+    : {}),
+};
+
+const canonicalUrl = String(getCanonical(Astro.url.pathname));
+const homeUrl = new URL('/', canonicalUrl).href;
+const organizationId = `${homeUrl}#organization`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: SITE.name,
+      url: homeUrl,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
+      url: homeUrl,
+      name: SITE.name,
+      inLanguage: 'es',
+      publisher: { '@id': organizationId },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: program.metadata.title,
+      description: program.metadata.description,
+      inLanguage: 'es',
+      isPartOf: { '@id': `${homeUrl}#website` },
+      about: { '@id': `${canonicalUrl}#credential` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Inicio',
+          item: homeUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: program.name,
+          item: canonicalUrl,
+        },
+      ],
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      '@id': `${canonicalUrl}#credential`,
+      name: program.name,
+      description: program.metadata.description,
+      url: canonicalUrl,
+      credentialCategory: 'Certificación profesional',
+      inLanguage: 'es',
+      recognizedBy: { '@id': organizationId },
+    },
+  ],
+};
+const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+---
+
+<Layout metadata={pageMetadata} showSecondaryNav={false}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  {/* Hero del programa */}
+  <HeroPrograms
+    tagline={program.hero.tagline}
+    title={program.hero.title}
+    subtitle={program.hero.subtitle}
+    actions={program.hero.actions}
+    image={program.hero.image}
+  />
+
+  {/* Resumen rápido del programa */}
+  <Stats
+    compact
+    classes={{ container: 'p-4 md:p-5' }}
+    stats={[
+      { amount: common.stats.duration, title: 'Duración', icon: 'tabler:calendar' },
+      { amount: common.stats.modality, title: 'Online', icon: 'tabler:device-laptop' },
+      { amount: common.stats.examPeriod, title: 'Periodo de examen', icon: 'tabler:calendar-event' },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div
+        class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem] dark:bg-slate-900 dark:bg-[linear-gradient(to_right,#1e3535_1px,transparent_1px),linear-gradient(to_bottom,#1e3535_1px,transparent_1px)]"
+      >
+        <div
+          class="absolute inset-0 bg-[radial-gradient(circle_500px_at_50%_200px,#c6e8e6,transparent)] dark:bg-[radial-gradient(circle_500px_at_50%_50%,#0b3a35,transparent)]"
+        >
+        </div>
+      </div>
+    </Fragment>
+  </Stats>
+
+  <div class="relative max-w-[100vw] overflow-x-hidden">
+    {/* Navegación lateral del programa */}
+    <ProgramTOC tabs={program.tabs} />
+
+    <div data-program-content class="pb-24 transition-[margin-left] duration-500 ease-in-out lg:pb-0">
+      {/* 01. Presentación */}
+      <Content
+        id="presentacion"
+        tagline="Presentación"
+        title={program.presentation.name ?? faculty[program.presentation.facultyId].name}
+        subtitle={program.presentation.role}
+        image={faculty[program.presentation.facultyId].image}
+      >
+        <Fragment slot="content">
+          <h3 class="mb-2 text-2xl font-semibold tracking-tight dark:text-white">
+            {program.presentation.heading}{' '}
+            <span class="text-primary">{program.presentation.highlight}</span>.
+          </h3>
+          {program.presentation.paragraphs.map((paragraph) => <p class="pb-1">{paragraph}</p>)}
+        </Fragment>
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </Content>
+
+      {/* 02. ¿Por qué certificarse? */}
+      <Features2
+        id="por-que-certificarse"
+        tagline="La certificación"
+        title="¿Por qué certificarse?"
+        columns={2}
+        items={program.whyCertification}
+      />
+
+      {/* 03. ¿A quién va dirigido? */}
+      <Features
+        id="a-quien-va-dirigido"
+        tagline="Perfil profesional"
+        title="¿A quién va dirigido?"
+        subtitle="Esta certificación está dirigida a:"
+        columns={2}
+        items={program.audience}
+      >
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </Features>
+
+      {/* 04. Categorías de certificación */}
+      <Features2
+        id="categorias-certificacion"
+        tagline="Categorías"
+        title="Categorías de certificación"
+        subtitle={program.categoriesIntro ??
+          `Para determinar el cumplimiento de los requisitos de competencia como <strong>${program.name}</strong>, existen estas categorías:`}
+        columns={categoryColumns}
+        items={program.categories}
+      />
+
+      {/* Categorías · Notas importantes */}
+      {
+        program.categoryNotes.length > 0 && (
+          <WidgetWrapper containerClass="max-w-6xl mx-auto pt-0 md:pt-0">
+            <Alert variant="info" title="Importante" contentClass="md:text-sm">
+              <ul class="ml-1 list-disc space-y-2">
+                {program.categoryNotes.map((note) => (
+                  <li set:html={note} />
+                ))}
+              </ul>
+            </Alert>
+          </WidgetWrapper>
+        )
+      }
+
+      {/* 05. Requisitos mínimos de certificación */}
+      <Steps
+        id="requisitos-minimos"
+        tagline="Requisitos mínimos"
+        title="Requisitos mínimos de certificación"
+        subtitle={common.minimumRequirements.introduction}
+        items={minimumRequirementItems}
+      >
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </Steps>
+
+      {/* Requisitos mínimos · Notas */}
+      <WidgetWrapper containerClass="max-w-8xl mx-auto pt-0 md:pt-0">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {
+            common.minimumRequirements.notes.map((note) => (
+              <Alert
+                variant={note.variant}
+                title={`Nota ${note.number}`}
+                classes={{ container: 'mb-0 h-full' }}
+                contentClass="md:text-sm"
+              >
+                <Fragment set:html={note.text} />
+              </Alert>
+            ))
+          }
+        </div>
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </WidgetWrapper>
+
+      {/* 06. Requisitos específicos por categoría */}
+      <Features2
+        id="requisitos-especificos"
+        tagline="Requisitos por categoría"
+        title="Requisitos específicos por categoría"
+        subtitle="Además de los requisitos mínimos solicitados, es muy importante que quienes trabajen en acciones orientadas a lograr el progreso de este triple impacto dentro de un entorno laboral (equilibrio económico, ambiental y social), se encuentren perfectamente cualificados para tal fin, en relación con la educación y formación recibida, la experiencia que se posee y las habilidades adquiridas. Según el certificado solicitado se especifican los requisitos que deberán cumplir."
+        columns={2}
+        items={categoryRequirementItems}
+      />
+
+      {/* 07. Procedimiento de verificación */}
+      <Steps
+        id="procedimiento-verificacion"
+        tagline="Evaluación"
+        title="Procedimiento de Verificación"
+        subtitle={common.verification.introduction}
+        items={verificationSteps}
+        classes={{ container: 'max-w-6xl' }}
+      >
+        <Fragment slot="image">
+          {
+            verificationImage ? (
+              <Image
+                class="mx-auto h-auto w-full object-contain"
+                widths={[400, 768, 1180]}
+                sizes="(max-width: 768px) 100vw, 576px"
+                width={1180}
+                height={1011}
+                layout="constrained"
+                src={verificationImage.src}
+                alt={verificationImage.alt}
+              />
+            ) : (
+              <ImagePlaceholder label="Imagen del Procedimiento de Verificación" />
+            )
+          }
+        </Fragment>
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </Steps>
+
+      {/* 08. Proceso de certificación */}
+      <CertificationProcess process={common.certificationProcess} items={certificationSteps} />
+
+      {/* 09. Examen */}
+      <Features
+        id="examen"
+        tagline="Evaluación"
+        title="Examen"
+        subtitle={common.exam.introduction}
+        columns={2}
+        items={examItems}
+      >
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </Features>
+
+      {/* Examen · Objetivo de la evaluación */}
+      <WidgetWrapper containerClass="max-w-5xl mx-auto pt-0 md:pt-0">
+        <Alert variant="success" title="Objetivo de la evaluación" contentClass="md:text-sm">
+          {common.exam.purpose}
+        </Alert>
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </WidgetWrapper>
+
+      {/* 10. Esquema de conocimientos */}
+      <KnowledgeScheme scheme={program.knowledgeScheme} />
+
+      {/* 11. Junta de exámenes */}
+      <HeroSection
+        id="junta-examenes"
+        tagline="Evaluación"
+        title="Junta de Exámenes"
+        subtitle={program.examBoardDescription}
+      >
+        <Fragment slot="bg">
+          <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark"></div>
+        </Fragment>
+      </HeroSection>
+      {/* Junta de exámenes · Miembros */}
+      {
+        facultyList.map((member) => (
+          <FacultyMember {...member}>
+            <Fragment slot="bg">
+              <div class="absolute inset-0 bg-blue-50 dark:bg-pageDark" />
+            </Fragment>
+          </FacultyMember>
+        ))
+      }
+
+      {/* 12. Reconocimiento y garantía del certificado */}
+      <Features2
+        id="reconocimiento-garantia"
+        tagline="Validez"
+        title="Reconocimiento y garantía del certificado"
+        subtitle={common.recognition.introduction}
+        columns={3}
+        items={common.recognition.benefits}
+      />
+      {/* Reconocimiento · Expedición del certificado */}
+      <WidgetWrapper containerClass="max-w-5xl mx-auto pt-0 md:pt-0">
+        <Alert variant="success" title="Expedición del certificado">
+          <Fragment set:html={common.recognition.issuer} />
+        </Alert>
+      </WidgetWrapper>
+
+      {/* 13. Descuentos y becas */}
+      <Scholarships items={common.discounts} />
+
+      {/* 14. Derechos de inscripción */}
+      <RegistrationFees fees={common.registrationFees} />
+
+      {/* 15. Medios de pago */}
+      <PaymentMethods payment={common.payment} />
+
+      {/* 16. Solicitudes */}
+      <Requests program={program.name} />
+    </div>
+  </div>
+</Layout>

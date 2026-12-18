@@ -1,0 +1,31 @@
+---
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import type { CertificateFeature } from '~/types/certificado';
+
+export interface Props {
+  items: CertificateFeature[];
+}
+
+const { items } = Astro.props;
+const panelClasses = [
+  'bg-sky-100 dark:bg-sky-950',
+  'bg-emerald-100 dark:bg-emerald-950',
+  'bg-lime-50 dark:bg-lime-950',
+];
+const offers = items.map((item, index) => ({
+  ...item,
+  classes: { panel: panelClasses[index] ?? '' },
+}));
+---
+
+<Features2 id="descuentos-becas" tagline="Descuentos y becas" title="Descuentos y becas" columns={3} items={offers} />
+
+<WidgetWrapper containerClass="max-w-7xl mx-auto pt-0 md:pt-0">
+  <Alert variant="info" classes={{ container: 'mb-0' }}>
+    <a href="#solicitudes" class="font-semibold underline underline-offset-2">Contacta aquí</a>
+    con el equipo de Ventas &amp; Admisión para conocer las condiciones y más detalles, así como los criterios y el proceso
+    de admisión.
+  </Alert>
+</WidgetWrapper>

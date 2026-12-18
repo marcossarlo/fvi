@@ -1,0 +1,45 @@
+---
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import PayPalHostedButtons from '~/components/common/PayPalHostedButtons.astro';
+import { Icon } from 'astro-icon/components';
+import type { CertificateCommonData } from '~/types/certificado';
+
+export interface Props {
+  payment: CertificateCommonData['payment'];
+}
+
+const { payment } = Astro.props;
+---
+
+<Features2
+  id="medios-pago"
+  tagline="Medios de Pago"
+  title="Medios de Pago"
+  subtitle="Elige la opción que prefieras para realizar el pago de tu inscripción."
+  columns={3}
+  items={payment.methods}
+/>
+
+<WidgetWrapper>
+  <div
+    class="relative flex flex-col rounded-lg border border-[#ffffff29] bg-white p-6 shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur dark:bg-pageDark dark:shadow-[0_4px_30px_rgba(0,0,0,0.1)]"
+  >
+    <div class="flex items-center gap-3 text-xl font-bold">
+      <Icon name="tabler:brand-paypal" class="h-10 w-10 text-primary" />
+      Vía PayPal
+    </div>
+    <div class="mt-2 text-muted">
+      <div class="space-y-6 text-left">
+        <p class="mb-6 text-base">{payment.introduction}</p>
+
+        <Alert variant="warning" title="Atención" classes={{ container: 'md:p-5' }}>
+          {payment.paypalNote}
+        </Alert>
+
+        <PayPalHostedButtons columns={3} buttons={payment.options} />
+      </div>
+    </div>
+  </div>
+</WidgetWrapper>
