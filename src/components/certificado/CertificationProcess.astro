@@ -21,10 +21,12 @@ export interface Props {
 const { process, items = [], id = 'proceso-certificacion' } = Astro.props;
 
 const processImages = [process01, process02, process03, process04, process05];
+const desktopIconSizes = [64, 100, 90, 90, 74];
 const steps = process.steps.map((step, index) => ({
   ...step,
   diagramTitle: step.diagramTitle ?? step.title,
   image: processImages[index],
+  desktopIconSize: desktopIconSizes[index] ?? 64,
 }));
 ---
 
@@ -146,8 +148,8 @@ const steps = process.steps.map((step, index) => ({
                   <Image
                     src={step.image}
                     alt=""
-                    width={64}
-                    height={64}
+                    width={step.desktopIconSize}
+                    height={step.desktopIconSize}
                     layout="fixed"
                     class="object-contain"
                     style="object-fit: contain;"
