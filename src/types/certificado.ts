@@ -92,12 +92,18 @@ export interface CertificateCommonData {
   };
   verification: {
     introduction: string;
-    steps: string[];
+    steps: Array<{
+      title: string;
+      icon: string;
+    }>;
     image?: CertificateImage;
   };
   certificationProcess: {
     introduction: string;
-    steps: string[];
+    steps: Array<{
+      title: string;
+      icon: string;
+    }>;
     image?: CertificateImage;
   };
   exam: {

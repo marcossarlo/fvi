@@ -62,16 +62,16 @@ const categoryRequirementItems = program.categoryRequirements.map((category) => 
   icon: category.icon,
 }));
 
-const verificationSteps = common.verification.steps.map((title) => ({
+const verificationSteps = common.verification.steps.map(({ title, icon }) => ({
   title,
   description: '',
-  icon: 'tabler:check',
+  icon,
 }));
 
-const certificationSteps = common.certificationProcess.steps.map((title) => ({
+const certificationSteps = common.certificationProcess.steps.map(({ title, icon }) => ({
   title,
   description: '',
-  icon: 'tabler:check',
+  icon,
 }));
 
 const examItems = [
@@ -233,17 +233,18 @@ const examItems = [
         title="Procedimiento de Verificación"
         subtitle={common.verification.introduction}
         items={verificationSteps}
+        classes={{ container: 'max-w-6xl' }}
       >
         <Fragment slot="image">
           {
             verificationImage ? (
               <Image
-                class="inset-0 object-cover object-top w-full rounded-md shadow-lg md:absolute md:h-full bg-gray-400 dark:bg-slate-700"
-                widths={[400, 768]}
-                sizes="(max-width: 768px) 100vw, 432px"
-                width={432}
-                height={768}
-                layout="cover"
+                class="mx-auto h-auto w-full object-contain"
+                widths={[400, 768, 1180]}
+                sizes="(max-width: 768px) 100vw, 576px"
+                width={1180}
+                height={1011}
+                layout="constrained"
                 src={verificationImage.src}
                 alt={verificationImage.alt}
               />

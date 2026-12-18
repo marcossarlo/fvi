@@ -94,18 +94,45 @@ export const certificateCommonData: CertificateCommonData = {
     introduction:
       'Existe un procedimiento estandarizado para corroborar la exactitud de la información y documentación del candidato, y evaluar sus competencias mediante un examen y, cuando corresponda, una entrevista personal.',
     steps: [
-      'Revisión de educación.',
-      'Revisión de la experiencia.',
-      'Validación de referencias.',
-      'Examen sobre el esquema de conocimientos.',
-      'Entrevista online, si aplica, con el Director del Esquema de Certificación o con un experto asignado.',
+      {
+        title: 'Revisión de educación.',
+        icon: 'tabler:school',
+      },
+      {
+        title: 'Revisión de la experiencia.',
+        icon: 'tabler:briefcase',
+      },
+      {
+        title: 'Validación de referencias.',
+        icon: 'tabler:mail-check',
+      },
+      {
+        title: 'Examen sobre el esquema de conocimientos.',
+        icon: 'tabler:clipboard-text',
+      },
+      {
+        title: 'Entrevista online, si aplica, con el Director del Esquema de Certificación o con un experto asignado.',
+        icon: 'tabler:video',
+      },
     ],
+    image: {
+      src: '~/assets/images/certificados/fvi_pma_procedimiento-verificacion.png',
+      alt: 'Diagrama del procedimiento de verificación PMA™',
+    },
   },
   certificationProcess: {
     introduction: 'Para obtener la certificación, se debe completar el proceso que se describe a continuación.',
     steps: [
-      'Presentar una solicitud formal con la información necesaria para identificar al profesional y la opción de certificación solicitada, incluida la adhesión al Código Ético.',
-      'Abonar la tasa de aplicación para que se verifique y valide administrativamente la solicitud y la documentación requerida.',
+      {
+        title:
+          'Presentar una solicitud formal con la información necesaria para identificar al profesional y la opción de certificación solicitada, incluida la adhesión al Código Ético.',
+        icon: 'tabler:file-text',
+      },
+      {
+        title:
+          'Abonar la tasa de aplicación para que se verifique y valide administrativamente la solicitud y la documentación requerida.',
+        icon: 'tabler:credit-card',
+      },
     ],
   },
   exam: {
