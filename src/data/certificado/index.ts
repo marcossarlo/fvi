@@ -4,6 +4,7 @@ import { certificadoAuditorSGSSTISO45001 } from './auditor-sistema-gestion-segur
 import { certificadoAuditorSGAISO14001 } from './auditor-sistemas-gestion-ambiental-iso-14001';
 import { certificadoDirectorDeSostenibilidad } from './director-de-sostenibilidad';
 import { certificadoEducadorAmbiental } from './educador-ambiental';
+import { certificadoPeritoForestal } from './perito-forestal';
 
 export interface CertificateProgramEntry {
   slug: string;
@@ -27,6 +28,10 @@ export const certificateProgramEntries: CertificateProgramEntry[] = [
     slug: 'auditor-sistemas-gestion-ambiental-iso-14001',
     program: certificadoAuditorSGAISO14001,
   },
+  {
+    slug: 'perito-forestal',
+    program: certificadoPeritoForestal,
+  },
 ];
 
 const uniqueSlugs = new Set(certificateProgramEntries.map(({ slug }) => slug));
@@ -44,6 +49,7 @@ export { certificadoAuditorSGSSTISO45001 };
 export { certificadoAuditorSGAISO14001 };
 export { certificadoDirectorDeSostenibilidad };
 export { certificadoEducadorAmbiental };
+export { certificadoPeritoForestal };
 export { certificateCommonData } from './common';
 
 /** Nombres oficiales que alimentan el selector del formulario de certificación. */
