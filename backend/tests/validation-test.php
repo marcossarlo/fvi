@@ -199,6 +199,17 @@ expect(
         'Certificado PMA™ Auditor en Sistemas de Gestión Ambiental (SGA) ISO 14001',
     'Certificate submissions must accept the official environmental management systems auditor certificate name.'
 );
+$peritoForestalCertificate = validateSubmission(array_merge($base, [
+    'form_type' => 'certificate',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Certificado PMA™ Perito Forestal Certificado',
+    'objective' => 'requisitos',
+]));
+expect(
+    $peritoForestalCertificate['program'] === 'Certificado PMA™ Perito Forestal Certificado',
+    'Certificate submissions must accept the official forestry expert certificate name.'
+);
 $gestionProyectosAmbientalesDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
