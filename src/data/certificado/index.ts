@@ -1,6 +1,7 @@
 import type { CertificateProgramData } from '~/types/certificado';
 
 import { certificadoAuditorSGSSTISO45001 } from './auditor-sistema-gestion-seguridad-salud-trabajo-iso-45001';
+import { certificadoAuditorSGAISO14001 } from './auditor-sistemas-gestion-ambiental-iso-14001';
 import { certificadoDirectorDeSostenibilidad } from './director-de-sostenibilidad';
 import { certificadoEducadorAmbiental } from './educador-ambiental';
 
@@ -22,6 +23,10 @@ export const certificateProgramEntries: CertificateProgramEntry[] = [
     slug: 'auditor-sistema-gestion-seguridad-salud-trabajo-iso-45001',
     program: certificadoAuditorSGSSTISO45001,
   },
+  {
+    slug: 'auditor-sistemas-gestion-ambiental-iso-14001',
+    program: certificadoAuditorSGAISO14001,
+  },
 ];
 
 const uniqueSlugs = new Set(certificateProgramEntries.map(({ slug }) => slug));
@@ -36,6 +41,7 @@ if (uniqueNames.size !== certificateProgramEntries.length) {
 }
 
 export { certificadoAuditorSGSSTISO45001 };
+export { certificadoAuditorSGAISO14001 };
 export { certificadoDirectorDeSostenibilidad };
 export { certificadoEducadorAmbiental };
 export { certificateCommonData } from './common';
