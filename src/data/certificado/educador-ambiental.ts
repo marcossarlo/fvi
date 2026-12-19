@@ -19,7 +19,7 @@ export const certificadoEducadorAmbiental: CertificateProgramData = {
     tagline: 'Certificado PMA™',
     title: 'Educador Ambiental <span class="text-secondary">Certificado</span>',
     subtitle:
-      'Exámenes independientes y neutrales que aumentan el valor de tu experiencia ambiental y generan confianza en la industria.',
+      'Certificación profesional para diseñar, implantar y evaluar programas de educación ambiental <strong>desde un enfoque interdisciplinar para el desarrollo sostenible</strong>',
     image: {
       src: '~/assets/images/certificados/fvi_educador-ambiental_hero.webp',
       alt: 'Certificado PMA™ Educador Ambiental — Fondo Verde Institute',
@@ -65,11 +65,11 @@ export const certificadoEducadorAmbiental: CertificateProgramData = {
     facultyId: 'yordanis-puerta',
     name: 'Dr. (c) Yordanis Puerta de Armas',
     role: 'Examinador principal',
-    heading: 'Como Examinador principal, valoro la experiencia práctica y la formación en educación ambiental',
-    highlight: 'para certificar competencias en contextos formales y no formales',
+    heading: 'Certificación profesional para diseñar, implantar y evaluar programas de educación ambiental',
+    highlight: 'desde un enfoque interdisciplinar para el desarrollo sostenible',
     paragraphs: [
-      'Esta certificación reconoce a las personas con compromiso ético hacia la sostenibilidad y experiencia práctica ambiental, tanto en contextos educativos formales como no formales.',
-      'El examen abarca la educación ambiental en el sistema educativo, la ecoauditoría escolar y la Agenda XXI, los recursos y equipamientos, y los proyectos y programas de educación ambiental.',
+      'El Certificado PMA™ Educador Ambiental Certificado está dirigido a personas cualificadas, educadoras y educadores ambientales capaces de planificar, organizar y movilizar recursos para diseñar e implantar programas educativos.',
+      'La certificación evalúa competencias para desarrollar la educación ambiental en contextos formales y no formales, a través de ámbitos como el sistema educativo, la ecoauditoría escolar y la Agenda XXI, los recursos y equipamientos, y los proyectos y programas de educación ambiental.',
     ],
   },
   whyCertification: [
