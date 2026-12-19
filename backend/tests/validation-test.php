@@ -187,6 +187,18 @@ expect(
         'Certificado PMA™ Auditor en Sistema de Gestión de Seguridad y Salud en el Trabajo (SGSST) ISO 45001',
     'Certificate submissions must accept the official occupational health and safety auditor certificate name.'
 );
+$auditorSgaIso14001Certificate = validateSubmission(array_merge($base, [
+    'form_type' => 'certificate',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Certificado PMA™ Auditor en Sistemas de Gestión Ambiental (SGA) ISO 14001',
+    'objective' => 'requisitos',
+]));
+expect(
+    $auditorSgaIso14001Certificate['program'] ===
+        'Certificado PMA™ Auditor en Sistemas de Gestión Ambiental (SGA) ISO 14001',
+    'Certificate submissions must accept the official environmental management systems auditor certificate name.'
+);
 $gestionProyectosAmbientalesDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
