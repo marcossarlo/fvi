@@ -113,6 +113,7 @@ const ACADEMIC_PROGRAMS = [
     'certificate' => [
         'Certificado PMA™ Director de Sostenibilidad Certificado',
         'Certificado PMA™ Educador Ambiental Certificado',
+        'Certificado PMA™ Auditor en Sistema de Gestión de Seguridad y Salud en el Trabajo (SGSST) ISO 45001',
     ],
 ];
 
