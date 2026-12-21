@@ -47,7 +47,7 @@ export const headerData = {
           text: 'Fondo Verde y su acción social',
           href: getPermalink('/fondo-verde-accion-social'),
         },
-      ]
+      ],
     },
     {
       text: 'PostDoc',
@@ -254,7 +254,11 @@ export const footerData = {
     { text: 'Privacy Policy', href: getPermalink('/privacy') },
   ],
   socialLinks: [
-    { ariaLabel: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/company/fondo-verde-internacional' },
+    {
+      ariaLabel: 'LinkedIn',
+      icon: 'tabler:brand-linkedin',
+      href: 'https://www.linkedin.com/company/fondo-verde-internacional',
+    },
     { ariaLabel: 'Facebook', icon: 'tabler:brand-facebook', href: 'https://www.facebook.com/fondoverde' },
     { ariaLabel: 'X', icon: 'tabler:brand-x', href: 'https://twitter.com/fondoverde' },
     { ariaLabel: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/fondo.verde/' },
