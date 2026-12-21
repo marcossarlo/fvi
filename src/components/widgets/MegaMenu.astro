@@ -31,8 +31,14 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
   >
     {
       links.map(({ text, href, links: childLinks }) => {
-        const isChildActive = childLinks?.some((link) => link.href === currentPath);
         const mega = text ? megaContent[text] : undefined;
+        const megaGroups = mega && 'groups' in mega ? mega.groups : undefined;
+        const megaFeature = mega && 'image' in mega ? mega : undefined;
+        const isPathWithin = (path?: string) => !!path && (currentPath === path || currentPath.startsWith(`${path}/`));
+        const isGroupActive = megaGroups?.some(
+          (group) => isPathWithin(group.href) || group.items.some((item) => isPathWithin(item.href))
+        );
+        const isChildActive = childLinks?.some((link) => link.href === currentPath) || isGroupActive;
         const panelId = `mega-${text?.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
         return (
@@ -55,51 +61,93 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                   {text} <Icon name="tabler:chevron-down" class="mega-chevron w-3.5 h-3.5 ml-1" />
                 </button>
                 {mega ? (
-                  <div id={panelId} class="mega-panel" data-mega-panel>
-                    <div class="mega-intro">
-                      <span class="mega-kicker">{mega.label}</span>
-                      <h2>{mega.description}</h2>
-                      {href && (
-                        <a class="mega-all-link" href={href}>
-                          {mega.allLinkLabel} <Icon name="tabler:arrow-up-right" />
-                        </a>
-                      )}
-                    </div>
-                    {childLinks?.length ? (
-                      <div class="mega-links" aria-label={`Enlaces de ${text}`}>
-                        {childLinks.map(({ text: childText, href: childHref }) => (
-                          <a
-                            class:list={['mega-link', { 'is-current': childHref === currentPath }]}
-                            href={childHref}
-                            aria-current={childHref === currentPath ? 'page' : undefined}
-                          >
-                            <span class="mega-dot" aria-hidden="true" />
-                            <span class="mega-link-copy">
-                              <strong>{childText}</strong>
-                              <small>{getMegaDescription(childText)}</small>
-                            </span>
-                            {childHref === currentPath && <span class="sr-only">(página actual)</span>}
-                          </a>
-                        ))}
+                  megaGroups?.length ? (
+                    <div id={panelId} class="mega-panel mega-panel--groups" data-mega-panel>
+                      <div class="mega-intro mega-intro--wide">
+                        <span class="mega-kicker">{mega.label}</span>
+                        <h2>{mega.description}</h2>
+                        {mega.summary && <p class="mega-summary">{mega.summary}</p>}
                       </div>
-                    ) : (
-                      <div class="mega-links" aria-hidden="true" />
-                    )}
-                    <a class="mega-feature" href={href || childLinks?.[0]?.href}>
-                      <Image src={mega.image} alt="" />
-                      <span class="mega-feature-shade" />
-                      <span class="mega-feature-copy">
-                        <small>
-                          <i />
-                          {mega.featureLabel}
-                        </small>
-                        <strong>{mega.featureTitle}</strong>
-                        <span class="mega-feature-arrow">
-                          <Icon name="tabler:arrow-up-right" />
+                      {megaGroups.map((group) => (
+                        <section class="mega-group" aria-label={group.title}>
+                          <a
+                            class:list={['mega-group-title', { 'is-current': isPathWithin(group.href) }]}
+                            href={group.href}
+                            aria-current={group.href === currentPath ? 'page' : undefined}
+                          >
+                            {group.title}
+                            <Icon name="tabler:arrow-up-right" />
+                          </a>
+                          <p class="mega-group-description">{group.description}</p>
+                          <div class="mega-links mega-links--single" aria-label={`Enlaces de ${group.title}`}>
+                            {group.items.map((item) => (
+                              <a
+                                class:list={['mega-link', { 'is-current': item.href === currentPath }]}
+                                href={item.href}
+                                aria-current={item.href === currentPath ? 'page' : undefined}
+                              >
+                                <span class="mega-dot" aria-hidden="true" />
+                                <span class="mega-link-copy">
+                                  <strong>{item.text}</strong>
+                                  <small>{item.description}</small>
+                                </span>
+                                {item.href === currentPath && <span class="sr-only">(página actual)</span>}
+                              </a>
+                            ))}
+                          </div>
+                          <a class="mega-group-all" href={group.href}>
+                            {group.allLinkLabel} <Icon name="tabler:arrow-up-right" />
+                          </a>
+                        </section>
+                      ))}
+                    </div>
+                  ) : megaFeature ? (
+                    <div id={panelId} class="mega-panel" data-mega-panel>
+                      <div class="mega-intro">
+                        <span class="mega-kicker">{megaFeature.label}</span>
+                        <h2>{megaFeature.description}</h2>
+                        {href && (
+                          <a class="mega-all-link" href={href}>
+                            {megaFeature.allLinkLabel} <Icon name="tabler:arrow-up-right" />
+                          </a>
+                        )}
+                      </div>
+                      {childLinks?.length ? (
+                        <div class="mega-links" aria-label={`Enlaces de ${text}`}>
+                          {childLinks.map(({ text: childText, href: childHref }) => (
+                            <a
+                              class:list={['mega-link', { 'is-current': childHref === currentPath }]}
+                              href={childHref}
+                              aria-current={childHref === currentPath ? 'page' : undefined}
+                            >
+                              <span class="mega-dot" aria-hidden="true" />
+                              <span class="mega-link-copy">
+                                <strong>{childText}</strong>
+                                <small>{getMegaDescription(childText)}</small>
+                              </span>
+                              {childHref === currentPath && <span class="sr-only">(página actual)</span>}
+                            </a>
+                          ))}
+                        </div>
+                      ) : (
+                        <div class="mega-links" aria-hidden="true" />
+                      )}
+                      <a class="mega-feature" href={href || childLinks?.[0]?.href}>
+                        <Image src={megaFeature.image} alt="" />
+                        <span class="mega-feature-shade" />
+                        <span class="mega-feature-copy">
+                          <small>
+                            <i />
+                            {megaFeature.featureLabel}
+                          </small>
+                          <strong>{megaFeature.featureTitle}</strong>
+                          <span class="mega-feature-arrow">
+                            <Icon name="tabler:arrow-up-right" />
+                          </span>
                         </span>
-                      </span>
-                    </a>
-                  </div>
+                      </a>
+                    </div>
+                  ) : null
                 ) : (
                   <ul class="dropdown-menu">
                     {childLinks?.map(({ text: childText, href: childHref }) => (

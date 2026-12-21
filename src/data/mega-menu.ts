@@ -3,17 +3,61 @@ import type { ImageMetadata } from 'astro';
 import maestriaImage from '~/assets/images/fvi_maestrias_list.jpg';
 import phdImage from '~/assets/images/fvi_doctorados_list.jpg';
 import postdocImage from '~/assets/images/fvi_postdocs_list.jpg';
-import diplomadoImage from '~/assets/images/fvi_diplomados_list.jpg';
 import instituteImage from '~/assets/images/fvi-conocenos.webp';
 
-export interface MegaContent {
+import { certificateProgramEntries } from '~/data/certificado';
+import { diplomaShowcasePrograms } from '~/data/diplomado';
+import { getPermalink } from '~/utils/permalinks';
+
+export interface MegaGroupItem {
+  text: string;
+  href: string;
+  description: string;
+}
+
+export interface MegaGroup {
+  title: string;
+  href: string;
+  description: string;
+  allLinkLabel: string;
+  items: MegaGroupItem[];
+}
+
+interface MegaContentBase {
   label: string;
   description: string;
+  summary?: string;
+}
+
+export interface MegaFeatureContent extends MegaContentBase {
   allLinkLabel: string;
   featureLabel: string;
   featureTitle: string;
   image: ImageMetadata;
 }
+
+export interface MegaGroupedContent extends MegaContentBase {
+  groups: MegaGroup[];
+}
+
+export type MegaContent = MegaFeatureContent | MegaGroupedContent;
+
+/** Diplomados nuevos se añaden al inicio de `diplomaShowcasePrograms`. */
+const latestDiplomas: MegaGroupItem[] = diplomaShowcasePrograms.slice(0, 3).map(({ program, slug }) => ({
+  text: program.name,
+  href: getPermalink(`/diplomado/${slug}`),
+  description: program.metadata.description,
+}));
+
+/** Certificados nuevos se añaden al final de `certificateProgramEntries`. */
+const latestCertificates: MegaGroupItem[] = [...certificateProgramEntries]
+  .reverse()
+  .slice(0, 3)
+  .map(({ program, slug }) => ({
+    text: program.name,
+    href: getPermalink(`/certificado/${slug}`),
+    description: program.metadata.description,
+  }));
 
 export const megaContent: Record<string, MegaContent> = {
   'El Instituto': {
@@ -48,13 +92,27 @@ export const megaContent: Record<string, MegaContent> = {
     featureTitle: 'Conoce nuestros Programas de Maestrías',
     image: maestriaImage,
   },
-  Diplomados: {
-    label: 'Diplomados',
-    description: 'Formación especializada para ampliar tus conocimientos y fortalecer tu perfil profesional.',
-    allLinkLabel: 'Ver todos los Diplomados',
-    featureLabel: 'Formación especializada',
-    featureTitle: 'Explora nuestros diplomados',
-    image: diplomadoImage,
+  CEFPRO: {
+    label: 'CEFPRO',
+    description: 'Centro de Formación Profesional Ocupacional',
+    summary: 'Diplomados y Certificados de formación profesional de Fondo Verde.',
+    groups: [
+      {
+        title: 'Diplomados',
+        href: getPermalink('/diplomado'),
+        description: 'Formación modular online de 3 meses para profundizar en temas ambientales.',
+        allLinkLabel: 'Ver todos los Diplomados',
+        items: latestDiplomas,
+      },
+      {
+        title: 'Certificados',
+        href: getPermalink('/certificado'),
+        description:
+          'Certificados de Formación Profesional Ocupacional y Certificación Profesional en Medio Ambiente (PMA).',
+        allLinkLabel: 'Ver todos los Certificados',
+        items: latestCertificates,
+      },
+    ],
   },
   Proyectos: {
     label: 'Proyectos',

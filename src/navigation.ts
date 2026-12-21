@@ -164,8 +164,7 @@ export const headerData = {
       ],
     },
     {
-      text: 'Diplomados',
-      href: getPermalink('/diplomado'),
+      text: 'CEFPRO',
     },
     {
       text: 'Becas',
