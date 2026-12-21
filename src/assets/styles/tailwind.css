@@ -68,8 +68,7 @@ html:not(.dark) #header[data-program-header] > div:first-child {
 
 html:not(.dark) #header[data-program-header] nav .mega-trigger,
 html:not(.dark) #header[data-program-header] nav > ul > li > a,
-html:not(.dark) #header[data-program-header] [data-aw-toggle-color-scheme],
-html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
+html:not(.dark) #header[data-program-header] [data-aw-toggle-color-scheme] {
   transition:
     color 280ms ease,
     background-color 280ms ease;
@@ -95,9 +94,7 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
 }
 
 #header[data-program-header]:not(.dark):not(.scroll) [data-aw-toggle-color-scheme]:hover,
-#header[data-program-header]:not(.dark):not(.scroll) [data-aw-toggle-color-scheme]:focus-visible,
-#header[data-program-header]:not(.dark):not(.scroll) a[aria-label='RSS Feed']:hover,
-#header[data-program-header]:not(.dark):not(.scroll) a[aria-label='RSS Feed']:focus-visible {
+#header[data-program-header]:not(.dark):not(.scroll) [data-aw-toggle-color-scheme]:focus-visible {
   background-color: rgb(255 255 255 / 10%);
   color: rgb(255 255 255);
 }
@@ -766,7 +763,7 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
     margin-right: 0.25rem;
     margin-left: 0.25rem;
     left: 0;
-    justify-content: flex-start;
+    justify-content: center;
     overflow: visible;
   }
 
@@ -815,12 +812,6 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
   }
 }
 
-@media (max-width: 1280px) and (min-width: 1024px) {
-  #header .header-main > nav {
-    justify-content: center;
-  }
-}
-
 @media (max-width: 1200px) and (min-width: 1101px) {
   #header .header-brand .logo-light,
   #header .header-brand .logo-dark {
@@ -849,7 +840,7 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
   }
 }
 
-@media (max-width: 1023px) and (min-width: 768px) {
+@media (max-width: 899px) and (min-width: 768px) {
   #header .header-utility-links {
     display: none;
   }
@@ -894,26 +885,6 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
     padding-right: 0.3rem;
     padding-left: 0.3rem;
     font-size: 0.75rem;
-  }
-}
-
-@media (max-width: 959px) and (min-width: 920px) {
-  #header .header-utility-links {
-    display: flex;
-  }
-
-  #header .header-utility-links a[aria-label='RSS Feed'] {
-    display: none;
-  }
-}
-
-@media (max-width: 1023px) and (min-width: 958px) {
-  #header .header-utility-links {
-    display: flex;
-  }
-
-  #header .header-utility-links a[aria-label='RSS Feed'] {
-    display: flex;
   }
 }
 
