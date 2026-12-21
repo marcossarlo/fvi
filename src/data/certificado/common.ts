@@ -1,6 +1,7 @@
 import type { CertificateCommonData } from '~/types/certificado';
 
 export const certificateCommonData: CertificateCommonData = {
+  catalogStartDate: '20 de enero de 2027',
   stats: {
     duration: '4 semanas',
     modality: '100%',

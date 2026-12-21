@@ -19,7 +19,16 @@ const getProgramType = (title = '') => {
   if (plainTitle.startsWith('Diplomado')) return 'Diplomado';
   if (plainTitle.startsWith('Doctorado')) return 'Doctorado';
   if (plainTitle.startsWith('Postdoctorado')) return 'Postdoctorado';
+  if (plainTitle.startsWith('Certificado')) return 'Certificado';
   return 'Maestría';
+};
+
+const getProgramTypeClasses = (programType = '') => {
+  if (programType === 'Doctorado') return 'border-emerald-400 bg-emerald-500/20 text-emerald-300';
+  if (programType === 'Diplomado') return 'border-teal-400 bg-teal-500/20 text-teal-300';
+  if (programType === 'Postdoctorado') return 'border-sky-400 bg-sky-500/20 text-sky-300';
+  if (programType === 'Certificado') return 'border-violet-300 bg-violet-700 text-white shadow-md shadow-slate-950/25';
+  return 'border-orange-400 bg-orange-500/20 text-yellow-400';
 };
 
 const containerClass = typeof classes?.container === 'string' ? classes.container : '';
@@ -47,8 +56,20 @@ const containerClass = typeof classes?.container === 'string' ? classes.containe
     {
       items.length > 0 && (
         <div class="grid gap-8 md:grid-cols-2">
-          {items.map(
-            ({ image, title, date, isNew, mediaCaption = 'Vanguardia Académica', description, button }, index) => (
+          {items.map((item, index) => {
+            const {
+              image,
+              title,
+              date,
+              isNew,
+              mediaCaption = 'Vanguardia Académica',
+              description,
+              button,
+              programType,
+            } = item;
+            const typeLabel = programType || getProgramType(title);
+
+            return (
               <article
                 class:list={['program-card group', isNew && 'program-card-new']}
                 style={`--card-index: ${index};`}
@@ -76,21 +97,14 @@ const containerClass = typeof classes?.container === 'string' ? classes.containe
                         <span
                           class:list={[
                             'flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-2 text-[0.65rem] font-semibold uppercase tracking-[0.08em] backdrop-blur-sm sm:px-3 sm:text-xs sm:tracking-wider',
-                            {
-                              'border-emerald-400 bg-emerald-500/20 text-emerald-300':
-                                getProgramType(title) === 'Doctorado',
-                              'border-teal-400 bg-teal-500/20 text-teal-300': getProgramType(title) === 'Diplomado',
-                              'border-sky-400 bg-sky-500/20 text-sky-300': getProgramType(title) === 'Postdoctorado',
-                              'border-orange-400 bg-orange-500/20 text-yellow-400':
-                                getProgramType(title) === 'Maestría',
-                            },
+                            getProgramTypeClasses(typeLabel),
                           ]}
                         >
                           <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
                             <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-75" />
                             <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-current" />
                           </span>
-                          <span>{getProgramType(title)}</span>
+                          <span>{typeLabel}</span>
                         </span>
                         <span class="flex h-9 min-w-0 max-w-[58%] items-center justify-center gap-2 overflow-hidden rounded-full bg-slate-900/85 px-2 text-[0.65rem] font-semibold normal-case tracking-normal text-white/95 backdrop-blur-sm sm:px-3 sm:text-xs">
                           <Icon name="tabler:device-desktop" class="h-4 w-4 shrink-0" />
@@ -164,8 +178,8 @@ const containerClass = typeof classes?.container === 'string' ? classes.containe
                   )}
                 </div>
               </article>
-            )
-          )}
+            );
+          })}
         </div>
       )
     }

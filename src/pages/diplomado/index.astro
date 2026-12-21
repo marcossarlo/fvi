@@ -6,6 +6,7 @@ import Alert from '~/components/ui/Alert.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Features3 from '~/components/widgets/Features3.astro';
+import CallToAction2 from '~/components/widgets/CallToAction2.astro';
 import { diplomaCommonData, diplomaShowcasePrograms } from '~/data/diplomado';
 
 const metadata = {
@@ -48,26 +49,38 @@ const programs = diplomaShowcasePrograms.map(({ program, slug, isNew }) => ({
         href="https://www.fondoverde.org"
         target="_blank"
         class="text-primary dark:text-accent underline">Fondo Verde</a
-      > responde a una necesidad clara de nuestra sociedad: el aprendizaje continuo, específico y actualizado. Esta formación laboral atiende, sin ningún tipo de discriminación, a trabajadores ocupados y desempleados para mejorar su cualificación, recualificación y adaptación, facilitando tanto la libre elección de profesión u oficio como la promoción profesional. Con una oferta variada, flexible, innovadora y de calidad, está dirigida a personas, empresas e instituciones interesadas en sostenibilidad y medio ambiente, ámbitos en los que la institución es referente.
+      > responde a una necesidad clara de nuestra sociedad: el aprendizaje continuo, específico y actualizado. Esta formación
+      laboral atiende, sin ningún tipo de discriminación, a trabajadores ocupados y desempleados para mejorar su cualificación,
+      recualificación y adaptación, facilitando tanto la libre elección de profesión u oficio como la promoción profesional.
+      Con una oferta variada, flexible, innovadora y de calidad, está dirigida a personas, empresas e instituciones interesadas
+      en sostenibilidad y medio ambiente, ámbitos en los que la institución es referente.
     </Fragment>
   </Hero>
 
   <WidgetWrapper containerClass="max-w-5xl mx-auto py-0 md:py-0">
-    <Alert variant="info" icon="tabler:certificate" title="Registro de Entidades Colaboradoras en materia de Formación Profesional Ocupacional">
-      FONDO VERDE ONGD, con CIF/NIF G85788438 e inscrito en el <strong>Registro de Entidades Colaboradoras en materia de Formación Profesional Ocupacional</strong> de la Comunidad Autónoma de Castilla y León, con N° de Registro: 47/304/544 – 11001, del 26 de julio del 2011, con los efectos y obligaciones establecidos en el Decreto 156/1996, de 13 de junio y en la Orden de 26 de julio de 1996.
+    <Alert
+      variant="info"
+      icon="tabler:certificate"
+      title="Registro de Entidades Colaboradoras en materia de Formación Profesional Ocupacional"
+    >
+      FONDO VERDE ONGD, con CIF/NIF G85788438 e inscrito en el <strong
+        >Registro de Entidades Colaboradoras en materia de Formación Profesional Ocupacional</strong
+      > de la Comunidad Autónoma de Castilla y León, con N° de Registro: 47/304/544 – 11001, del 26 de julio del 2011, con
+      los efectos y obligaciones establecidos en el Decreto 156/1996, de 13 de junio y en la Orden de 26 de julio de 1996.
     </Alert>
   </WidgetWrapper>
 
   <Features3
     tagline="Conectando empleadores y talento calificado"
     title="¿Por qué Fondo Verde?"
-    subtitle="Somos expertos en medio ambiente y llevamos más de veinte años liderando la reorientación de la relación entre la empresa, la sociedad y el entorno natural. Examinamos temas como la ecología y la conservación, el desarrollo sostenible, la gestión de recursos naturales, energía y residuos, y el control de la contaminación, tanto en países en desarrollo como desarrollados.Combinamos teoría, investigación de vanguardia y experiencia práctica para encontrar soluciones viables a los problemas ambientales actuales y futuros."    
+    subtitle="Somos expertos en medio ambiente y llevamos más de veinte años liderando la reorientación de la relación entre la empresa, la sociedad y el entorno natural. Examinamos temas como la ecología y la conservación, el desarrollo sostenible, la gestión de recursos naturales, energía y residuos, y el control de la contaminación, tanto en países en desarrollo como desarrollados. Combinamos teoría, investigación de vanguardia y experiencia práctica para encontrar soluciones viables a los problemas ambientales actuales y futuros."
   />
 
   <Features2
     id="caracteristicas"
     tagline="Estudios Propios de Fondo Verde"
     title="Formación especializada y flexible"
+    subtitle="Los Diplomados permiten profundizar en <strong>aspectos específicos del medio ambiente</strong>, de interés para quien lo realiza y la aplicabilidad en su labor profesional."
     columns={3}
     classes={{
       container: 'max-w-7xl',
@@ -95,4 +108,18 @@ const programs = diplomaShowcasePrograms.map(({ program, slug, isNew }) => ({
   />
 
   <ProgramShowcase id="programas-listado" tagline="Diplomados" items={programs} />
+
+  <CallToAction2
+    tagline="Certificados"
+    title="Certificación Profesional en Medio Ambiente (PMA)"
+    subtitle="Conoce los Certificados de Formación Profesional Ocupacional impulsados por el Centro de Formación Profesional Ocupacional (CEFPRO) de Fondo Verde."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Ver certificados',
+        href: '/certificado',
+        icon: 'tabler:certificate',
+      },
+    ]}
+  />
 </Layout>
