@@ -685,6 +685,7 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
 .mega-group {
   display: flex;
   min-width: 0;
+  height: 100%;
   flex-direction: column;
 }
 
@@ -727,6 +728,7 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
 
 .mega-group .mega-links {
   margin-top: 0.55rem;
+  margin-bottom: 1.5rem;
 }
 
 .mega-links--single {
