@@ -6,6 +6,7 @@ import Alert from '~/components/ui/Alert.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Features3 from '~/components/widgets/Features3.astro';
+import Note from '~/components/widgets/Note.astro';
 import CallToAction2 from '~/components/widgets/CallToAction2.astro';
 import { diplomaCommonData, diplomaShowcasePrograms } from '~/data/diplomado';
 
@@ -105,6 +106,12 @@ const programs = diplomaShowcasePrograms.map(({ program, slug, isNew }) => ({
         icon: 'tabler:device-laptop',
       },
     ]}
+  />
+
+  <Note
+    icon="tabler:calendar-event"
+    title="Próximo inicio: "
+    description={`<strong>${diplomaCommonData.catalogStartDate}</strong>`}
   />
 
   <ProgramShowcase id="programas-listado" tagline="Diplomados" items={programs} />
