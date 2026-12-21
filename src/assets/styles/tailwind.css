@@ -199,10 +199,10 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
   box-shadow: 0 24px 70px rgb(3 6 32 / 20%);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-10px);
+  transform: translateY(-28px);
   transition:
-    opacity 220ms ease,
-    transform 220ms ease;
+    opacity 140ms ease,
+    transform 160ms ease;
 }
 
 #header[data-mega-secondary='true'] .mega-panel {
@@ -227,6 +227,9 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
+  transition:
+    opacity 380ms ease 140ms,
+    transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 140ms;
 }
 
 .mega-anchor::after {
@@ -628,6 +631,118 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
   width: 1.1rem;
 }
 
+/* CEFPRO grouped mega panel */
+.mega-panel.mega-panel--groups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem 2.25rem;
+}
+
+.mega-panel--groups .mega-intro {
+  grid-column: 1 / -1;
+  display: flex;
+  min-height: auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  border-right: 0;
+  border-bottom: 1px solid rgb(100 116 139 / 20%);
+  padding-right: 0;
+  padding-bottom: 1.2rem;
+}
+
+.mega-intro-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mega-intro-media {
+  flex: 0 0 auto;
+  width: min(30rem, 46%);
+  height: 10rem;
+  overflow: hidden;
+  border: 1px solid rgb(100 116 139 / 20%);
+  border-radius: 0.85rem;
+}
+
+.mega-intro-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mega-panel--groups .mega-intro h2 {
+  max-width: none;
+  font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+}
+
+.mega-summary {
+  max-width: 72ch;
+  margin-top: 0.45rem;
+  color: var(--aw-color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.mega-group {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+.mega-group + .mega-group {
+  border-left: 1px solid rgb(100 116 139 / 20%);
+  padding-left: 2.25rem;
+}
+
+.mega-group-title {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--aw-color-text-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 180ms ease;
+}
+
+.mega-group-title:hover,
+.mega-group-title:focus-visible,
+.mega-group-title.is-current {
+  color: var(--aw-color-primary);
+}
+
+.mega-group-title .iconify {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.mega-group-description {
+  max-width: 58ch;
+  margin-top: 0.55rem;
+  color: var(--aw-color-text-muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.mega-group .mega-links {
+  margin-top: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.mega-links--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mega-group .mega-link {
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
 @media (max-width: 1280px) and (min-width: 768px) {
   #header .header-main {
     display: flex;
@@ -937,6 +1052,37 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
   .mega-link {
     gap: 1rem;
     padding: 0.75rem 0.65rem;
+  }
+
+  .mega-panel.mega-panel--groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .mega-panel--groups .mega-intro {
+    gap: 0;
+    border-bottom: 1px solid rgb(100 116 139 / 20%);
+    padding-bottom: 0.85rem;
+  }
+
+  .mega-intro-media {
+    display: none;
+  }
+
+  .mega-panel--groups .mega-kicker,
+  .mega-panel--groups .mega-intro h2 {
+    display: block;
+  }
+
+  .mega-panel--groups .mega-intro h2 {
+    font-size: 1.35rem;
+  }
+
+  .mega-group + .mega-group {
+    border-top: 1px solid rgb(100 116 139 / 20%);
+    border-left: 0;
+    padding-top: 0.9rem;
+    padding-left: 0;
   }
 }
 
