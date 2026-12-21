@@ -202,6 +202,8 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     const anchors = Array.from(header.querySelectorAll<HTMLElement>('.mega-anchor'));
     let closeTimer: number | undefined;
 
+    const isDesktop = () => window.matchMedia('(min-width: 768px)').matches;
+
     const closeMenus = () => {
       if (closeTimer) window.clearTimeout(closeTimer);
       anchors.forEach((anchor) => anchor.classList.remove('is-open'));
@@ -210,6 +212,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     };
 
     const scheduleClose = () => {
+      if (!isDesktop()) return;
       if (closeTimer) window.clearTimeout(closeTimer);
       closeTimer = window.setTimeout(closeMenus, 350);
     };
@@ -233,7 +236,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
       const trigger = anchor.querySelector<HTMLButtonElement>('[data-mega-trigger]');
       if (!trigger) return;
       const openFromPointerOrFocus = () => {
-        if (window.matchMedia('(min-width: 768px)').matches) {
+        if (isDesktop()) {
           closeMenus();
           anchor.classList.add('is-open');
           trigger.setAttribute('aria-expanded', 'true');
@@ -247,12 +250,16 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
         if (closeTimer) window.clearTimeout(closeTimer);
       });
       anchor.querySelector('[data-mega-panel]')?.addEventListener('mouseleave', scheduleClose);
+      anchor.querySelector('[data-mega-panel]')?.addEventListener('click', (event) => {
+        const target = event.target as Element | null;
+        if (!target?.closest('a')) event.stopPropagation();
+      });
       anchor.addEventListener('focusout', (event) => {
         if (!anchor.contains(event.relatedTarget as Node)) scheduleClose();
       });
     });
 
-    if (!window.matchMedia('(min-width: 768px)').matches) {
+    if (!isDesktop()) {
       const activeAnchor = anchors.find((anchor) => anchor.querySelector('.mega-trigger.is-active'));
       if (activeAnchor) {
         activeAnchor.classList.add('is-open');
