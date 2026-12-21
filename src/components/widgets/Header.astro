@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
 import Logo from '~/components/Logo.astro';
 import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import ToggleMenu from '~/components/common/ToggleMenu.astro';
@@ -29,7 +28,6 @@ export interface Props {
   isDark?: boolean;
   isFullWidth?: boolean;
   showToggleTheme?: boolean;
-  showNewsLink?: boolean;
   showSecondaryNav?: boolean;
   isProgram?: boolean;
   position?: string;
@@ -43,7 +41,6 @@ const {
   isDark = false,
   isFullWidth = false,
   showToggleTheme = false,
-  showNewsLink = false,
   showSecondaryNav = true,
   isProgram = false,
   position = 'center',
@@ -93,20 +90,6 @@ const {
       <div class="items-center flex justify-between w-full md:w-auto">
         <div class="header-utility-links flex">
           {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 md:w-5 md:h-5 md:inline-block" />}
-          {
-            showNewsLink && (
-              <a
-                class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
-                aria-label="Noticias de Fondo Verde"
-                data-tooltip="Noticias de Fondo Verde"
-                href="https://www.fondoverde.org/noticias"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="tabler:blockquote" class="w-5 h-5" />
-              </a>
-            )
-          }
         </div>
         {
           actions?.length ? (
