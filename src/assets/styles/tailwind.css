@@ -707,11 +707,9 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.mega-panel--groups .mega-link small {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+.mega-group .mega-link {
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
 }
 
 .mega-group-all {
@@ -1071,10 +1069,6 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
     border-left: 0;
     padding-top: 0.9rem;
     padding-left: 0;
-  }
-
-  .mega-panel--groups .mega-link small {
-    display: none;
   }
 }
 

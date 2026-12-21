@@ -89,7 +89,6 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                                 <span class="mega-dot" aria-hidden="true" />
                                 <span class="mega-link-copy">
                                   <strong>{item.text}</strong>
-                                  <small>{item.description}</small>
                                 </span>
                                 {item.href === currentPath && <span class="sr-only">(página actual)</span>}
                               </a>

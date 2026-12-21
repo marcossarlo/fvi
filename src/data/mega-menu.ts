@@ -12,7 +12,6 @@ import { getPermalink } from '~/utils/permalinks';
 export interface MegaGroupItem {
   text: string;
   href: string;
-  description: string;
 }
 
 export interface MegaGroup {
@@ -43,20 +42,18 @@ export interface MegaGroupedContent extends MegaContentBase {
 export type MegaContent = MegaFeatureContent | MegaGroupedContent;
 
 /** Diplomados nuevos se añaden al inicio de `diplomaShowcasePrograms`. */
-const latestDiplomas: MegaGroupItem[] = diplomaShowcasePrograms.slice(0, 3).map(({ program, slug }) => ({
+const latestDiplomas: MegaGroupItem[] = diplomaShowcasePrograms.slice(0, 5).map(({ program, slug }) => ({
   text: program.name,
   href: getPermalink(`/diplomado/${slug}`),
-  description: program.metadata.description,
 }));
 
 /** Certificados nuevos se añaden al final de `certificateProgramEntries`. */
 const latestCertificates: MegaGroupItem[] = [...certificateProgramEntries]
   .reverse()
-  .slice(0, 3)
+  .slice(0, 5)
   .map(({ program, slug }) => ({
     text: program.name,
     href: getPermalink(`/certificado/${slug}`),
-    description: program.metadata.description,
   }));
 
 export const megaContent: Record<string, MegaContent> = {
