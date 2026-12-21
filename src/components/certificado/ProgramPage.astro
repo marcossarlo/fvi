@@ -49,7 +49,7 @@ const minimumRequirementItems = common.minimumRequirements.items.map((item) => (
   icon: item.icon,
 }));
 
-const categoryRequirementItems = program.categoryRequirements.map((category) => ({
+const categoryRequirementItems = program.categoryRequirements.map((category, index, categories) => ({
   title: `${category.number} ${category.title}`,
   description: [
     category.intro ? `<p>${category.intro}</p>` : '',
@@ -63,6 +63,7 @@ const categoryRequirementItems = program.categoryRequirements.map((category) => 
     .filter(Boolean)
     .join(''),
   icon: category.icon,
+  ...(categories.length % 2 === 1 && index === categories.length - 1 ? { classes: { panel: 'sm:col-span-2' } } : {}),
 }));
 
 const verificationSteps = common.verification.steps.map(({ title, icon }) => ({
