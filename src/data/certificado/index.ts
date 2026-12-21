@@ -6,6 +6,7 @@ import { certificadoDirectorDeSostenibilidad } from './director-de-sostenibilida
 import { certificadoEducadorAmbiental } from './educador-ambiental';
 import { certificadoPeritoAmbiental } from './perito-ambiental';
 import { certificadoPeritoForestal } from './perito-forestal';
+import { certificadoProfesionalManagerProyectosAmbientales } from './profesional-manager-proyectos-ambientales';
 
 export interface CertificateProgramEntry {
   slug: string;
@@ -37,6 +38,10 @@ export const certificateProgramEntries: CertificateProgramEntry[] = [
     slug: 'perito-ambiental',
     program: certificadoPeritoAmbiental,
   },
+  {
+    slug: 'profesional-manager-proyectos-ambientales',
+    program: certificadoProfesionalManagerProyectosAmbientales,
+  },
 ];
 
 const uniqueSlugs = new Set(certificateProgramEntries.map(({ slug }) => slug));
@@ -56,6 +61,7 @@ export { certificadoDirectorDeSostenibilidad };
 export { certificadoEducadorAmbiental };
 export { certificadoPeritoAmbiental };
 export { certificadoPeritoForestal };
+export { certificadoProfesionalManagerProyectosAmbientales };
 export { certificateCommonData } from './common';
 
 /** Nombres oficiales que alimentan el selector del formulario de certificación. */

@@ -117,6 +117,7 @@ const ACADEMIC_PROGRAMS = [
         'Certificado PMA™ Auditor en Sistemas de Gestión Ambiental (SGA) ISO 14001',
         'Certificado PMA™ Perito Forestal Certificado',
         'Certificado PMA™ Perito Ambiental Certificado',
+        'Certificado PMA™ Profesional Mánager en Proyectos Ambientales',
     ],
 ];
 

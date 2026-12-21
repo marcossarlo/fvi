@@ -221,6 +221,18 @@ expect(
     $peritoAmbientalCertificate['program'] === 'Certificado PMA™ Perito Ambiental Certificado',
     'Certificate submissions must accept the official environmental expert certificate name.'
 );
+$managerProyectosAmbientalesCertificate = validateSubmission(array_merge($base, [
+    'form_type' => 'certificate',
+    'phone_country_code' => '+51',
+    'phone' => '987 654 321',
+    'program' => 'Certificado PMA™ Profesional Mánager en Proyectos Ambientales',
+    'objective' => 'requisitos',
+]));
+expect(
+    $managerProyectosAmbientalesCertificate['program'] ===
+        'Certificado PMA™ Profesional Mánager en Proyectos Ambientales',
+    'Certificate submissions must accept the official environmental project manager certificate name.'
+);
 $gestionProyectosAmbientalesDiploma = validateSubmission(array_merge($base, [
     'form_type' => 'diploma',
     'phone_country_code' => '+51',
