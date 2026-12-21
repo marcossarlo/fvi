@@ -118,6 +118,7 @@ const ACADEMIC_PROGRAMS = [
         'Certificado PMA™ Perito Forestal Certificado',
         'Certificado PMA™ Perito Ambiental Certificado',
         'Certificado PMA™ Profesional Mánager en Proyectos Ambientales',
+        'Certificado PMA™ Profesional en Medio Ambiente (PMA)',
     ],
 ];
 
