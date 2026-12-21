@@ -655,8 +655,8 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
 
 .mega-intro-media {
   flex: 0 0 auto;
-  width: min(18rem, 36%);
-  aspect-ratio: 16 / 9;
+  width: min(30rem, 46%);
+  height: 10rem;
   overflow: hidden;
   border: 1px solid rgb(100 116 139 / 20%);
   border-radius: 0.85rem;
@@ -736,28 +736,6 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
 .mega-group .mega-link {
   padding-top: 0.55rem;
   padding-bottom: 0.55rem;
-}
-
-.mega-group-all {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
-  color: var(--aw-color-primary);
-  font-size: 0.9rem;
-  font-weight: 650;
-  transition: color 180ms ease;
-}
-
-.mega-group-all:hover,
-.mega-group-all:focus-visible {
-  color: var(--aw-color-secondary);
-}
-
-.mega-group-all .iconify {
-  width: 1rem;
 }
 
 @media (max-width: 1280px) and (min-width: 768px) {

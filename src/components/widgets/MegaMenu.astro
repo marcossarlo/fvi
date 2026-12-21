@@ -73,8 +73,8 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                           <Image
                             src={megaGrouped.image}
                             alt={megaGrouped.imageAlt}
-                            widths={[320, 480, 640]}
-                            sizes="(min-width: 768px) 18rem, 90vw"
+                            widths={[320, 480, 640, 960]}
+                            sizes="(min-width: 1024px) 30rem, (min-width: 768px) 46vw, 90vw"
                             loading="lazy"
                           />
                         </div>
@@ -105,7 +105,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                               </a>
                             ))}
                           </div>
-                          <a class="mega-group-all" href={group.href}>
+                          <a class="mega-all-link" href={group.href}>
                             {group.allLinkLabel} <Icon name="tabler:arrow-up-right" />
                           </a>
                         </section>
