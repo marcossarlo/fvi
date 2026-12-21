@@ -1,0 +1,112 @@
+---
+import ProgramShowcase from '~/components/widgets/ProgramShowcase.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import Alert from '~/components/ui/Alert.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Note from '~/components/widgets/Note.astro';
+import CallToAction2 from '~/components/widgets/CallToAction2.astro';
+import { certificateCommonData, certificateProgramEntries } from '~/data/certificado';
+
+const metadata = {
+  title: 'Certificados de Formación Profesional Ocupacional (PMA)',
+  description:
+    'La Certificación Profesional en Medio Ambiente (PMA) certifica los conocimientos y competencias de los profesionales del medio ambiente. Certificados de Formación Profesional Ocupacional impulsados por el Centro de Formación Profesional Ocupacional (CEFPRO) de Fondo Verde.',
+  keywords:
+    'certificados de formación profesional ocupacional, certificación profesional en medio ambiente, PMA, CEFPRO, Centro de Formación Profesional Ocupacional, Fondo Verde, certificados ambientales, formación online',
+};
+
+const programs = [...certificateProgramEntries].reverse().map(({ program, slug }) => ({
+  image: program.hero.image.src,
+  title: program.hero.title,
+  date: certificateCommonData.catalogStartDate,
+  programType: 'Certificado',
+  mediaCaption: 'Certificación profesional',
+  description: program.metadata.description,
+  button: {
+    text: 'Ver certificado',
+    href: `/certificado/${slug}`,
+    variant: 'primary' as const,
+  },
+}));
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Presentación"
+    image={{
+      src: '~/assets/images/certificados/fvi_certificados_list.webp',
+      alt: 'Profesionales ambientales con casco y chaleco revisando paneles solares al atardecer',
+    }}
+  >
+    <Fragment slot="title">
+      Certificados de Formación Profesional <span class="text-primary dark:text-accent">Ocupacional</span>
+    </Fragment>
+    <Fragment slot="subtitle">
+      La Certificación Profesional en Medio Ambiente (<a
+        href="https://www.profesionalenmedioambiente.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-primary dark:text-accent underline">PMA</a
+      >) es un programa independiente que certifica los conocimientos y competencias de los profesionales del medio
+      ambiente. Impulsada por el <span class="font-semibold text-primary dark:text-accent"
+        >Centro de Formación Profesional Ocupacional (CEFPRO)</span
+      > de <strong>Fondo Verde</strong> y el <strong>Instituto Tecnológico del Medio Ambiente</strong> (<strong
+        >ITMA</strong
+      >), y apoyada por la <strong>Red Iberoamericana de Medio Ambiente</strong> (<strong>REIMA</strong>), PMA está
+      preparado para dar cobertura a todos los niveles de especialización en el ámbito del medio ambiente en el mercado
+      latinoamericano.
+    </Fragment>
+  </Hero>
+
+  <WidgetWrapper containerClass="max-w-5xl mx-auto py-0 md:py-0">
+    <Alert
+      variant="info"
+      icon="tabler:certificate"
+      title="Registro de Entidades Colaboradoras en materia de Formación Profesional Ocupacional"
+    >
+      FONDO VERDE ONGD, con CIF/NIF G85788438 e inscrito en el <strong
+        >Registro de Entidades Colaboradoras en materia de Formación Profesional Ocupacional</strong
+      > de la Comunidad Autónoma de Castilla y León, con N° de Registro: 47/304/544 – 11001, del 26 de julio del 2011, con
+      los efectos y obligaciones establecidos en el Decreto 156/1996, de 13 de junio y en la Orden de 26 de julio de 1996.
+    </Alert>
+  </WidgetWrapper>
+
+  <Features2
+    id="reconocimiento"
+    tagline="Certificación PMA™"
+    title="Reconocimiento profesional"
+    subtitle={certificateCommonData.recognition.introduction}
+    columns={3}
+    classes={{
+      container: 'max-w-7xl',
+      items: {
+        panel: 'max-w-none w-full',
+      },
+    }}
+    items={certificateCommonData.recognition.benefits}
+  />
+
+  <Note
+    icon="tabler:calendar-event"
+    title="Próximo inicio: "
+    description={`<strong>${certificateCommonData.catalogStartDate}</strong>`}
+  />
+
+  <ProgramShowcase id="programas-listado" tagline="Certificados" items={programs} />
+
+  <CallToAction2
+    tagline="Diplomados"
+    title="Diplomados de Formación Profesional Ocupacional"
+    subtitle="Programas de formación profesional de carácter modular y con una duración de 3 meses en su formato online."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Ver diplomados',
+        href: '/diplomado',
+        icon: 'tabler:school',
+      },
+    ]}
+  />
+</Layout>

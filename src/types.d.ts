@@ -162,6 +162,7 @@ export interface ItemFeaturedProgram {
   title?: string;
   date?: string;
   isNew?: boolean;
+  programType?: string;
   mediaCaption?: string;
   description?: string;
   button?: CallToAction;

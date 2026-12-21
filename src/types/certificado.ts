@@ -69,6 +69,7 @@ export interface CertificateProgramData {
 }
 
 export interface CertificateCommonData {
+  catalogStartDate: string;
   stats: {
     duration: string;
     modality: string;
