@@ -636,11 +636,37 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
 
 .mega-panel--groups .mega-intro {
   grid-column: 1 / -1;
+  display: flex;
   min-height: auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
   border-right: 0;
   border-bottom: 1px solid rgb(100 116 139 / 20%);
   padding-right: 0;
   padding-bottom: 1.2rem;
+}
+
+.mega-intro-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mega-intro-media {
+  flex: 0 0 auto;
+  width: min(18rem, 36%);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgb(100 116 139 / 20%);
+  border-radius: 0.85rem;
+}
+
+.mega-intro-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .mega-panel--groups .mega-intro h2 {
@@ -1051,8 +1077,13 @@ html:not(.dark) #header[data-program-header] a[aria-label='RSS Feed'] {
   }
 
   .mega-panel--groups .mega-intro {
+    gap: 0;
     border-bottom: 1px solid rgb(100 116 139 / 20%);
     padding-bottom: 0.85rem;
+  }
+
+  .mega-intro-media {
+    display: none;
   }
 
   .mega-panel--groups .mega-kicker,

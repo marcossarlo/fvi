@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import maestriaImage from '~/assets/images/fvi_maestrias_list.jpg';
 import phdImage from '~/assets/images/fvi_doctorados_list.jpg';
 import postdocImage from '~/assets/images/fvi_postdocs_list.jpg';
+import certificadoImage from '~/assets/images/certificados/fvi_certificados_list.webp';
 import instituteImage from '~/assets/images/fvi-conocenos.webp';
 
 import { certificateProgramEntries } from '~/data/certificado';
@@ -37,6 +38,8 @@ export interface MegaFeatureContent extends MegaContentBase {
 
 export interface MegaGroupedContent extends MegaContentBase {
   groups: MegaGroup[];
+  image: ImageMetadata;
+  imageAlt: string;
 }
 
 export type MegaContent = MegaFeatureContent | MegaGroupedContent;
@@ -93,6 +96,8 @@ export const megaContent: Record<string, MegaContent> = {
     label: 'CEFPRO',
     description: 'Centro de Formación Profesional Ocupacional',
     summary: 'Diplomados y Certificados de formación profesional de Fondo Verde.',
+    image: certificadoImage,
+    imageAlt: 'Profesionales ambientales con casco y chaleco revisando paneles solares al atardecer',
     groups: [
       {
         title: 'Diplomados',

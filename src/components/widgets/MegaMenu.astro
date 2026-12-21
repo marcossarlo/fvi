@@ -32,10 +32,10 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     {
       links.map(({ text, href, links: childLinks }) => {
         const mega = text ? megaContent[text] : undefined;
-        const megaGroups = mega && 'groups' in mega ? mega.groups : undefined;
-        const megaFeature = mega && 'image' in mega ? mega : undefined;
+        const megaGrouped = mega && 'groups' in mega ? mega : undefined;
+        const megaFeature = mega && 'featureTitle' in mega ? mega : undefined;
         const isPathWithin = (path?: string) => !!path && (currentPath === path || currentPath.startsWith(`${path}/`));
-        const isGroupActive = megaGroups?.some(
+        const isGroupActive = megaGrouped?.groups.some(
           (group) => isPathWithin(group.href) || group.items.some((item) => isPathWithin(item.href))
         );
         const isChildActive = childLinks?.some((link) => link.href === currentPath) || isGroupActive;
@@ -61,14 +61,25 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
                   {text} <Icon name="tabler:chevron-down" class="mega-chevron w-3.5 h-3.5 ml-1" />
                 </button>
                 {mega ? (
-                  megaGroups?.length ? (
+                  megaGrouped ? (
                     <div id={panelId} class="mega-panel mega-panel--groups" data-mega-panel>
                       <div class="mega-intro mega-intro--wide">
-                        <span class="mega-kicker">{mega.label}</span>
-                        <h2>{mega.description}</h2>
-                        {mega.summary && <p class="mega-summary">{mega.summary}</p>}
+                        <div class="mega-intro-copy">
+                          <span class="mega-kicker">{megaGrouped.label}</span>
+                          <h2>{megaGrouped.description}</h2>
+                          {megaGrouped.summary && <p class="mega-summary">{megaGrouped.summary}</p>}
+                        </div>
+                        <div class="mega-intro-media">
+                          <Image
+                            src={megaGrouped.image}
+                            alt={megaGrouped.imageAlt}
+                            widths={[320, 480, 640]}
+                            sizes="(min-width: 768px) 18rem, 90vw"
+                            loading="lazy"
+                          />
+                        </div>
                       </div>
-                      {megaGroups.map((group) => (
+                      {megaGrouped.groups.map((group) => (
                         <section class="mega-group" aria-label={group.title}>
                           <a
                             class:list={['mega-group-title', { 'is-current': isPathWithin(group.href) }]}
